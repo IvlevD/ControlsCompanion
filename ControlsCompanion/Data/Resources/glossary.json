@@ -161,6 +161,69 @@
     "category": "Field Instruments"
   },
   {
+    "id": "pt100",
+    "term": "Pt100 RTD",
+    "abbreviation": "Pt100",
+    "definition": "The most common industrial RTD type. Platinum element with 100Ω resistance at 0°C per IEC 60751 (α = 0.00385 Ω/Ω/°C). Range: −200°C to +850°C. Wire colors per IEC 60751: 2-wire — both red; 3-wire — two red, one white; 4-wire — two red, two white. ANSI/ISA color: all orange. Used in process industry, HVAC, food, and pharmaceutical applications requiring stability and repeatability.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "pt1000",
+    "term": "Pt1000 RTD",
+    "abbreviation": "Pt1000",
+    "definition": "Platinum RTD with 1000Ω at 0°C. Same temperature coefficient (α = 0.00385) and range as Pt100 (−200°C to +850°C). The ten-times higher resistance reduces the impact of lead resistance errors — a 1Ω lead resistance causes only 0.026°C error versus 0.26°C for Pt100. Preferred over Pt100 in HVAC, building automation, and long cable runs. Wire colors same as Pt100 per IEC 60751.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "tc-type-k",
+    "term": "Type K Thermocouple",
+    "abbreviation": "Type K",
+    "definition": "Chromel (+) / Alumel (−). The most widely used TC type in industrial applications. Range: −200°C to +1260°C. Sensitivity: ~41 µV/°C at room temperature. Wire colors: ANSI — Yellow (+), Red (−), Yellow jacket; IEC — Green (+), White (−), Green jacket. Best for oxidizing or inert atmospheres. Avoid use above 500°C in sulfur-containing or reducing atmospheres — sulfur attacks the Chromel alloy causing decalibration.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "tc-type-j",
+    "term": "Type J Thermocouple",
+    "abbreviation": "Type J",
+    "definition": "Iron (+) / Constantan (−). Common in older industrial equipment and plastic processing. Range: −40°C to +750°C. Sensitivity: ~57 µV/°C — higher than Type K, making it easier to read. Wire colors: ANSI — White (+), Red (−), Black jacket; IEC — Black (+), White (−), Black jacket. Avoid above 760°C — iron oxidizes rapidly above this point causing permanent calibration drift. Do not use in oxidizing atmospheres at elevated temperatures.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "tc-type-t",
+    "term": "Type T Thermocouple",
+    "abbreviation": "Type T",
+    "definition": "Copper (+) / Constantan (−). Excellent accuracy and stability at subzero and cryogenic temperatures. Range: −200°C to +350°C. Sensitivity: ~43 µV/°C. Wire colors: ANSI — Blue (+), Red (−), Blue jacket; IEC — Brown (+), White (−), Brown jacket. Best for refrigeration, cryogenics, food processing, and low-temperature laboratory work. The copper conductor is susceptible to corrosion in humid environments; protect termination points.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "tc-type-e",
+    "term": "Type E Thermocouple",
+    "abbreviation": "Type E",
+    "definition": "Chromel (+) / Constantan (−). Highest millivolt output of any common base-metal thermocouple. Range: −200°C to +900°C. Sensitivity: ~68 µV/°C — approximately 1.6× greater than Type K, providing the best resolution for small temperature differences. Wire colors: ANSI — Purple (+), Red (−), Purple jacket; IEC — Violet (+), White (−), Violet jacket. Preferred where high sensitivity or precise measurement of moderate temperatures is required.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "tc-type-r",
+    "term": "Type R Thermocouple",
+    "abbreviation": "Type R",
+    "definition": "Platinum-Rhodium 13% (+) / Platinum (−). Noble metal TC for high-accuracy, high-temperature measurement. Range: −50°C to +1480°C. Very low output below 200°C (~6 µV/°C). Wire colors: ANSI — Black (+), Red (−); IEC — Orange (+), White (−). Used in glass manufacturing, high-temperature kilns, and as a laboratory reference. Contamination by base metals (iron, nickel) permanently alters calibration — handle elements with clean gloves only.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "tc-type-s",
+    "term": "Type S Thermocouple",
+    "abbreviation": "Type S",
+    "definition": "Platinum-Rhodium 10% (+) / Platinum (−). Similar to Type R with slightly different alloy composition. Range: −50°C to +1480°C. Wire colors: ANSI — Black (+), Red (−); IEC — Orange (+), White (−). Previously used as an interpolating standard for the ITS-90 temperature scale. Common in pharmaceutical clean rooms, glass industry, and high-temperature process verification. Expensive — avoid mechanical stress and base-metal contamination.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "tc-type-b",
+    "term": "Type B Thermocouple",
+    "abbreviation": "Type B",
+    "definition": "Platinum-Rhodium 30% (+) / Platinum-Rhodium 6% (−). Highest temperature range of the platinum TCs. Range: +200°C to +1820°C. Both legs are Pt-Rh alloys, which produces near-zero millivolt output below 50°C — Type B cannot measure below 50°C and produces the same millivolt at ~50°C and ~180°C. Wire colors: ANSI — Gray (+), Red (−); IEC — Gray (+), White (−). Used in steel, ceramics, and high-temperature furnaces. Most expensive standard TC type; requires special handling and high-temperature ceramic protection tubes.",
+    "category": "Field Instruments"
+  },
+  {
     "id": "namur",
     "term": "NAMUR Signal / NAMUR Sensor",
     "abbreviation": "NAMUR",

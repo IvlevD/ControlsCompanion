@@ -29,7 +29,10 @@ struct DeviceDetailView: View {
                             .onTapGesture { entryToEdit = entry }
                     }
                     .onDelete { offsets in
-                        offsets.forEach { context.delete(entries[$0]) }
+                        offsets.forEach {
+                            PhotoStorage.delete(entryID: entries[$0].id)
+                            context.delete(entries[$0])
+                        }
                         try? context.save()
                     }
                 }
@@ -57,6 +60,7 @@ struct DeviceDetailView: View {
 
 struct HistoryEntryRow: View {
     let entry: HistoryEntry
+    @State private var photos: [UIImage] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -68,6 +72,7 @@ struct HistoryEntryRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+
             if !entry.note.isEmpty {
                 Text(entry.note)
                     .font(.caption)
@@ -75,11 +80,30 @@ struct HistoryEntryRow: View {
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
+
+            if !photos.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(photos.indices, id: \.self) { i in
+                            Image(uiImage: photos[i])
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 64, height: 64)
+                                .clipShape(RoundedRectangle(cornerRadius: 8))
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+            }
+
             Text(relativeDate(entry.date))
                 .font(.caption2.bold())
                 .foregroundStyle(.cyan)
         }
         .padding(.vertical, 4)
+        .onAppear {
+            photos = PhotoStorage.load(entryID: entry.id)
+        }
     }
 
     private func relativeDate(_ date: Date) -> String {

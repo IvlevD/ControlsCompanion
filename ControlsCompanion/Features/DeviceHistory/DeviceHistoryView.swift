@@ -19,7 +19,7 @@ struct DeviceHistoryView: View {
                     unitsList
                 }
             }
-            .navigationTitle("Plant Browser")
+            .navigationTitle("Jobs Browser")
             .searchable(text: $searchText, prompt: "Search entries, devices…")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

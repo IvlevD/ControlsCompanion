@@ -231,5 +231,115 @@
       "On custody transfer meters, calibration requires a witnessed procedure and separate documentation",
       "Never apply a single-side overpressure greater than the static pressure rating of the DP transmitter"
     ]
+  },
+  {
+    "id": "rtd-calibration",
+    "title": "RTD (Pt100) Temperature Transmitter Calibration",
+    "instrumentType": "Temperature Transmitter — RTD Input",
+    "icon": "thermometer.medium",
+    "overview": "Five-point calibration of a temperature transmitter with a Pt100 3-wire RTD input. An RTD simulator injects known resistance values corresponding to specific temperatures. The transmitter 4-20mA output is verified at each point across the calibrated span.",
+    "requiredTools": [
+      "RTD/TC calibrator with Pt100 simulation (Fluke 714B, Beamex MC6, or similar)",
+      "Loop calibrator / mA meter",
+      "HART communicator (if transmitter is HART-enabled)",
+      "RTD connection adaptor cable matching transmitter wiring (2, 3, or 4-wire)",
+      "Calibration documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Transmitter Configuration",
+        "details": "Using the HART communicator or local display, verify: RTD type (Pt100 vs Pt1000), wiring configuration (2, 3, or 4-wire), calibrated temperature range (LRV and URV in °C or °F), and output units. Record all settings before making any changes."
+      },
+      {
+        "title": "Place Loop in Manual and Isolate Sensor",
+        "details": "Notify the control room and switch the controller to manual. De-energize the transmitter or confirm it is safe to disconnect the sensor input. Disconnect the RTD sensor from the transmitter input terminals. Label each wire with its terminal position before removing."
+      },
+      {
+        "title": "Connect RTD Simulator",
+        "details": "Connect the RTD calibrator to the transmitter input terminals in the correct wiring mode (2, 3, or 4-wire as configured in the transmitter). Connect the mA meter in series with the 24VDC loop supply. Re-energize the loop — the transmitter now sees the simulated resistance."
+      },
+      {
+        "title": "Apply 0% — Lower Range Value (LRV)",
+        "details": "Set the simulator to the resistance for the LRV temperature (e.g., Pt100 at 0°C = 100.00Ω). Transmitter output should read 4.000 mA. Record as-found. Adjust zero trim via HART if outside tolerance."
+      },
+      {
+        "title": "Apply 25%, 50%, 75% Check Points",
+        "details": "Simulate resistance values for 25%, 50%, and 75% of the calibrated span. Record expected vs actual mA at each point. At 50% span the expected output is 12.000 mA. Linearity deviations indicate sensor input linearization issues in the transmitter."
+      },
+      {
+        "title": "Apply 100% — Upper Range Value (URV)",
+        "details": "Simulate the resistance at the URV temperature (e.g., Pt100 at 200°C = 175.84Ω). Output should read 20.000 mA. Adjust span trim via HART if out of tolerance. Re-verify 0% after any span adjustment."
+      },
+      {
+        "title": "Reconnect Sensor and Document",
+        "details": "Remove the simulator and reconnect the RTD sensor, verifying each wire returns to its original terminal. Confirm the transmitter output returns to a stable, in-range reading. Record as-found and as-left data for all five points. Apply calibration tag with date, technician, and next calibration due date."
+      }
+    ],
+    "commonMistakes": [
+      "Simulating in 2-wire mode when the transmitter is configured for 3-wire — transmitter adds lead resistance and reads consistently high",
+      "Not confirming RTD type — a Pt1000 transmitter receiving Pt100 resistance values reads completely wrong temperatures",
+      "Forgetting to re-verify zero after span adjustment",
+      "Reconnecting sensor wires out of position — especially the sense wire in a 3-wire configuration"
+    ],
+    "warnings": [
+      "Confirm loop is in manual before disconnecting the RTD — loss of sensor signal in auto can drive a valve to full open or closed",
+      "Pt100 and Pt1000 resistance values are completely different at the same temperature — always verify which type is configured",
+      "Some transmitters require a power cycle after wiring configuration changes — check manufacturer documentation"
+    ]
+  },
+  {
+    "id": "tc-calibration",
+    "title": "Thermocouple Temperature Transmitter Calibration",
+    "instrumentType": "Temperature Transmitter — TC Input",
+    "icon": "thermometer.sun.fill",
+    "overview": "Five-point calibration of a temperature transmitter with a thermocouple input (Type K, J, T, E, or high-temperature R/S/B). A TC simulator injects precise millivolt signals including cold junction compensation to verify transmitter response across the calibrated span.",
+    "requiredTools": [
+      "RTD/TC calibrator with TC millivolt simulation and CJC (Fluke 714B, Beamex MC6, Yokogawa CA550)",
+      "Loop calibrator / mA meter",
+      "HART communicator",
+      "TC type confirmation — check transmitter configuration and sensor nameplate",
+      "Calibration documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Confirm TC Type and Transmitter Configuration",
+        "details": "Verify the TC type letter code (K, J, T, E, R, S, or B) configured in the transmitter, the calibrated LRV and URV, and whether cold junction compensation (CJC) is internal or external. Record all settings. TC type mismatch is the most common calibration error."
+      },
+      {
+        "title": "Enable CJC on the Calibrator",
+        "details": "Ensure the calibrator's cold junction compensation is active and reading ambient temperature accurately. CJC corrects for the millivoltage generated at the calibrator's own connection terminals. A CJC error shifts every calibration point by the same offset — typically 10–25°C depending on ambient conditions."
+      },
+      {
+        "title": "Isolate Sensor and Connect Simulator",
+        "details": "Place the controller in manual. Disconnect the TC leads from the transmitter input, noting polarity (+/−). Connect the TC calibrator observing polarity — reversed polarity produces a signal in the wrong direction. Connect the mA meter in series with the loop."
+      },
+      {
+        "title": "Apply 0% — LRV Temperature",
+        "details": "Set the simulator to the LRV temperature. The calibrator outputs the correct millivolt value for the configured TC type including CJC correction. Output should read 4.000 mA. Record as-found. Adjust zero trim if needed."
+      },
+      {
+        "title": "Apply 25%, 50%, 75% Check Points",
+        "details": "Step through 25%, 50%, and 75% of temperature span. TC calibration curves are non-linear. Mid-scale errors often indicate a TC type mismatch — e.g., transmitter configured for Type K receiving Type J millivolts reads over 50°C high at mid-range."
+      },
+      {
+        "title": "Apply 100% — URV Temperature",
+        "details": "Set simulator to URV temperature. Output should read 20.000 mA. Adjust span if outside tolerance. Re-verify zero after span adjustment."
+      },
+      {
+        "title": "Reconnect TC and Document",
+        "details": "Reconnect the thermocouple observing polarity (positive leg to positive terminal). Verify the transmitter reads a stable, in-range value with the live TC. Record as-found/as-left for all five points. Apply calibration tag."
+      }
+    ],
+    "commonMistakes": [
+      "Reversed TC polarity — output inverts or goes to minimum; transmitter may show reverse-temperature error",
+      "Wrong TC type on calibrator — simulating Type K mV into a Type J transmitter produces large temperature error",
+      "CJC not active — all readings shift by ambient temperature error (typically 15–25°C)",
+      "Using copper extension wire instead of TC-grade cable — introduces millivolt offset proportional to temperature difference at the connection"
+    ],
+    "warnings": [
+      "Always confirm TC type letter code matches both the physical sensor and the transmitter configuration before calibrating",
+      "TC signals are millivolt-range — route test leads away from AC cables; 50/60 Hz induction causes reading instability",
+      "For Type R, S, and B high-temperature TCs, millivolt output at low temperatures is very small — use a calibrator with rated accuracy for these types"
+    ]
   }
 ]

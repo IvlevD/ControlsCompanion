@@ -185,6 +185,60 @@
     ]
   },
   {
+    "id": "rtd-tc-calibrator",
+    "category": "Temperature Calibrators",
+    "categoryIcon": "thermometer.medium",
+    "name": "RTD / Thermocouple Calibrator",
+    "examples": ["Fluke 714B", "Fluke 725 Multifunction Calibrator", "Beamex MC6", "Omega CL3515R", "Yokogawa CA550"],
+    "usedFor": [
+      "Simulating Pt100 / Pt1000 RTD resistance to verify temperature transmitter input calibration",
+      "Simulating thermocouple millivolt signals (Type K, J, T, E, R, S, B) into TC-input transmitters and controllers",
+      "Measuring actual RTD resistance and live TC millivolt output in the field",
+      "End-to-end loop calibration: simulate sensor input, verify 4-20mA transmitter output"
+    ],
+    "warnings": [
+      "Confirm RTD type (Pt100 vs Pt1000) and wiring configuration (2, 3, or 4-wire) before simulating — wrong settings cause large calibration errors at every point",
+      "Cold junction compensation (CJC) must be active and measuring ambient temperature accurately for TC simulation — a CJC error shifts every calibration point by the same offset",
+      "Allow 15 minutes warm-up for rated accuracy, especially below 10°C"
+    ],
+    "doNots": [
+      "Never simulate RTD resistance while the transmitter input terminals are powered — remove loop power from the transmitter input side before connecting in resistance simulation mode",
+      "Never use standard copper wire to extend TC connections — only TC-grade extension wire of the matching alloy; substituting copper introduces millivolt errors proportional to temperature difference"
+    ],
+    "tips": [
+      "When simulating a 3-wire Pt100, confirm the calibrator supports 3-wire compensation — 2-wire simulation on a 3-wire configured transmitter adds lead resistance error to every reading",
+      "Always confirm the TC type letter code on the calibrator matches what is configured in the transmitter — a Type K transmitter reading Type J millivolts reads over 50°C high at mid-range",
+      "Use the as-found / as-left stepped sequence: simulate 0%, 25%, 50%, 75%, 100% of span and record actual mA output at each point"
+    ]
+  },
+  {
+    "id": "dry-block-calibrator",
+    "category": "Temperature Calibrators",
+    "categoryIcon": "thermometer.medium",
+    "name": "Dry Block / Bath Temperature Calibrator",
+    "examples": ["Fluke 9142", "WIKA CTH 6500", "Additel ADT878", "Ametek Crystal RTC", "Isotech Gemini"],
+    "usedFor": [
+      "Providing a stable, controlled temperature reference for calibrating RTDs and TCs in the field or shop",
+      "End-to-end loop verification — insert sensor, verify transmitter 4-20mA output at known temperature setpoints",
+      "Calibrating temperature switches, thermostats, and thermowell-mounted sensors",
+      "Comparing a field sensor against a certified reference probe at multiple temperature points"
+    ],
+    "warnings": [
+      "Dry blocks have a uniform zone — only the center portion of the well is within the manufacturer's accuracy specification; inserting the sensor tip near the top opening causes conduction errors",
+      "Allow 5–15 minutes stabilization at each setpoint before recording readings — rushing is the most common source of dry-block calibration errors",
+      "Surfaces near the block opening reach burn temperatures — treat as a burn hazard above 100°C"
+    ],
+    "doNots": [
+      "Never use the block's setpoint display as your reference temperature — always insert a certified reference probe alongside the sensor under test; the block's display accuracy alone is not sufficient for calibration",
+      "Never use an insert with a loose fit — air gaps between the sensor and the well insert cause large thermal offset errors"
+    ],
+    "tips": [
+      "Always compare the sensor under test against a reference probe in the same well — this cancels out any block uniformity error from the final result",
+      "Calibrate at a minimum of three points spanning the operating range (typically 0%, 50%, 100% of span)",
+      "Apply thermal paste or use a close-fitting insert to minimize air gaps between the sensor and the well wall"
+    ]
+  },
+  {
     "id": "insulation-tester-megger",
     "category": "Insulation Testers",
     "categoryIcon": "shield.lefthalf.filled",

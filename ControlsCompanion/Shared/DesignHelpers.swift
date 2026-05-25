@@ -9,6 +9,7 @@ func toolCategoryColor(_ category: String) -> Color {
     case "Multimeters":                  return .indigo
     case "HART Communicators":           return .purple
     case "Insulation Testers":           return .orange
+    case "Temperature Calibrators":      return .red
     default:                             return .blue
     }
 }

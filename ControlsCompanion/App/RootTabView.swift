@@ -7,7 +7,7 @@ struct RootTabView: View {
                 .tabItem { Label("Test Equipment", systemImage: "wrench.and.screwdriver") }
 
             DeviceHistoryView()
-                .tabItem { Label("Plant Browser", systemImage: "list.bullet.clipboard.fill") }
+                .tabItem { Label("Job Notes", systemImage: "list.bullet.clipboard.fill") }
 
             FavoritesView()
                 .tabItem { Label("Favorites", systemImage: "star") }
