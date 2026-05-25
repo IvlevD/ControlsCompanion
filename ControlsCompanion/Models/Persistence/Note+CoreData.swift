@@ -8,6 +8,10 @@ public class Note: NSManagedObject {
     @NSManaged public var updatedAt: Date
 }
 
+extension Note: Identifiable {
+    public var id: NSManagedObjectID { objectID }
+}
+
 extension Note {
     static func fetchAll() -> NSFetchRequest<Note> {
         let request = NSFetchRequest<Note>(entityName: "Note")

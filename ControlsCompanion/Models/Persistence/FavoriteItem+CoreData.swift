@@ -8,6 +8,10 @@ public class FavoriteItem: NSManagedObject {
     @NSManaged public var createdAt: Date
 }
 
+extension FavoriteItem: Identifiable {
+    public var id: NSManagedObjectID { objectID }
+}
+
 extension FavoriteItem {
     static func fetchAll() -> NSFetchRequest<FavoriteItem> {
         let request = NSFetchRequest<FavoriteItem>(entityName: "FavoriteItem")
