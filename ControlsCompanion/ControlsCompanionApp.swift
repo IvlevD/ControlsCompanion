@@ -19,6 +19,7 @@ struct ControlsCompanionApp: App {
                 .environment(\.managedObjectContext, persistence.container.viewContext)
                 .preferredColorScheme(isDarkMode ? .dark : .light)
                 .tint(.cyan)
+                .onAppear { persistence.seedIfNeeded() }
         }
     }
 }

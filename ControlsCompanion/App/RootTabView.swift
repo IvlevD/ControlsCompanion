@@ -6,6 +6,9 @@ struct RootTabView: View {
             ToolsView()
                 .tabItem { Label("Tools", systemImage: "wrench.and.screwdriver") }
 
+            DeviceHistoryView()
+                .tabItem { Label("Device History", systemImage: "list.bullet.clipboard.fill") }
+
             GlossaryView()
                 .tabItem { Label("Glossary", systemImage: "book.closed") }
 
