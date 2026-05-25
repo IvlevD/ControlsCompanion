@@ -4,6 +4,7 @@ import CoreData
 struct DeviceHistoryView: View {
     @FetchRequest(fetchRequest: PlantUnit.fetchAll()) private var units
     @FetchRequest(fetchRequest: HistoryEntry.fetchAll()) private var allEntries
+    @FetchRequest(fetchRequest: PlantDevice.fetchAll()) private var allDevices
     @Environment(\.managedObjectContext) private var context
     @State private var searchText = ""
 
@@ -67,9 +68,13 @@ struct DeviceHistoryView: View {
 
     private var searchResultsList: some View {
         let q = searchText.lowercased()
+        let deviceNames: [String: String] = Dictionary(
+            uniqueKeysWithValues: allDevices.map { ($0.id, $0.name.lowercased()) }
+        )
         let matched = allEntries.filter {
             $0.title.lowercased().contains(q) ||
-            $0.note.lowercased().contains(q)
+            $0.note.lowercased().contains(q) ||
+            (deviceNames[$0.deviceID] ?? "").contains(q)
         }
         return Group {
             if matched.isEmpty {

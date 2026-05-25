@@ -16,4 +16,10 @@ extension PlantDevice {
         request.sortDescriptors = [NSSortDescriptor(keyPath: \PlantDevice.name, ascending: true)]
         return request
     }
+
+    static func fetchAll() -> NSFetchRequest<PlantDevice> {
+        let request = NSFetchRequest<PlantDevice>(entityName: "PlantDevice")
+        request.sortDescriptors = [NSSortDescriptor(keyPath: \PlantDevice.name, ascending: true)]
+        return request
+    }
 }
