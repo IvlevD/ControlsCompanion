@@ -1,0 +1,235 @@
+[
+  {
+    "id": "pressure-tx-cal",
+    "title": "Gauge Pressure Transmitter Calibration",
+    "instrumentType": "Pressure Transmitter",
+    "icon": "gauge.with.dots.needle.bottom.50percent",
+    "overview": "Five-point calibration of a gauge pressure transmitter with 4-20 mA output. Verifies zero, span, and linearity against a certified pressure standard.",
+    "requiredTools": [
+      "Digital pressure calibrator (certified reference)",
+      "Loop calibrator / mA meter",
+      "Pneumatic hand pump (0–300 psi range)",
+      "Calibration tag & documentation form",
+      "Manifold isolation valve key"
+    ],
+    "steps": [
+      {
+        "title": "Isolate & Vent",
+        "details": "Close the process isolation valve. Open the vent/drain to atmosphere and confirm pressure reads zero on the calibrator before connecting test equipment. Lock out if required by site MOC."
+      },
+      {
+        "title": "Connect Reference Equipment",
+        "details": "Connect the calibrated pressure source to the transmitter high-side port. Connect the mA meter in series with the 24 VDC loop supply. Verify polarity and that the loop supply is within the transmitter's operating range (typically 12–45 VDC)."
+      },
+      {
+        "title": "Apply 0% (Zero Point)",
+        "details": "Apply 0 psi (atmospheric) to the transmitter. The output should read 4.000 mA ± tolerance. Record the actual reading. If outside tolerance, adjust the zero trim via the HART communicator or local zero button."
+      },
+      {
+        "title": "Apply 25% Check Point",
+        "details": "Increase pressure to 25% of calibrated span. Expected output: 8.000 mA. Record the actual mA reading and the actual applied pressure from the reference calibrator."
+      },
+      {
+        "title": "Apply 50% Check Point",
+        "details": "Increase pressure to 50% of calibrated span. Expected output: 12.000 mA. Record actual readings. Deviation at mid-scale often indicates a linearity error in the sensor."
+      },
+      {
+        "title": "Apply 75% Check Point",
+        "details": "Increase pressure to 75% of calibrated span. Expected output: 16.000 mA. Record actual readings. Also verify damping is not masking a slow response to pressure changes."
+      },
+      {
+        "title": "Apply 100% (Span Point)",
+        "details": "Apply full-scale pressure matching the upper range value (URV). Output should read 20.000 mA ± tolerance. If outside tolerance, adjust span trim via HART. Re-check zero after span adjustment — span changes can shift zero."
+      },
+      {
+        "title": "As-Found / As-Left Documentation",
+        "details": "Record both as-found (pre-adjustment) and as-left (post-adjustment) readings for all five points. Apply calibration tag with date, technician name, next calibration due date, and instrument tag number. Restore process isolation and confirm loop returns to normal operation."
+      }
+    ],
+    "commonMistakes": [
+      "Adjusting span before verifying zero — span trim shifts the zero point",
+      "Not allowing the transmitter to warm up (5 min minimum) before taking readings",
+      "Forgetting to re-check zero after span adjustment",
+      "Using a hand pump with a slow leak — verify pump holds pressure before calibrating"
+    ],
+    "warnings": [
+      "Confirm process is isolated and vented before connecting test equipment",
+      "Never exceed the transmitter's maximum working pressure (MWP) — check the nameplate",
+      "On live loops, confirm with control room before placing transmitter in maintenance mode"
+    ]
+  },
+  {
+    "id": "vacuum-tx-cal",
+    "title": "Vacuum / Negative Gauge Pressure Calibration",
+    "instrumentType": "Vacuum Transmitter",
+    "icon": "arrow.down.to.line",
+    "overview": "Calibration of a transmitter configured for negative gauge (vacuum) service. Procedure covers applying controlled vacuum from a vacuum hand pump and verifying 4-20 mA output across the negative span.",
+    "requiredTools": [
+      "Digital pressure/vacuum calibrator (certified)",
+      "Vacuum hand pump (-30 inHg / -14.7 psi range)",
+      "Loop calibrator / mA meter",
+      "HART communicator (if HART-enabled)",
+      "Calibration documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Negative Span Configuration",
+        "details": "Using the HART communicator or local display, verify the lower range value (LRV) is negative (e.g., -14.7 psi / -760 mmHg) and the upper range value (URV) is 0 psi. Confirm the transmitter is configured for gauge (not absolute) pressure."
+      },
+      {
+        "title": "Isolate & Vent",
+        "details": "Close process isolation valves. Vent the high-side port to atmosphere. Confirm pressure reads 0 (atmospheric) on the reference before connecting vacuum pump."
+      },
+      {
+        "title": "Connect Vacuum Reference",
+        "details": "Connect the vacuum hand pump to the transmitter's high-side port. Connect the mA meter in series with the loop supply. The low-side port should remain open to atmosphere for gauge measurement."
+      },
+      {
+        "title": "Apply 0% — Full Vacuum (LRV)",
+        "details": "Apply the full negative span value (e.g., -14.7 psi). Output should read 4.000 mA. Allow pressure to stabilize — vacuum systems equalize slowly. Record actual readings."
+      },
+      {
+        "title": "Apply 50% Check Point",
+        "details": "Slowly release vacuum to reach 50% of span (e.g., -7.35 psi). Expected output: 12.000 mA. Record reference pressure and actual mA output."
+      },
+      {
+        "title": "Apply 100% — Zero Gauge (URV)",
+        "details": "Fully release vacuum to atmosphere (0 psi gauge). Output should read 20.000 mA. If outside tolerance, adjust span via HART. Verify zero at 4 mA after span adjustment."
+      },
+      {
+        "title": "As-Found / As-Left Documentation",
+        "details": "Record all as-found and as-left readings. Note the unit of measurement used (psi, inHg, mbar). Apply calibration tag and restore process."
+      }
+    ],
+    "commonMistakes": [
+      "Confusing absolute and gauge configuration — vacuum transmitters are usually gauge",
+      "Releasing vacuum too quickly causing overshoot past 0 psi",
+      "Not stabilizing vacuum reading before recording — vacuum pumps drift until sealed",
+      "Incorrect units: mixing inHg, psi, and mbar when documenting"
+    ],
+    "warnings": [
+      "Never apply positive pressure to a vacuum-only transmitter — check MWP on nameplate",
+      "Confirm process side is fully isolated before applying vacuum to test port",
+      "Residual process fluid in the impulse line can contaminate calibration equipment"
+    ]
+  },
+  {
+    "id": "dp-tx-cal",
+    "title": "Differential Pressure (DP) Transmitter Calibration",
+    "instrumentType": "DP Transmitter",
+    "icon": "arrow.left.arrow.right",
+    "overview": "Five-point calibration of a DP transmitter using a 5-valve manifold. Includes equalizing procedure and both positive and negative DP simulation. Critical for level, flow, and differential pressure measurement applications.",
+    "requiredTools": [
+      "Digital DP calibrator or two-port pressure source",
+      "Loop calibrator / mA meter",
+      "5-valve manifold (confirm it is installed)",
+      "HART communicator",
+      "Calibration documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Equalize the Manifold",
+        "details": "With the 5-valve manifold in service: close both block valves (high-side and low-side), then open the equalizing valve. This equalizes pressure across both sides of the transmitter. Confirm the output reads 4.000 mA with both sides equalized — this is the true zero check."
+      },
+      {
+        "title": "Isolate from Process",
+        "details": "With equalizer open and block valves closed, the transmitter is safely isolated from process. Vent both sides to atmosphere via the vent ports if required for the test setup."
+      },
+      {
+        "title": "Connect Reference Equipment",
+        "details": "Connect the positive (high) side of the calibrator to the transmitter's H port. Leave the L port vented to atmosphere (or connect a second reference for true DP measurement). Connect mA meter in series with the loop."
+      },
+      {
+        "title": "Apply 0% — Zero DP",
+        "details": "With both H and L ports at equal pressure (0 DP), output should be 4.000 mA. Adjust zero trim via HART if outside tolerance. This is the most critical point for DP transmitters."
+      },
+      {
+        "title": "Apply 25% and 50% Check Points",
+        "details": "Apply 25% of the calibrated DP span to the H port (L at zero). Record expected vs actual mA. Repeat for 50%. Linearity errors are most visible at mid-scale."
+      },
+      {
+        "title": "Apply 75% Check Point",
+        "details": "Apply 75% DP span. Expected 16.000 mA. Record actual. Confirm there are no oscillations — these indicate an impulse line issue, not a transmitter issue."
+      },
+      {
+        "title": "Apply 100% — Full Span",
+        "details": "Apply the full calibrated DP span. Output should be 20.000 mA. If outside tolerance, adjust span trim via HART. Re-verify zero after span adjustment."
+      },
+      {
+        "title": "Restore Manifold and Document",
+        "details": "To return to service: close the equalizing valve, then open both block valves. This sequence prevents pressure shock to the transmitter. Remove test equipment, apply calibration tag, and complete the as-found/as-left record."
+      }
+    ],
+    "commonMistakes": [
+      "Opening block valves before closing the equalizing valve — causes pressure spike",
+      "Closing equalizer before opening block valves during return to service — same problem in reverse",
+      "Not zeroing the transmitter with manifold equalized — offset errors propagate through the span",
+      "Testing only with H-side pressure; not simulating true differential (H vs L)"
+    ],
+    "warnings": [
+      "Always follow manifold sequence: equalize before isolating, open blocks before closing equalizer on return",
+      "On flow applications, confirm with control room — DP transmitter is the primary flow element",
+      "High-static DP transmitters can be damaged by applying full line pressure to one side only — verify overpressure rating"
+    ]
+  },
+  {
+    "id": "flow-dp-tx-cal",
+    "title": "DP-Based Flow Transmitter Calibration",
+    "instrumentType": "Flow Transmitter (DP)",
+    "icon": "water.waves",
+    "overview": "Calibration of a flow transmitter using differential pressure (orifice plate, venturi, or annubar). Covers both the DP transmitter calibration and the square root relationship between DP and flow output. The flow output is non-linear — 50% DP does not equal 50% flow.",
+    "requiredTools": [
+      "Digital DP calibrator (certified reference)",
+      "Loop calibrator / mA meter",
+      "HART communicator",
+      "5-valve manifold",
+      "Process datasheet (to confirm K-factor, flow range, DP range)"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Configuration — DP Range vs Flow Range",
+        "details": "Before calibrating, confirm the transmitter's calibrated DP span (e.g., 0–100 inH2O) and the corresponding flow range (e.g., 0–500 GPM). Verify whether the mA output is linear to DP or linear to flow (square root extracted). This is set in the transmitter configuration."
+      },
+      {
+        "title": "Equalize and Zero-Check",
+        "details": "Using the 5-valve manifold, equalize both sides. Output should read 4.000 mA (0% DP = 0% flow). This is the zero point for both DP and flow. Adjust zero trim if outside tolerance."
+      },
+      {
+        "title": "Apply 25% DP — Expect ~50% Flow",
+        "details": "If the transmitter extracts square root internally (output linear to flow), applying 25% of the DP span should yield approximately 50% flow (12.000 mA). This confirms square root extraction is active. If output is ~8 mA, the output is linear to DP — check configuration."
+      },
+      {
+        "title": "Apply 50% DP Check",
+        "details": "50% DP span applied. If output is linear to flow: expect ~70.7% flow (15.13 mA). If linear to DP: expect 12.000 mA. Record actual vs expected for the configured mode."
+      },
+      {
+        "title": "Apply 75% DP Check",
+        "details": "75% DP span. Linear-to-flow output: ~86.6% flow (17.86 mA). Linear-to-DP output: 16.000 mA. Document which mode is confirmed and record actuals."
+      },
+      {
+        "title": "Apply 100% DP — Full Span",
+        "details": "Full DP span = 20.000 mA regardless of linear or square root mode (both converge at 100%). Adjust span if outside tolerance. Re-verify zero after span adjustment."
+      },
+      {
+        "title": "Verify Low-Flow Cutoff",
+        "details": "Many flow transmitters have a low-flow cutoff (typically 0–5% DP) where the output is forced to 4 mA to prevent erratic low-flow readings. Apply 2% DP and confirm the output stays at 4.000 mA. Document the cutoff threshold from the configuration."
+      },
+      {
+        "title": "Restore and Document",
+        "details": "Return manifold to service (close equalizer, open blocks). Record as-found and as-left data, confirm flow range units (GPM, m³/h, etc.), DP range, square root mode, and low-flow cutoff. Apply calibration tag."
+      }
+    ],
+    "commonMistakes": [
+      "Expecting 12 mA at 50% DP when square root is active — the relationship is non-linear",
+      "Not confirming whether output is linear to DP or linear to flow before calibrating",
+      "Ignoring the low-flow cutoff — it looks like a zero error but is intentional",
+      "Calibrating the DP transmitter without verifying the primary element (orifice plate) condition",
+      "Confusing DP calibrated range with the max DP rating of the transmitter"
+    ],
+    "warnings": [
+      "Confirm with process engineer before taking flow element out of service — flow interlocks may be affected",
+      "On custody transfer meters, calibration requires a witnessed procedure and separate documentation",
+      "Never apply a single-side overpressure greater than the static pressure rating of the DP transmitter"
+    ]
+  }
+]

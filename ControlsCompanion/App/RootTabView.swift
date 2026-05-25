@@ -11,6 +11,9 @@ struct RootTabView: View {
 
             FavoritesView()
                 .tabItem { Label("Favorites", systemImage: "star") }
+
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape") }
         }
     }
 }
