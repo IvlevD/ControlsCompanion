@@ -48,7 +48,7 @@ struct ToolsView: View {
                     procedureList
                 }
             }
-            .navigationTitle("Tools & Calibration")
+            .navigationTitle("Tools & Procedures")
             .searchable(text: $searchText, prompt: segment == 0 ? "Search tools, equipment…" : "Search procedures…")
             .navigationDestination(for: CalibrationTool.self) { tool in
                 ToolDetailView(tool: tool)
@@ -184,13 +184,12 @@ private struct CategorySectionHeader: View {
                 .foregroundStyle(color)
             Text(name.uppercased())
                 .font(.caption.bold())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(color)
                 .kerning(0.5)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial)
     }
 }
 
