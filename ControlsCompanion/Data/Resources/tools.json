@@ -1,0 +1,216 @@
+[
+  {
+    "id": "digital-pressure-calibrator",
+    "category": "Pressure Calibrators",
+    "categoryIcon": "gauge",
+    "name": "Digital Pressure Calibrator",
+    "examples": ["Fluke 718", "Fluke 719", "Additel ADT681", "Meriam M200", "Beamex MC6"],
+    "usedFor": [
+      "Calibrating pressure transmitters (4-20mA output verification)",
+      "Verifying pressure gauge accuracy",
+      "Loop checks — many models have a built-in mA source and measure function",
+      "Bench and field pressure calibration"
+    ],
+    "warnings": [
+      "Check the calibrator's rated pressure range before connecting — exceeding range permanently damages the internal sensor",
+      "Bleed pressure slowly when disconnecting — rapid depressurization can spike and over-range the sensor",
+      "Allow 15 minutes warm-up time in cold environments for rated accuracy"
+    ],
+    "doNots": [
+      "Never connect to a live process line without first isolating and bleeding the line down to atmospheric pressure",
+      "Never apply vacuum below the calibrator's minimum rated pressure — most are rated to 0 PSIA (atmospheric) minimum"
+    ],
+    "tips": [
+      "Zero the calibrator at atmospheric pressure before each use",
+      "Use the built-in mA measurement to verify transmitter output at the same time as pressure",
+      "Document as-found and as-left readings for calibration records — most calibrators log this automatically"
+    ]
+  },
+  {
+    "id": "deadweight-tester",
+    "category": "Pressure Calibrators",
+    "categoryIcon": "scalemass",
+    "name": "Deadweight Tester",
+    "examples": ["Fluke P3000 series", "Ametek T-100", "DHI PG7000", "Ruska 2465A"],
+    "usedFor": [
+      "High-accuracy primary pressure reference (0.01% accuracy or better)",
+      "Calibrating digital pressure calibrators and gauges to a traceable standard",
+      "Lab-grade verification of pressure instruments"
+    ],
+    "warnings": [
+      "Requires a perfectly level surface — use the built-in bubble level before every use",
+      "Temperature affects piston area and fluid density — allow full thermal stabilization",
+      "Only use the manufacturer-specified working fluid — substitutes affect accuracy"
+    ],
+    "doNots": [
+      "Never use in dirty field conditions — contamination in the piston-cylinder assembly destroys its accuracy and sealing",
+      "Never apply pressure before the correct weights are loaded and the piston is spinning — an unloaded, non-spinning piston will be damaged"
+    ],
+    "tips": [
+      "Spin the piston steadily while taking readings to eliminate piston friction errors",
+      "Deadweight testers are primary standards — use them to calibrate your working-level digital calibrators, not for routine field calibration",
+      "Apply a local gravity correction if high accuracy is required — gravitational acceleration varies by location"
+    ]
+  },
+  {
+    "id": "pneumatic-hand-pump",
+    "category": "Pressure & Vacuum Hand Pumps",
+    "categoryIcon": "arrow.up.and.down.circle",
+    "name": "Pneumatic Hand Pump (Dry Gas / Air)",
+    "examples": ["Fluke 700PTP-1", "Additel ADT760-MA", "Druck PV212", "GE PPCH-G"],
+    "usedFor": [
+      "Generating controlled air or nitrogen pressure for instrument calibration",
+      "Testing pressure switches and transmitters rated for dry gas service",
+      "Low-to-medium pressure pneumatic device testing"
+    ],
+    "warnings": [
+      "Confirm the instrument under test is rated for dry gas / air service before connecting",
+      "Do not exceed the pump's rated maximum pressure",
+      "Inspect pump seals regularly — dry use accelerates seal wear over time"
+    ],
+    "doNots": [
+      "NEVER use a dry gas (pneumatic) pump on an oil-filled pressure transmitter — air contamination will permanently damage the sensing element and void calibration",
+      "NEVER use on instruments designed for liquid (hydraulic) calibration service — air in a hydraulic system is a contamination and accuracy problem"
+    ],
+    "tips": [
+      "Pneumatic pumps are ideal for gauge and absolute transmitters rated for air, gas, or nitrogen",
+      "Use a fine-adjust regulator and bleed valve downstream of the pump for precise pressure setting",
+      "Purge pump connections with clean dry air or nitrogen before connecting to sensitive instruments"
+    ]
+  },
+  {
+    "id": "hydraulic-hand-pump",
+    "category": "Pressure & Vacuum Hand Pumps",
+    "categoryIcon": "drop.circle",
+    "name": "Hydraulic Hand Pump (Liquid / Oil)",
+    "examples": ["Fluke 700HTPK", "Druck PV212H", "Additel ADT760-LLP", "Swagelok MHD series"],
+    "usedFor": [
+      "High-pressure instrument calibration (typically above 600 PSI where pneumatic pumps are unsafe)",
+      "Calibrating pressure transmitters and gauges in liquid (oil) service",
+      "Testing relief valves and pressure switches in hydraulic systems"
+    ],
+    "warnings": [
+      "Only use compatible calibration fluid — mixing fluids can degrade seals and corrupt accuracy",
+      "Wear eye protection at all times — hydraulic fluid under high pressure can cause serious injection injuries",
+      "Never point the bleed valve toward yourself or others when releasing pressure"
+    ],
+    "doNots": [
+      "Never use on an instrument or system rated for dry gas only — liquid contamination is difficult to purge completely",
+      "Never use standard mineral oil in a pump or system that may contact oxygen service equipment — serious fire and explosion hazard"
+    ],
+    "tips": [
+      "Flush the pump and all connecting lines with the correct service fluid when switching between different fluid types",
+      "Install a pressure snubber between the pump and the reference standard to protect it from pressure spikes during pumping",
+      "Bleed all air from the hydraulic lines before taking readings — trapped air causes springy response and unstable readings"
+    ]
+  },
+  {
+    "id": "ma-loop-calibrator",
+    "category": "Loop Calibrators",
+    "categoryIcon": "waveform.path",
+    "name": "mA Loop Calibrator",
+    "examples": ["Fluke 789 ProcessMeter", "Fluke 707", "Altek 334A", "Beamex MC6"],
+    "usedFor": [
+      "Simulating 4-20mA transmitter output to verify controller/I/O card input calibration",
+      "Measuring live loop current while the transmitter is powered (active loop measure)",
+      "Sourcing precise mA signals for calibrating controllers, recorders, and I/O cards",
+      "Performing loop integrity checks from end to end"
+    ],
+    "warnings": [
+      "Always confirm whether you are in SOURCE mode (calibrator is the current source) or MEASURE mode (loop is externally powered) before connecting",
+      "In SOURCE mode the calibrator supplies all loop power — the loop must NOT also be powered by a PLC or DCS"
+    ],
+    "doNots": [
+      "NEVER connect a calibrator in SOURCE mode to a loop that is already powered by a PLC/DCS I/O card — two current sources on one loop will blow fuses, damage I/O cards, or both",
+      "Never exceed the calibrator's maximum input voltage (typically 30V DC) across the terminals"
+    ],
+    "tips": [
+      "The Fluke 789 can simultaneously power the loop AND measure current — ideal for verifying transmitter output vs. controller input in one step",
+      "Use the 24V built-in loop supply in the Fluke 789 to bench-test 2-wire transmitters without a separate power supply",
+      "Always confirm the loop is fully de-energized before switching from MEASURE to SOURCE mode"
+    ]
+  },
+  {
+    "id": "multimeter-true-rms",
+    "category": "Multimeters",
+    "categoryIcon": "bolt.circle",
+    "name": "True RMS Multimeter",
+    "examples": ["Fluke 87V", "Fluke 115", "Fluke 117", "Klein Tools MM700"],
+    "usedFor": [
+      "Measuring DC voltage in 4-20mA loops, control circuits, and power supplies",
+      "Checking AC supply voltage at panels and terminal blocks",
+      "Measuring resistance for RTD checks, continuity tests, and wiring verification",
+      "Measuring loop current via the built-in mA function"
+    ],
+    "warnings": [
+      "True RMS is required for accurate AC measurements on non-sinusoidal waveforms (VFD outputs, PWM signals) — average-responding meters give errors up to 40% on these signals",
+      "Always confirm the meter's CAT rating (CAT III or IV) is appropriate for the circuit being tested",
+      "Inspect test leads for damaged insulation before every use — worn leads are a shock hazard"
+    ],
+    "doNots": [
+      "Never use a basic (average-responding) meter on VFD output lines — the voltage reading will be significantly wrong",
+      "Never measure voltage with the probes inserted in the mA/A current input jacks — this instantly blows the internal fuse or destroys the meter"
+    ],
+    "tips": [
+      "Use the mV DC range to detect HART FSK communication signals superimposed on the 4-20mA loop (look for a ~0.5mV p-p ripple when HART is active)",
+      "The Fluke 87V has a built-in low-pass filter mode — use it for stable, accurate readings on noisy VFD supply cables"
+    ]
+  },
+  {
+    "id": "hart-communicator",
+    "category": "HART Communicators",
+    "categoryIcon": "antenna.radiowaves.left.and.right",
+    "name": "HART Field Communicator",
+    "examples": ["Emerson 475 Field Communicator", "Emerson AMS Trex", "ProComSol DevCom2000"],
+    "usedFor": [
+      "Configuring HART-enabled transmitters: range (LRV/URV), tag, damping, units, alarm limits",
+      "Reading primary and secondary process variables, loop current, and percent range",
+      "Performing loop tests and sensor trims (zero/span)",
+      "Reading transmitter diagnostic status and fault codes",
+      "Verifying device information (manufacturer, model, revision, serial number)"
+    ],
+    "warnings": [
+      "HART requires a loop impedance of 230–600 Ω for reliable communication — if the loop impedance is too low, insert a 250 Ω resistor in series",
+      "If the process is in automatic control, some HART masters (DCS, multiplexers) will hold the loop — always put the loop in manual at the controller before writing parameters",
+      "Full parameter access requires the correct Device Descriptor (DD) file to be loaded — generic mode gives very limited access"
+    ],
+    "doNots": [
+      "NEVER write to a transmitter that is in automatic control without first switching the controller to manual — you can trigger a process upset or valve movement",
+      "Never connect HART communicator leads to circuits exceeding 42V DC — this will damage the communicator"
+    ],
+    "tips": [
+      "HART communicator leads can be connected anywhere on the 4-20mA loop — polarity does not matter for communication",
+      "Keep the DD library on your communicator up to date — new transmitter firmware revisions often require updated descriptors for full access",
+      "Use the loop test function to verify valve/actuator response without disconnecting any wiring"
+    ]
+  },
+  {
+    "id": "insulation-tester-megger",
+    "category": "Insulation Testers",
+    "categoryIcon": "shield.lefthalf.filled",
+    "name": "Insulation Tester (Megger / Megohmmeter)",
+    "examples": ["Fluke 1587 FC", "Megger MIT430", "Fluke 1507", "Amprobe AMB-55"],
+    "usedFor": [
+      "Testing cable and motor winding insulation integrity",
+      "Detecting moisture ingress, physical damage, or degraded insulation in instrument cables",
+      "Pre-commissioning checks on new cable runs before connecting field instruments",
+      "Troubleshooting unexplained ground faults and leakage currents"
+    ],
+    "warnings": [
+      "A megger applies HIGH VOLTAGE DC — typically 250V, 500V, or 1000V — this WILL instantly destroy connected electronics",
+      "Capacitive cables retain a charge after testing — allow sufficient bleed-down time before reconnecting equipment",
+      "Select the correct test voltage for the cable insulation rating — consult cable specifications before testing"
+    ],
+    "doNots": [
+      "NEVER megger a cable while it is connected to PLC I/O cards, transmitters, or any electronic device — 500V or 1000V will destroy the electronics immediately",
+      "NEVER megger intrinsically safe (IS) circuits — the high test voltage permanently damages Zener barriers and galvanic isolators",
+      "Never megger while the circuit is energized or connected to a powered system"
+    ],
+    "tips": [
+      "Disconnect and isolate BOTH ends of the cable before applying test voltage",
+      "Healthy instrument cable insulation should read greater than 100 MΩ; new cable typically reads greater than 1 GΩ",
+      "Test conductor-to-conductor AND conductor-to-shield/ground for a complete insulation assessment",
+      "After testing, short the cable conductors to ground and hold briefly to discharge any stored capacitive charge before reconnecting"
+    ]
+  }
+]

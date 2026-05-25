@@ -1,0 +1,268 @@
+[
+  {
+    "id": "plc",
+    "term": "Programmable Logic Controller",
+    "abbreviation": "PLC",
+    "definition": "An industrial digital computer designed to control manufacturing and process automation. PLCs monitor input signals (sensors, switches), execute a stored program in a repeating scan cycle, and drive output signals (actuators, valves, drives). Ruggedized for industrial environments with wide temperature and vibration tolerance.",
+    "category": "Controllers & Systems"
+  },
+  {
+    "id": "dcs",
+    "term": "Distributed Control System",
+    "abbreviation": "DCS",
+    "definition": "A control system where control elements are distributed throughout the plant in field-mounted controllers rather than a single central unit. DCS systems are common in continuous processes (oil & gas, chemical, power generation) requiring coordination of many interacting control loops. Typically includes redundant controllers, I/O, and communications.",
+    "category": "Controllers & Systems"
+  },
+  {
+    "id": "hmi",
+    "term": "Human Machine Interface",
+    "abbreviation": "HMI",
+    "definition": "A panel, touchscreen, or software display that allows operators to monitor and control industrial processes. HMIs show process graphics (P&ID mimics), alarm lists, trend displays, and enable setpoint changes. They communicate with PLCs and DCS systems via industrial protocols.",
+    "category": "Controllers & Systems"
+  },
+  {
+    "id": "scada",
+    "term": "Supervisory Control and Data Acquisition",
+    "abbreviation": "SCADA",
+    "definition": "A system for monitoring and controlling industrial processes, typically over large geographic areas such as pipelines, utilities, or water treatment plants. SCADA collects data from remote RTUs and PLCs, displays it on central HMIs, and allows operators to issue commands. Emphasis on data acquisition and high-level supervision rather than tight real-time control.",
+    "category": "Controllers & Systems"
+  },
+  {
+    "id": "rtu",
+    "term": "Remote Terminal Unit",
+    "abbreviation": "RTU",
+    "definition": "A microprocessor-controlled field device that interfaces directly with sensors and actuators, collects process data, converts it to digital format, and transmits it to a SCADA master station. Also executes commands from the SCADA system. RTUs are designed for remote, often unmanned sites with reliable low-bandwidth communication.",
+    "category": "Controllers & Systems"
+  },
+  {
+    "id": "pid",
+    "term": "Proportional-Integral-Derivative Controller",
+    "abbreviation": "PID",
+    "definition": "The most common feedback control algorithm in process automation. Calculates a control output based on three terms: Proportional (output proportional to current error), Integral (eliminates steady-state offset by integrating error over time), and Derivative (dampens oscillation by responding to the rate of change of error). Tuning PID involves selecting Gain (Kp), Reset (Ki/Ti), and Rate (Kd/Td) values.",
+    "category": "Control Theory"
+  },
+  {
+    "id": "setpoint",
+    "term": "Setpoint",
+    "abbreviation": "SP",
+    "definition": "The target value the control loop is trying to maintain. The PID controller continuously compares the measured process variable to the setpoint and adjusts the output to minimize the difference (error). May be set by the operator or cascaded from a higher-level control strategy.",
+    "category": "Control Theory"
+  },
+  {
+    "id": "pv",
+    "term": "Process Variable",
+    "abbreviation": "PV",
+    "definition": "The actual measured value of the quantity being controlled — for example, the current temperature, pressure, flow rate, or level. The PID controller compares PV to SP to calculate the error. Also called the Measured Variable (MV) in some ISA standards.",
+    "category": "Control Theory"
+  },
+  {
+    "id": "control-output",
+    "term": "Controller Output",
+    "abbreviation": "OP / CV",
+    "definition": "The signal sent from the controller to the final control element (e.g., a control valve or VFD). The PID algorithm manipulates the output to drive the process variable toward the setpoint. Typically expressed as a percentage (0–100%) of the full output range, corresponding to 4-20mA to the final element.",
+    "category": "Control Theory"
+  },
+  {
+    "id": "cascade",
+    "term": "Cascade Control",
+    "abbreviation": null,
+    "definition": "A control strategy where the output of a primary (master) controller becomes the setpoint of a secondary (slave) controller. Used when an inner variable can be manipulated faster than the outer variable. Example: a flow controller (inner/slave) with its setpoint driven by a level controller (outer/master).",
+    "category": "Control Theory"
+  },
+  {
+    "id": "vfd",
+    "term": "Variable Frequency Drive",
+    "abbreviation": "VFD",
+    "definition": "A motor controller that varies the frequency and voltage supplied to an AC motor to control its speed. Also called Adjustable Speed Drive (ASD) or inverter. Widely used to control pumps, fans, and compressors. Significant energy savings over throttling valves since motor power consumption drops approximately with the cube of speed reduction.",
+    "category": "Drives & Motors"
+  },
+  {
+    "id": "asd",
+    "term": "Adjustable Speed Drive",
+    "abbreviation": "ASD",
+    "definition": "Alternative term for Variable Frequency Drive (VFD). Refers to any drive that adjusts motor speed. Includes AC VFDs, DC drives, and servo drives. The term is sometimes preferred in HVAC and building automation contexts.",
+    "category": "Drives & Motors"
+  },
+  {
+    "id": "modbus",
+    "term": "Modbus",
+    "abbreviation": null,
+    "definition": "A serial communication protocol developed by Modicon (now Schneider Electric) in 1979, now the most widely used industrial protocol. Uses a master-slave (client-server) architecture. Modbus RTU runs over serial (RS-232/RS-485) with binary encoding. Modbus TCP runs over Ethernet. Data is organized into coils (discrete output), discrete inputs, input registers (read-only 16-bit), and holding registers (read-write 16-bit).",
+    "category": "Communication Protocols"
+  },
+  {
+    "id": "hart",
+    "term": "Highway Addressable Remote Transducer",
+    "abbreviation": "HART",
+    "definition": "A communication protocol that superimposes a digital signal (FSK at 1200 baud, ±0.5mA) on top of the standard 4-20mA analog signal. The analog signal continues to work normally while HART communication occurs simultaneously. Allows remote configuration, diagnostics, and access to secondary variables without disturbing the process loop. Requires 230–600 Ω loop impedance to communicate.",
+    "category": "Communication Protocols"
+  },
+  {
+    "id": "profibus",
+    "term": "Process Field Bus",
+    "abbreviation": "PROFIBUS",
+    "definition": "A fieldbus standard developed by Siemens and others. PROFIBUS DP (Decentralized Periphery) is a fast token-passing bus used for device-level I/O (up to 12 Mbit/s on RS-485). PROFIBUS PA (Process Automation) uses 31.25 kbit/s on a two-wire bus that also powers field devices, and can be made intrinsically safe for hazardous areas.",
+    "category": "Communication Protocols"
+  },
+  {
+    "id": "bacnet",
+    "term": "Building Automation and Control Networks",
+    "abbreviation": "BACnet",
+    "definition": "A communication protocol developed by ASHRAE for building automation systems. Used in HVAC, lighting, fire detection, and access control. BACnet defines standard objects (analog input, binary output, schedule, etc.) with properties accessible via a common data model. BACnet/IP (over Ethernet) is the most common current implementation.",
+    "category": "Communication Protocols"
+  },
+  {
+    "id": "foundation-fieldbus",
+    "term": "Foundation Fieldbus",
+    "abbreviation": "FF",
+    "definition": "A fully digital bidirectional communication protocol for process automation. FF H1 (31.25 kbps) operates on a two-wire bus that simultaneously powers field devices and carries digital signals — no 4-20mA analog signal. Unlike HART, all communication is fully digital. Supports distributed control where control algorithms can execute inside the field device itself.",
+    "category": "Communication Protocols"
+  },
+  {
+    "id": "opc-ua",
+    "term": "OPC Unified Architecture",
+    "abbreviation": "OPC UA",
+    "definition": "A platform-independent, service-oriented communication standard for industrial data exchange. Provides secure and reliable data transfer from field level (PLCs, sensors) to enterprise systems and cloud. Unlike legacy OPC (Windows DCOM only), OPC UA runs on any platform including embedded Linux. Includes built-in security (authentication, encryption) and a structured information model.",
+    "category": "Communication Protocols"
+  },
+  {
+    "id": "transmitter",
+    "term": "Transmitter",
+    "abbreviation": null,
+    "definition": "A field instrument that measures a process variable (pressure, temperature, flow, level, or analytical measurement) and transmits the measurement as a standardized signal, most commonly 4-20mA DC. Transmitters include signal conditioning, linearization electronics, and are calibrated to output a precise, repeatable signal proportional to the process variable.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "4-20ma",
+    "term": "4-20 mA Current Loop",
+    "abbreviation": "4-20mA",
+    "definition": "The industry-standard analog signal for process instrumentation. 4mA represents 0% of the measurement range (live zero) and 20mA represents 100%. The live zero (4mA) enables broken-wire detection: a dead open-circuit reads 0mA, below the 4mA minimum, which the controller can detect as a fault. This is a major safety advantage over 0-20mA or 0-10V signals.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "dp-transmitter",
+    "term": "Differential Pressure Transmitter",
+    "abbreviation": "DP Transmitter",
+    "definition": "A pressure transmitter that measures the difference between two process pressures (high-side and low-side connections). Output is 4-20mA proportional to DP. Applications include: flow measurement (using an orifice plate, venturi, or pitot tube as primary element), liquid level (using hydrostatic head), and filter differential pressure monitoring.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "rtd",
+    "term": "Resistance Temperature Detector",
+    "abbreviation": "RTD",
+    "definition": "A temperature sensor made from a material (typically platinum) whose electrical resistance changes predictably with temperature. PT100 (100Ω at 0°C) and PT1000 (1000Ω at 0°C) are the most common. RTDs are more accurate and stable than thermocouples but slower to respond. 3-wire and 4-wire configurations are used to eliminate lead resistance errors.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "thermocouple",
+    "term": "Thermocouple",
+    "abbreviation": "TC",
+    "definition": "A temperature sensor formed by joining two different metals at one end (the measuring junction). The temperature difference between the measuring and reference junctions generates a small millivolt signal (Seebeck effect). Type K (Chromel-Alumel, -200 to 1372°C) is most common. Thermocouples are fast, rugged, and cover wide ranges but require cold junction compensation and are less accurate than RTDs.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "namur",
+    "term": "NAMUR Signal / NAMUR Sensor",
+    "abbreviation": "NAMUR",
+    "definition": "Refers to two related standards from NAMUR (the international process automation user association). NAMUR proximity sensors output 1.2mA (no target) or 2.1mA (target detected) on a two-wire circuit for use in intrinsically safe applications. NAMUR NE43 defines standard fault current levels for 4-20mA transmitters: below 3.6mA indicates a low fault; above 21.0mA indicates a high fault.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "positioner",
+    "term": "Valve Positioner",
+    "abbreviation": null,
+    "definition": "A device mounted on a control valve actuator that accepts a control signal (4-20mA) and accurately positions the valve stem regardless of packing friction, differential pressure, or actuator non-linearity. Digital (smart) positioners (HART, FF) provide advanced diagnostics, partial stroke testing (PST), travel limits, and limit switch outputs.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "solenoid-valve",
+    "term": "Solenoid Valve",
+    "abbreviation": "SOV",
+    "definition": "An electrically operated valve controlled by a discrete (on/off) signal. A coil generates a magnetic field that moves a plunger to open or close the valve. Common uses: pneumatic supply to control valve actuators for fail-safe shutdown, process isolation, and sampler triggering. Available in normally open (NO) and normally closed (NC) configurations.",
+    "category": "Field Instruments"
+  },
+  {
+    "id": "two-wire",
+    "term": "2-Wire Transmitter",
+    "abbreviation": null,
+    "definition": "A transmitter that uses the same two wires for both power supply and signal output. The loop power supply (typically 24VDC) both powers the transmitter and receives its 4-20mA output signal. The transmitter modulates how much current it draws to represent the measured value. Minimum loop supply voltage at the transmitter terminals is typically 10.5–12V DC.",
+    "category": "Wiring & Installation"
+  },
+  {
+    "id": "three-wire",
+    "term": "3-Wire Transmitter",
+    "abbreviation": null,
+    "definition": "A transmitter using separate wires for power supply and signal return. Typically: one positive power wire, one signal wire, and one common/negative return. More common in sensors with voltage output (0-10V) or in 3-wire RTD configurations, where the third wire compensates for lead resistance in the measurement circuit.",
+    "category": "Wiring & Installation"
+  },
+  {
+    "id": "four-wire",
+    "term": "4-Wire Transmitter",
+    "abbreviation": null,
+    "definition": "A transmitter with fully separate power supply connections (2 wires) and signal connections (2 wires). Used for higher-power transmitters, analyzers, or where complete power/signal isolation is required. Also refers to the 4-wire RTD connection (Kelvin connection) which provides the highest accuracy by completely eliminating lead resistance from the resistance measurement.",
+    "category": "Wiring & Installation"
+  },
+  {
+    "id": "intrinsic-safety",
+    "term": "Intrinsic Safety",
+    "abbreviation": "IS",
+    "definition": "A hazardous area protection method that limits the electrical energy available in a circuit to levels too low to ignite a flammable atmosphere under normal or single-fault conditions. Requires certified IS barriers or galvanic isolators in the safe area, certified IS-rated field devices, and dedicated IS cable segregation. Most common in Zone 1/2 (IEC) or Class I Div 1/2 (NEC) installations.",
+    "category": "Wiring & Installation"
+  },
+  {
+    "id": "explosion-proof",
+    "term": "Explosion Proof",
+    "abbreviation": "XP",
+    "definition": "A hazardous area enclosure rating (US/NEC terminology) indicating that the enclosure can contain any internal ignition without propagating the explosion to the surrounding atmosphere. The enclosure cools and quenches escaping gases through long threaded or flanged joints. Different concept from intrinsic safety: XP contains an explosion rather than preventing ignition. Rated for Class I, Division 1 or Division 2 locations.",
+    "category": "Wiring & Installation"
+  },
+  {
+    "id": "ai-io",
+    "term": "Analog Input",
+    "abbreviation": "AI",
+    "definition": "A PLC or DCS I/O module that accepts continuous analog signals (typically 4-20mA or 1-5V) from field transmitters and converts them to digital values via an internal ADC (Analog-to-Digital Converter). AI modules typically have 4, 8, or 16 channels per card with configurable signal type, range, and fault detection.",
+    "category": "I/O & Hardware"
+  },
+  {
+    "id": "ao-io",
+    "term": "Analog Output",
+    "abbreviation": "AO",
+    "definition": "A PLC or DCS I/O module that converts a digital value from the controller into an analog signal (typically 4-20mA or 0-10V) to drive final control elements such as control valves (via positioners), variable frequency drives, or other analog-controlled devices.",
+    "category": "I/O & Hardware"
+  },
+  {
+    "id": "di-io",
+    "term": "Discrete Input",
+    "abbreviation": "DI",
+    "definition": "A PLC or DCS I/O module that reads binary (ON/OFF) signals from field devices — limit switches, proximity switches, push buttons, relay contacts, or discrete outputs from other devices. DI modules typically accept 24VDC or 120/240VAC signals and have 8, 16, or 32 channels per card.",
+    "category": "I/O & Hardware"
+  },
+  {
+    "id": "do-io",
+    "term": "Discrete Output",
+    "abbreviation": "DO",
+    "definition": "A PLC or DCS I/O module that sends binary (ON/OFF) signals to field devices — solenoid valves, motor starter coils, indicator lights, alarm horns, or relay inputs. Output types include relay contacts (voltage-free), transistor (DC solid state), and TRIAC (AC solid state).",
+    "category": "I/O & Hardware"
+  },
+  {
+    "id": "sil",
+    "term": "Safety Integrity Level",
+    "abbreviation": "SIL",
+    "definition": "A discrete level (SIL 1–4) that defines the required performance of a Safety Instrumented Function (SIF) per IEC 61511. SIL 1 is the lowest (Probability of Failure on Demand 0.01–0.1) and SIL 4 is the highest (PFD 0.0001–0.00001). SIL ratings drive the selection, installation, and maintenance requirements for SIS components.",
+    "category": "Safety Systems"
+  },
+  {
+    "id": "sis",
+    "term": "Safety Instrumented System",
+    "abbreviation": "SIS",
+    "definition": "An independent system designed to bring a process to a predetermined safe state when process conditions exceed defined limits. Consists of sensors (initiators), a logic solver (safety PLC or relay system), and final elements (typically valves or circuit breakers). Must be designed, installed, and maintained per IEC 61511. Also called Emergency Shutdown System (ESD) or Safety Shutdown System (SSS).",
+    "category": "Safety Systems"
+  },
+  {
+    "id": "bpcs",
+    "term": "Basic Process Control System",
+    "abbreviation": "BPCS",
+    "definition": "The primary control system (DCS or PLC) responsible for normal process operation — controlling temperature, pressure, flow, and level to maintain desired operating conditions. Per IEC 61511, the BPCS and SIS should be independent systems to prevent a single failure from disabling both normal control and safety protection simultaneously.",
+    "category": "Safety Systems"
+  }
+]

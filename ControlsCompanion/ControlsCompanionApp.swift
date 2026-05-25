@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct ControlsCompanionApp: App {
+    let persistence = PersistenceController.shared
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView()
+                .environment(\.managedObjectContext, persistence.container.viewContext)
         }
     }
 }
