@@ -29,18 +29,30 @@ struct ToolsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(grouped, id: \.0) { category, items in
-                    Section {
-                        ForEach(items) { tool in
-                            NavigationLink(value: tool) {
-                                ToolRowView(tool: tool)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0, pinnedViews: .sectionHeaders) {
+                    ForEach(grouped, id: \.0) { category, items in
+                        Section {
+                            VStack(spacing: 10) {
+                                ForEach(items) { tool in
+                                    NavigationLink(value: tool) {
+                                        ToolCard(tool: tool)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
                             }
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 20)
+                        } header: {
+                            CategorySectionHeader(
+                                name: category,
+                                icon: items.first?.categoryIcon ?? "wrench",
+                                color: toolCategoryColor(category)
+                            )
                         }
-                    } header: {
-                        Label(category, systemImage: items.first?.categoryIcon ?? "wrench")
                     }
                 }
+                .padding(.top, 8)
             }
             .navigationTitle("Tools & Calibration")
             .searchable(text: $searchText, prompt: "Search tools, equipment…")
@@ -51,17 +63,105 @@ struct ToolsView: View {
     }
 }
 
-private struct ToolRowView: View {
-    let tool: CalibrationTool
+// MARK: - Category Section Header
+
+private struct CategorySectionHeader: View {
+    let name: String
+    let icon: String
+    let color: Color
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(tool.name)
-                .fontWeight(.medium)
-            Text(tool.examples.prefix(3).joined(separator: " · "))
-                .font(.caption)
+        HStack(spacing: 7) {
+            Image(systemName: icon)
+                .font(.caption.bold())
+                .foregroundStyle(color)
+            Text(name.uppercased())
+                .font(.caption.bold())
                 .foregroundStyle(.secondary)
+                .kerning(0.5)
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.regularMaterial)
+    }
+}
+
+// MARK: - Tool Card
+
+private struct ToolCard: View {
+    let tool: CalibrationTool
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var color: Color { toolCategoryColor(tool.category) }
+
+    var body: some View {
+        HStack(spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill(color.opacity(0.14))
+                    .frame(width: 50, height: 50)
+                Image(systemName: tool.categoryIcon)
+                    .font(.system(size: 21, weight: .semibold))
+                    .foregroundStyle(color)
+            }
+
+            VStack(alignment: .leading, spacing: 5) {
+                Text(tool.name)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.primary)
+
+                Text(tool.examples.prefix(2).joined(separator: " · "))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+
+                if !tool.doNots.isEmpty || !tool.warnings.isEmpty {
+                    HStack(spacing: 6) {
+                        if !tool.doNots.isEmpty {
+                            AlertBadge(count: tool.doNots.count,
+                                       icon: "xmark.octagon.fill", color: .red)
+                        }
+                        if !tool.warnings.isEmpty {
+                            AlertBadge(count: tool.warnings.count,
+                                       icon: "exclamationmark.triangle.fill", color: .orange)
+                        }
+                    }
+                }
+            }
+
+            Spacer(minLength: 0)
+
+            Image(systemName: "chevron.right")
+                .font(.caption.bold())
+                .foregroundStyle(.tertiary)
+        }
+        .padding(14)
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .shadow(
+            color: .black.opacity(colorScheme == .dark ? 0 : 0.05),
+            radius: 6, x: 0, y: 2
+        )
+    }
+}
+
+// MARK: - Alert Badge
+
+private struct AlertBadge: View {
+    let count: Int
+    let icon: String
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 3) {
+            Image(systemName: icon).font(.system(size: 9))
+            Text("\(count)").font(.caption2.bold())
+        }
+        .foregroundStyle(color)
+        .padding(.horizontal, 6)
         .padding(.vertical, 2)
+        .background(color.opacity(0.12))
+        .clipShape(Capsule())
     }
 }

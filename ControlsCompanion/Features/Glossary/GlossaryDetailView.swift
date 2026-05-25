@@ -6,26 +6,39 @@ struct GlossaryDetailView: View {
     @Environment(\.managedObjectContext) private var context
     @State private var isFavorited = false
 
+    private var catStyle: (icon: String, color: Color) { glossaryCategoryStyle(term.category) }
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 20) {
+
+                // Category badge
+                HStack(spacing: 6) {
+                    Image(systemName: catStyle.icon)
+                        .font(.caption.bold())
+                    Text(term.category)
+                        .font(.caption.bold())
+                }
+                .foregroundStyle(catStyle.color)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(catStyle.color.opacity(0.1))
+                .clipShape(Capsule())
+
+                // Abbreviation (large, accented)
                 if let abbr = term.abbreviation {
                     Text(abbr)
-                        .font(.title2.bold())
-                        .foregroundStyle(.secondary)
+                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .foregroundStyle(catStyle.color)
                 }
 
+                // Definition
                 Text(term.definition)
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
-
-                Divider()
-
-                Label(term.category, systemImage: "tag")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.primary)
             }
-            .padding()
+            .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .navigationTitle(term.term)

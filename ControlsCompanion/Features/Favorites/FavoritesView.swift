@@ -12,7 +12,10 @@ struct FavoritesView: View {
                     Text("My Notes").tag(1)
                 }
                 .pickerStyle(.segmented)
-                .padding()
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+
+                Divider()
 
                 if selectedTab == 0 {
                     SavedItemsView()
@@ -39,17 +42,12 @@ private struct SavedItemsView: View {
             ContentUnavailableView(
                 "No Saved Items",
                 systemImage: "star",
-                description: Text("Tap ⭐ on any tool or glossary term to save it here.")
+                description: Text("Tap ★ on any tool or glossary term to save it here.")
             )
         } else {
             List {
                 ForEach(favorites) { item in
-                    HStack(spacing: 12) {
-                        Image(systemName: item.sourceType == "tool" ? "wrench.and.screwdriver" : "book.closed")
-                            .foregroundStyle(.secondary)
-                            .frame(width: 24)
-                        Text(item.title)
-                    }
+                    SavedItemRow(item: item)
                 }
                 .onDelete { offsets in
                     offsets.forEach { context.delete(favorites[$0]) }
@@ -57,6 +55,38 @@ private struct SavedItemsView: View {
                 }
             }
         }
+    }
+}
+
+private struct SavedItemRow: View {
+    let item: FavoriteItem
+
+    private var iconName: String {
+        item.sourceType == "tool" ? "wrench.and.screwdriver" : "text.book.closed"
+    }
+    private var iconColor: Color {
+        item.sourceType == "tool" ? .blue : .teal
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(iconColor.opacity(0.12))
+                    .frame(width: 36, height: 36)
+                Image(systemName: iconName)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(iconColor)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title)
+                    .font(.subheadline.bold())
+                Text(item.sourceType == "tool" ? "Tool" : "Glossary")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 2)
     }
 }
 
@@ -79,8 +109,9 @@ private struct NotesListView: View {
                 List {
                     ForEach(notes) { note in
                         NavigationLink(value: note) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(note.title).fontWeight(.medium)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(note.title)
+                                    .font(.subheadline.bold())
                                 Text(note.content)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)

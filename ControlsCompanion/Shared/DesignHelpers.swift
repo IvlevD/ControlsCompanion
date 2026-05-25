@@ -1,0 +1,29 @@
+import SwiftUI
+
+// Accent color for each tool category
+func toolCategoryColor(_ category: String) -> Color {
+    switch category {
+    case "Pressure Calibrators":         return .blue
+    case "Pressure & Vacuum Hand Pumps": return .teal
+    case "Loop Calibrators":             return .cyan
+    case "Multimeters":                  return .indigo
+    case "HART Communicators":           return .purple
+    case "Insulation Testers":           return .orange
+    default:                             return .blue
+    }
+}
+
+// SF Symbol + accent color for each glossary category
+func glossaryCategoryStyle(_ category: String) -> (icon: String, color: Color) {
+    switch category {
+    case "Controllers & Systems":   return ("cpu",                                  .blue)
+    case "Control Theory":          return ("waveform.path.ecg",                    .purple)
+    case "Drives & Motors":         return ("bolt.circle",                          .orange)
+    case "Communication Protocols": return ("antenna.radiowaves.left.and.right",    .cyan)
+    case "Field Instruments":       return ("gauge",                                .teal)
+    case "Wiring & Installation":   return ("cable.connector",                      .green)
+    case "I/O & Hardware":          return ("square.grid.2x2",                      .indigo)
+    case "Safety Systems":          return ("shield.checkered",                     .red)
+    default:                        return ("questionmark.circle",                  .secondary)
+    }
+}
