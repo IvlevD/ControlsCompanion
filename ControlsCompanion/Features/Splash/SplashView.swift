@@ -7,6 +7,8 @@ struct SplashView: View {
             Image("SplashImage")
                 .resizable()
                 .scaledToFill()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
                 .ignoresSafeArea()
         }
     }
