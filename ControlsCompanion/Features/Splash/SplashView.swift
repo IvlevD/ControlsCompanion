@@ -2,14 +2,14 @@ import SwiftUI
 
 struct SplashView: View {
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
+        GeometryReader { geo in
             Image("SplashImage")
                 .resizable()
                 .scaledToFill()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(width: geo.size.width, height: geo.size.height)
                 .clipped()
-                .ignoresSafeArea()
         }
+        .background(Color.black)
+        .ignoresSafeArea()
     }
 }
