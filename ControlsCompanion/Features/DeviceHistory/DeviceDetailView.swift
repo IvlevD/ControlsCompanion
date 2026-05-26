@@ -30,7 +30,9 @@ struct DeviceDetailView: View {
                     }
                     .onDelete { offsets in
                         offsets.forEach {
-                            PhotoStorage.delete(entryID: entries[$0].id)
+                            let id = entries[$0].id
+                            PhotoStorage.delete(entryID: id)
+                            AttributionStore.remove(entryID: id)
                             context.delete(entries[$0])
                         }
                         try? context.save()
@@ -96,9 +98,17 @@ struct HistoryEntryRow: View {
                 }
             }
 
-            Text(relativeDate(entry.date))
-                .font(.caption2.bold())
-                .foregroundStyle(.cyan)
+            HStack(spacing: 8) {
+                Text(relativeDate(entry.date))
+                    .font(.caption2.bold())
+                    .foregroundStyle(.cyan)
+
+                if let attr = AttributionStore.attribution(for: entry.id) {
+                    Text("· by \(attr.name)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
         .padding(.vertical, 4)
         .onAppear {

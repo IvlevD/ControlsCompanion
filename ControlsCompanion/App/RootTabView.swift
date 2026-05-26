@@ -18,6 +18,9 @@ struct RootTabView: View {
             GlossaryView()
                 .tabItem { Label("Glossary", systemImage: "book.closed") }
 
+            TeamView()
+                .tabItem { Label("Team", systemImage: "person.3.fill") }
+
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
         }

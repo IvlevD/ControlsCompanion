@@ -112,8 +112,9 @@ struct HistoryEntryEditorView: View {
     }
 
     private func save() {
+        let isNew = entry == nil
         let target = entry ?? HistoryEntry(context: context)
-        if entry == nil {
+        if isNew {
             target.id = UUID().uuidString
             target.deviceID = deviceID
         }
@@ -122,6 +123,21 @@ struct HistoryEntryEditorView: View {
         target.date = date
         try? context.save()
         PhotoStorage.save(photos, entryID: target.id)
+
+        if isNew, let displayName = UserDefaults.standard.string(forKey: "CC_DisplayName") {
+            AttributionStore.record(entryID: target.id, name: displayName)
+            if CloudKitManager.shared.team != nil {
+                let entryTitle = target.title
+                let entryID = target.id
+                Task {
+                    await CloudKitManager.shared.publishActivity(
+                        entryID: entryID,
+                        entryTitle: entryTitle,
+                        deviceName: ""
+                    )
+                }
+            }
+        }
         dismiss()
     }
 }
