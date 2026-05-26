@@ -341,5 +341,112 @@
       "TC signals are millivolt-range — route test leads away from AC cables; 50/60 Hz induction causes reading instability",
       "For Type R, S, and B high-temperature TCs, millivolt output at low temperatures is very small — use a calibrator with rated accuracy for these types"
     ]
+  },
+  {
+    "id": "tubing-bending",
+    "title": "Stainless Instrument Tubing — Bending",
+    "instrumentType": "Tubing Installation",
+    "icon": "arrow.turn.up.right",
+    "overview": "Procedures for bending 1/4\", 3/8\", and 1/2\" OD stainless instrument tubing. Covers 90° bends with correct take-up calculations, parallel offsets, and 3-bend saddles. Accurate measurement and proper technique prevent kinked tubing, incorrect leg lengths, and rework.",
+    "requiredTools": [
+      "Imperial or Swagelok hand tube bender (sized for each OD)",
+      "Lever-type bender for 1/2\" OD if repeated bending required",
+      "Steel tape measure",
+      "Fine-tip marker or silver scribe",
+      "Tube cutter (not a hacksaw)",
+      "Deburring tool"
+    ],
+    "steps": [
+      {
+        "title": "Select the Correct Bender for the Tube OD",
+        "details": "Use a bender specifically sized for your tube's outside diameter. Never use a bender sized for a different OD — the wrong die groove will flatten or kink the tube wall. Confirm the bender radius matches site specifications (typically 3× OD radius for instrument tubing)."
+      },
+      {
+        "title": "90° Bend — Understand Take-Up",
+        "details": "Take-up (also called gain) is the extra length consumed by the bend arc. You must subtract take-up from your desired leg length when marking. Standard hand bender take-up values:\n• 1/4\" OD: 5/8\" (16 mm)\n• 3/8\" OD: 13/16\" (21 mm)\n• 1/2\" OD: 1-1/16\" (27 mm)\n\nFormula: Mark distance from tube end = Desired leg length − Take-up.\nExample: need a 6\" leg on 3/8\" tube → mark at 6\" − 13/16\" = 5-3/16\" from the end."
+      },
+      {
+        "title": "Making the 90° Bend",
+        "details": "Place the tube in the bender with your mark aligned to the bender's 0° arrow. Hold the tube firmly against the bender shoe with your thumb. Apply steady even pressure on the bender handle — do not rush or jerk. Bend to exactly 90° using the bender's degree scale. Over-bending and springing back causes stress cracks in stainless. Most hand benders spring back 2–3°, so stop at 92–93° and let go."
+      },
+      {
+        "title": "Parallel Offset — Calculate Bend Marks",
+        "details": "An offset clears an obstacle with two equal bends. To calculate:\n1. Measure the offset height H (how far you need to rise or drop)\n2. Choose your bend angle:\n   • 30°: distance between marks = H × 2.000 / shrink = H × 0.077\n   • 45°: distance between marks = H × 1.414 / shrink = H × 0.213\n   • 60°: distance between marks = H × 1.155 / shrink = H × 0.577\n\nExample: 45° offset, H = 3\" → marks 3 × 1.414 = 4-1/4\" apart.\nThe tube shortens (shrinks) by 3 × 0.213 = 5/8\" — account for this in the final leg length.\n\nMark both positions on the tube, make the first bend, rotate the tube 180° in the bender, and make the second bend at the same angle."
+      },
+      {
+        "title": "3-Bend Saddle — Cross an Obstruction",
+        "details": "A saddle crosses over a pipe or ridge using three bends. The standard saddle uses 45°–90°–45° or 22.5°–45°–22.5° depending on clearance needed.\n\nFor a 45°–90°–45° saddle over an obstruction of height H:\n1. Mark the center bend point\n2. Mark the two outer bend points at H × 1.414 on each side of center\n3. Make the CENTER 90° bend first\n4. Make the two outer 45° bends, bending away from the center bend\n\nAll three bends must be in the same plane — sight down the tube after each bend and keep them aligned. A slight twist in the plane creates a tubing run that twists rather than rising cleanly over the obstruction."
+      },
+      {
+        "title": "Verify and Adjust",
+        "details": "Hold the completed bend up against the run or use a square/level to verify angles and leg dimensions before cutting to final length. Minor corrections can be made by hand on stainless up to 3/8\" — support the tube on both sides of the bend and apply gentle uniform pressure. Never attempt a sharp re-bend at the same location — this creates a stress riser and will crack the tube in service."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting to subtract take-up — results in legs that are consistently too long by the take-up amount",
+      "Marking from the wrong end of the tube before cutting — always establish one reference end and mark from it",
+      "Making the offset second bend without rotating the tube 180° in the bender — produces a Z-shape instead of a parallel offset",
+      "Rushing the bend — uneven handle pressure causes oval cross-section and wall thinning at the bend"
+    ],
+    "warnings": [
+      "Never use a hacksaw to cut instrument tubing — the burr and angled cut will prevent the ferrule from seating correctly and cause fitting leaks",
+      "Never attempt to re-bend a kinked section — a kink is a permanent stress concentration that will crack under vibration or pressure cycling",
+      "On high-pressure service (above 1500 PSI), verify minimum wall thickness at the bend OD with site engineering before installation"
+    ]
+  },
+  {
+    "id": "tubing-cutting-fitting",
+    "title": "Stainless Tubing — Cutting and Ferrule Fitting Assembly",
+    "instrumentType": "Tubing Installation",
+    "icon": "scissors",
+    "overview": "Correct technique for cutting stainless instrument tubing and assembling Parker A-LOK / Swagelok-type compression fittings. A square, deburred cut and correct nut torque are the two most critical factors for a leak-free installation. Incorrect initial make-up is the leading cause of fitting leaks at startup.",
+    "requiredTools": [
+      "Tube cutter sized for the OD (1/4\", 3/8\", or 1/2\")",
+      "Deburring tool (reamer type or round file)",
+      "Two open-end wrenches matching the fitting nut size",
+      "Marker or silver scribe",
+      "Clean lint-free cloth"
+    ],
+    "steps": [
+      {
+        "title": "Cutting — Score and Rotate Technique",
+        "details": "Clamp the tube cutter on the cut line with light pressure — just enough to score the surface. Rotate the cutter fully around the tube. After each full rotation, advance the cutting wheel by a very small amount (1/4 turn of the tightening knob maximum). Repeat: light pressure, full rotation, small advance.\n\nNever apply heavy pressure and force through the cut in one or two rotations. Excessive pressure work-hardens stainless steel, leaves a large internal burr, and compresses the tube wall — all of which compromise the ferrule seal."
+      },
+      {
+        "title": "Verify a Square Cut",
+        "details": "Hold the cut end up to a light source and sight down the tube. The cut face must be perfectly perpendicular to the tube axis — no angle. An angled cut causes the front ferrule to contact the fitting cone unevenly, creating a leak path that cannot be fixed by additional tightening.\n\nIf the cut is angled, cut again 1/4\" further along the tube rather than attempting to re-square it with a file."
+      },
+      {
+        "title": "Deburr the Inside Diameter",
+        "details": "Use the reamer end of the deburring tool (or twist a slightly oversized drill bit by hand) to remove the internal burr left by the cutter wheel. The internal burr is always present after tube cutting. If not removed, it can break off in service and damage downstream instruments, valves, or I/O equipment.\n\nDeburr lightly — remove the burr only. Do not ream out the tube ID or bevel the inside edge excessively, as this reduces wall support at the ferrule bite point."
+      },
+      {
+        "title": "Assemble Ferrule and Nut onto Tube",
+        "details": "Slide components onto the tube in this exact order:\n1. Nut (threaded end first toward the tube end)\n2. Back ferrule\n3. Front ferrule\n\nInsert the tube fully into the fitting body until the tube bottoms out in the shoulder. This is the most critical step — if the tube is not fully bottomed, the ferrule bites in the wrong location and the fitting will leak or the tube will pull out under pressure.\n\nWith the tube bottomed, push forward and finger-tighten the nut completely before picking up a wrench."
+      },
+      {
+        "title": "Initial Make-Up — 1-1/4 Turns",
+        "details": "Mark the nut at the 6 o'clock position with a marker before tightening. Use two wrenches — one to hold the fitting body absolutely still, one to turn the nut. Tighten the nut exactly 1-1/4 turns from finger-tight. The mark will travel from 6 o'clock to approximately 4:30 (a bit past the 3 o'clock quarter-turn mark).\n\nThis is the factory-specified initial make-up for Parker A-LOK and Swagelok fittings. It swages the ferrules permanently onto the tube. Never attempt to achieve more than 1-1/4 turns — over-tightening deforms the ferrule and tube."
+      },
+      {
+        "title": "Re-Make Procedure (Disassembly and Reassembly)",
+        "details": "Once a fitting has been initially made up, the ferrules are permanently swaged to the tube. On reassembly:\n1. Ensure the tube is fully re-inserted and bottomed in the fitting\n2. Hand-tighten the nut to the point where the ferrule contacts the fitting cone\n3. Add only 1/4 turn with the wrench — no more\n\nAdding more than 1/4 turn on a re-make over-stresses the already-swaged ferrules and creates a leak."
+      },
+      {
+        "title": "Pressure Test Before Returning to Service",
+        "details": "After completing all connections, pressure-test the tubing circuit at 1.5× the maximum working pressure using clean dry nitrogen or instrument air. Apply test pressure, isolate, and hold for a minimum of 5 minutes while checking every fitting with a quality leak detection solution (not compressed-air-based soap alone for high-pressure circuits — use Snoop or equivalent).\n\nBubbles at any fitting indicate a leak. Do not over-tighten to stop a leak — the correct response is to de-pressurize, inspect the tube cut and assembly, disassemble if needed, and reassemble correctly."
+      }
+    ],
+    "commonMistakes": [
+      "Not bottoming the tube in the fitting before tightening — the single most common cause of fitting leaks and pull-out failures",
+      "Using a hacksaw instead of a tube cutter — produces an angled, burred cut that cannot seal correctly",
+      "Over-tightening on initial make-up — going past 1-1/4 turns deforms the ferrule and tube, creating a leak rather than preventing one",
+      "Tightening with a single wrench — torque reaction rotates the fitting body and twists the tubing run, applying torsional stress to the tube wall"
+    ],
+    "warnings": [
+      "Never pressure-test with oxygen service fluid unless the system is rated and cleaned for oxygen — use nitrogen for test medium whenever possible",
+      "Do not attempt to stop a leak by additional tightening on an installed high-pressure fitting — release pressure first, then inspect and disassemble",
+      "Stainless fittings and stainless nuts gall (seize) easily — apply a small amount of approved anti-seize paste to the nut threads on initial assembly in high-temperature or corrosive environments"
+    ]
   }
 ]

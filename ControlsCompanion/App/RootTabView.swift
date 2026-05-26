@@ -9,6 +9,9 @@ struct RootTabView: View {
             DeviceHistoryView()
                 .tabItem { Label("Job Notes", systemImage: "list.bullet.clipboard.fill") }
 
+            TroubleshootingView()
+                .tabItem { Label("Troubleshoot", systemImage: "stethoscope") }
+
             FavoritesView()
                 .tabItem { Label("Favorites", systemImage: "star") }
 

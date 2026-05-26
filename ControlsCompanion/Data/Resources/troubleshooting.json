@@ -1,0 +1,486 @@
+[
+  {
+    "id": "pt-frozen-output",
+    "deviceType": "Pressure Transmitter",
+    "deviceTypeIcon": "gauge",
+    "issue": "Output Frozen — Not Responding to Pressure Changes",
+    "symptoms": [
+      "Transmitter output stays at a constant mA value",
+      "Process changes have no effect on the reading",
+      "Trend shows a flat line where a varying signal is expected"
+    ],
+    "likelyCauses": [
+      "Impulse line plugged (most common in slurry, viscous, or cold service)",
+      "Isolation valve closed or only partially open",
+      "Frozen impulse line (cold climate, missing or failed heat trace)",
+      "Failed transmitter sensor element"
+    ],
+    "steps": [
+      {
+        "title": "Verify the Isolation Valve is Open",
+        "details": "At the transmitter manifold, confirm all block valves are fully open. A partially open valve creates a restriction that can cause a frozen or sluggish reading. This is the quickest check — confirm before doing anything else.",
+        "tool": null
+      },
+      {
+        "title": "Check Live Loop Current",
+        "details": "Connect the mA meter in series on the loop at the local terminal box. Confirm the reading matches what the DCS/controller shows. A mA reading that exactly matches the DCS rules out a wiring or I/O card issue — the transmitter itself is the source.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Connect HART and Read Sensor Status",
+        "details": "Connect the HART communicator across the loop at any convenient point (minimum 250Ω loop impedance required). Read the primary variable and check the device status register for any fault codes. A 'Sensor Failure' or 'Sensor Open' code confirms internal failure. A clean status with a stuck PV points to an impulse line issue.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "Apply Test Pressure Directly to Transmitter",
+        "details": "Close the block valve and connect a pneumatic hand pump to the vent/test port on the high side. Apply a small amount of pressure above the current reading. If the transmitter output responds to this direct pressure, the sensor is functional and the impulse line is the problem.",
+        "tool": "Pneumatic Hand Pump (Dry Gas / Air)"
+      },
+      {
+        "title": "Inspect and Clear Impulse Line",
+        "details": "If the impulse line is the cause, slowly crack the drain/vent valve at the low point of the impulse line and observe for flow. In liquid service, a plugged line may discharge a thick plug followed by clear fluid. In gas/steam service, check for condensate buildup. Flush or purge per site procedures.",
+        "tool": null
+      },
+      {
+        "title": "Check Heat Tracing (if applicable)",
+        "details": "In cold climates, verify the impulse line heat tracing is energized and functioning. Check the heat trace controller setpoint and actual measured temperature. A frozen impulse line may require thawing before the transmitter resumes normal operation.",
+        "tool": "True RMS Multimeter"
+      }
+    ],
+    "relatedTools": ["HART Field Communicator", "mA Loop Calibrator", "Pneumatic Hand Pump (Dry Gas / Air)", "True RMS Multimeter"]
+  },
+  {
+    "id": "pt-pegged-fault",
+    "deviceType": "Pressure Transmitter",
+    "deviceTypeIcon": "gauge",
+    "issue": "Output Pegged High (≥21 mA) or Low (≤3.6 mA)",
+    "symptoms": [
+      "Loop current at or above 21 mA — controller showing high alarm or full-scale reading",
+      "Loop current at or below 3.6 mA — controller showing low-fault alarm or zero reading",
+      "NAMUR NE43 fault indicated at DCS"
+    ],
+    "likelyCauses": [
+      "Transmitter configured to output NAMUR fault levels on sensor failure",
+      "Process overpressure event damaged the sensor",
+      "Loss of loop power (for low fault)",
+      "Wiring open circuit or short circuit",
+      "Water ingress into transmitter housing"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Actual Loop Current",
+        "details": "Connect the mA meter in series to measure the actual current. Confirm the fault level — below 3.6 mA is a low fault; above 21 mA is a high fault. This distinguishes a real over/under-range condition from a NAMUR fault state.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Check Loop Power Supply Voltage",
+        "details": "For low-fault (≤3.6 mA): measure DC voltage at the transmitter's supply terminals. Should be 12–45 VDC. If less than 12V, the transmitter may not have enough power to drive a valid output — check the panel power supply and any series fuses or diodes.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Read HART Fault Codes",
+        "details": "Connect the HART communicator and read the device status. A sensor failure code ('Primary Variable Out of Limits', 'Sensor Failure') with current at a NAMUR level confirms the transmitter is broadcasting a fault — not an actual process condition. Note any additional diagnostics such as electronics temperature or last sensor reading.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "Inspect Transmitter Housing for Moisture",
+        "details": "Remove the transmitter electronics cover (de-energize first if required by site procedure). Inspect for moisture, corrosion, or evidence of water ingress. Moisture in the electronics cavity is a common cause of erratic behavior and NAMUR faults. Dry out with clean dry air if safe to do so.",
+        "tool": null
+      },
+      {
+        "title": "Verify Process Conditions — Overpressure Check",
+        "details": "If the transmitter shows a high-fault after a known process event (pressure spike, relief valve lift), the sensing diaphragm may be damaged. Apply a controlled test pressure using the digital calibrator — if the transmitter does not respond normally across its range, the sensor has failed and the unit requires replacement.",
+        "tool": "Digital Pressure Calibrator"
+      }
+    ],
+    "relatedTools": ["mA Loop Calibrator", "True RMS Multimeter", "HART Field Communicator", "Digital Pressure Calibrator"]
+  },
+  {
+    "id": "pt-erratic-noisy",
+    "deviceType": "Pressure Transmitter",
+    "deviceTypeIcon": "gauge",
+    "issue": "Erratic or Noisy Output",
+    "symptoms": [
+      "Output fluctuating rapidly without corresponding process changes",
+      "Trend shows high-frequency noise or sporadic spikes",
+      "Controller going into oscillation or frequent alarming"
+    ],
+    "likelyCauses": [
+      "Partially plugged impulse line causing intermittent restriction",
+      "Gas pocket trapped in liquid-filled impulse line",
+      "Process turbulence at the tap (common near pump discharge or control valves)",
+      "Electrical noise or ground loop in the signal wiring",
+      "Loose terminal connection intermittently breaking the circuit"
+    ],
+    "steps": [
+      {
+        "title": "Increase Transmitter Damping",
+        "details": "Connect the HART communicator and navigate to the transmitter configuration. Increase the damping (response time) parameter — start with 2–5 seconds. If this eliminates the noise, the issue is process-side turbulence or measurement noise, not a wiring or mechanical fault.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "Inspect Impulse Lines for Partial Blockage or Gas Pockets",
+        "details": "In liquid-service applications, a partial blockage restricts flow without freezing the reading, causing intermittent surging. A gas pocket behaves similarly. Crack the high-side vent briefly to release any trapped gas. Observe if the reading stabilizes after venting.",
+        "tool": null
+      },
+      {
+        "title": "Check for Electrical Noise — AC on the Loop",
+        "details": "Set the multimeter to AC mV mode and measure across the loop wires. Any significant AC reading (above a few millivolts) indicates induced noise from nearby power cables. Also check that the cable shield is grounded at one end only — grounding both ends creates a ground loop.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check All Wiring Terminations",
+        "details": "Power down the loop (or place in manual) and inspect every terminal connection in the signal path — transmitter head terminals, field junction box, and marshalling panel. Tighten any loose screws. Reseat any ferrule-terminated wires. A loose connection causes intermittent high-resistance spikes.",
+        "tool": null
+      }
+    ],
+    "relatedTools": ["HART Field Communicator", "True RMS Multimeter"]
+  },
+  {
+    "id": "rtd-reading-ambient",
+    "deviceType": "Temperature Sensor (RTD / TC)",
+    "deviceTypeIcon": "thermometer.medium",
+    "issue": "RTD Reading Near Ambient Temperature",
+    "symptoms": [
+      "Temperature reading is at or near room temperature regardless of process temperature",
+      "Reading makes sense for ambient air, not for the process being measured",
+      "Transmitter may show a fault code indicating open circuit"
+    ],
+    "likelyCauses": [
+      "Open circuit in the RTD element or connecting wire",
+      "Broken lead wire inside the thermowell or conduit",
+      "Loose terminal connection breaking the circuit",
+      "Incorrect wiring — wrong terminals used for a 3-wire or 4-wire configuration"
+    ],
+    "steps": [
+      {
+        "title": "Read HART Fault Status",
+        "details": "Connect the HART communicator. An RTD open circuit typically shows as 'Sensor Open', 'Input Failure', or 'Primary Variable Out of Limits'. If the transmitter is configured to fail high (upscale), it may also output 21+ mA. Confirm the fault type.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "Measure Resistance at Transmitter Terminals",
+        "details": "Power down the transmitter and disconnect the RTD. Measure resistance between the RTD + and − terminals with the multimeter set to Ω. A Pt100 at 20°C ambient should read approximately 107.8Ω. An open circuit reads OL (infinite). A short reads near 0Ω.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Move Test to the Field Junction Box",
+        "details": "If the resistance is open at the transmitter head, disconnect the cable at the nearest field junction box and measure resistance from there. If resistance is normal at the JB but open at the transmitter, the fault is in the cable between the JB and transmitter. If open at the JB too, the fault is at the sensor or the sensor-to-JB wiring.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check Wiring Configuration",
+        "details": "Verify the 3-wire or 4-wire connection matches the transmitter's configured input wiring. A common mistake is wiring all three wires to the wrong terminal groups, leaving the sense wire unconnected. Refer to the transmitter wiring diagram.",
+        "tool": null
+      },
+      {
+        "title": "Test the RTD Element Directly",
+        "details": "If the cable is intact, withdraw the RTD from the thermowell and measure resistance directly at the sensor head leads with the multimeter. At room temperature, Pt100 should read ~107–110Ω. If open circuit here, the sensing element is broken — replace the RTD insert.",
+        "tool": "True RMS Multimeter"
+      }
+    ],
+    "relatedTools": ["True RMS Multimeter", "HART Field Communicator", "RTD / Thermocouple Calibrator"]
+  },
+  {
+    "id": "tc-reading-ambient",
+    "deviceType": "Temperature Sensor (RTD / TC)",
+    "deviceTypeIcon": "thermometer.medium",
+    "issue": "Thermocouple Reading Near Ambient (Open TC)",
+    "symptoms": [
+      "Temperature reading at or near room temperature regardless of process",
+      "Reading tracks ambient temperature changes rather than process changes",
+      "Transmitter outputting a NAMUR fault-level mA signal"
+    ],
+    "likelyCauses": [
+      "Open thermocouple junction — the measuring tip has broken",
+      "Broken TC extension cable or connection",
+      "Transmitter cold junction compensation (CJC) is producing the reading because there is no incoming TC signal",
+      "Reversed polarity creating a near-zero net millivolt signal"
+    ],
+    "steps": [
+      {
+        "title": "Confirm with HART Communicator",
+        "details": "Connect HART and check device status. An open TC is usually reported as 'Sensor Open' or 'Input Failure'. Also read the raw millivolt input if the transmitter provides it — near-zero mV confirms no TC signal is reaching the transmitter.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "Measure TC Millivolt Output at Junction Box",
+        "details": "Disconnect the TC extension cable at the nearest junction box. Set the multimeter to DC mV and measure across the TC leads (observe polarity: + to + terminal). At room temperature with a hot process, a Type K TC should show a positive mV signal. Zero or near-zero mV confirms open circuit between the sensor and this JB.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Measure at the Sensor Head",
+        "details": "If possible, measure millivolt output directly at the sensor head terminals. A healthy TC in a hot process will produce a clear positive mV signal. Zero mV here with a hot thermowell confirms the junction has failed.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check TC Polarity",
+        "details": "Verify the positive (+) TC lead connects to the positive terminal at every connection point. For Type K ANSI: Yellow is positive (+), Red is negative (−). Reversed connections cause a near-zero or negative signal that the transmitter may interpret as ambient temperature. Swap leads and observe if reading improves.",
+        "tool": null
+      },
+      {
+        "title": "Replace TC Insert if Open Junction Confirmed",
+        "details": "If the TC junction is confirmed open (zero mV with thermowell at process temperature), the sensing element has failed. Withdraw the TC insert, confirm the correct type, size, and insertion length, and replace with a matching insert.",
+        "tool": null
+      }
+    ],
+    "relatedTools": ["True RMS Multimeter", "HART Field Communicator", "RTD / Thermocouple Calibrator"]
+  },
+  {
+    "id": "temp-pegged-range",
+    "deviceType": "Temperature Sensor (RTD / TC)",
+    "deviceTypeIcon": "thermometer.medium",
+    "issue": "Temperature Reading Pegged at Maximum or Minimum Range",
+    "symptoms": [
+      "Reading locked at the top of the configured range (e.g., 850°C for a Pt100 transmitter)",
+      "Reading locked at the bottom of the range or below zero",
+      "No change in response to known process temperature changes"
+    ],
+    "likelyCauses": [
+      "Open circuit in RTD or TC causes upscale drive in most transmitters",
+      "Short circuit across RTD terminals causes a near-0Ω reading, interpreted as very low temperature",
+      "Reversed TC polarity drives the transmitter to the bottom of range",
+      "Transmitter configured to fail upscale or downscale on sensor fault"
+    ],
+    "steps": [
+      {
+        "title": "Check HART for Sensor Fault Code",
+        "details": "Connect the HART communicator. A fault code confirms the transmitter detected a sensor issue and is holding a fail-safe output rather than a real process reading. Note whether the transmitter is configured to fail upscale or downscale — this is set in the transmitter configuration.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "For Max-Range Peg — Check for Open Circuit",
+        "details": "Power down the transmitter input side and measure RTD resistance or TC millivolt output at the transmitter terminals. An RTD open circuit reads OL on the Ω scale. A TC open circuit reads 0.00 mV on the DC mV scale. Either confirms a broken sensor or wiring.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "For Min-Range Peg — Check for Short Circuit or Reversed Polarity",
+        "details": "For RTD: measure resistance at the terminals — near 0Ω indicates a short across the sensing element, which reads as extremely low temperature. For TC: check polarity — reversed TC leads produce a negative mV signal that drives the transmitter below the minimum range.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Simulate Correct Input with Calibrator",
+        "details": "Connect the RTD/TC calibrator and simulate mid-range input (50% of span). If the transmitter output responds correctly to the simulated signal, the transmitter electronics are functional — the fault is in the sensor or wiring only.",
+        "tool": "RTD / Thermocouple Calibrator"
+      }
+    ],
+    "relatedTools": ["True RMS Multimeter", "HART Field Communicator", "RTD / Thermocouple Calibrator"]
+  },
+  {
+    "id": "loop-dead-zero",
+    "deviceType": "4-20 mA Loop",
+    "deviceTypeIcon": "waveform.path",
+    "issue": "Dead Loop — No Current (0 mA)",
+    "symptoms": [
+      "Controller shows 0 mA or an open-circuit fault",
+      "Transmitter appears completely powered off",
+      "Voltage at the transmitter terminals measures 0 VDC"
+    ],
+    "likelyCauses": [
+      "Loop power supply off or fuse blown",
+      "Open circuit in wiring — broken wire, loose terminal, or failed cable",
+      "Failed transmitter — no current modulation",
+      "Polarity reversed at transmitter terminals"
+    ],
+    "steps": [
+      {
+        "title": "Measure Voltage at Transmitter Supply Terminals",
+        "details": "Set the multimeter to DC voltage and measure directly at the transmitter's + and − supply terminals. A healthy 2-wire loop should read 12–45 VDC. Less than 12V means insufficient power. Zero volts means the supply is not reaching the transmitter.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Trace the Power Supply Back to the Source",
+        "details": "If no voltage at the transmitter, trace backward: check voltage at the field junction box, then at the marshalling cabinet. At each point measure + to − . The location where voltage disappears locates the open circuit. Check fuses at every panel entry point.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check Transmitter Polarity",
+        "details": "Confirm the + (positive) supply wire connects to the + terminal of the transmitter. Reversed polarity on a 2-wire transmitter produces 0 mA output. The transmitter appears dead but is simply connected backwards.",
+        "tool": null
+      },
+      {
+        "title": "Inject a Known mA Signal to Test Wiring",
+        "details": "With the transmitter disconnected from the loop, connect the loop calibrator in SOURCE mode across the wiring going to the controller. Source 12 mA. If the controller reads 12 mA, the wiring and I/O card are functional — the fault is isolated to the transmitter itself.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Check Transmitter with Bench Power Supply",
+        "details": "If possible, apply 24 VDC directly to the transmitter terminals at the field and connect the mA meter in series. A functional transmitter will immediately produce a signal in the 4–20 mA range. Zero current with confirmed correct voltage and polarity indicates a failed transmitter.",
+        "tool": "mA Loop Calibrator"
+      }
+    ],
+    "relatedTools": ["True RMS Multimeter", "mA Loop Calibrator"]
+  },
+  {
+    "id": "loop-calibration-drift",
+    "deviceType": "4-20 mA Loop",
+    "deviceTypeIcon": "waveform.path",
+    "issue": "Loop Reading Drifted — Output Not Matching Process",
+    "symptoms": [
+      "Transmitter reading does not match an independent reference measurement",
+      "Zero or span has shifted since last calibration",
+      "Operator reports reading is consistently high or low by a fixed amount"
+    ],
+    "likelyCauses": [
+      "Calibration drift over time — normal for all instruments",
+      "Process condition change — tapping point obstructed, or process fluid properties changed",
+      "Transmitter range (LRV/URV) was changed but output was not recalibrated",
+      "Loop resistance has changed, affecting the 4-20mA signal level at the I/O card"
+    ],
+    "steps": [
+      {
+        "title": "Verify Actual Loop Current at the Transmitter",
+        "details": "Connect the mA meter in series at the transmitter head. Compare the actual mA output to what the DCS is reading. A discrepancy here indicates a wiring resistance issue or I/O card calibration drift — the transmitter output is correct but the controller is misreading it.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Apply a Known Reference Condition",
+        "details": "For a pressure transmitter: isolate and vent to atmosphere to apply 0 PSI (should give 4.000 mA). For temperature: use a dry block or ice bath for a known reference temperature. Compare transmitter output to expected mA for that reference condition.",
+        "tool": "Digital Pressure Calibrator"
+      },
+      {
+        "title": "Read As-Found Values with HART",
+        "details": "Connect the HART communicator and read the primary variable, percent range, and loop current simultaneously. This gives the complete as-found snapshot before making any adjustments. Record these values — they become the as-found calibration record.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "Perform Zero and Span Trim",
+        "details": "Using the HART communicator, navigate to the sensor trim menu. Apply 0% reference condition and execute zero trim. Apply 100% reference condition and execute span trim. Re-check all five calibration points (0, 25, 50, 75, 100%) after trimming.",
+        "tool": "HART Field Communicator"
+      }
+    ],
+    "relatedTools": ["mA Loop Calibrator", "HART Field Communicator", "Digital Pressure Calibrator"]
+  },
+  {
+    "id": "valve-not-responding",
+    "deviceType": "Control Valve",
+    "deviceTypeIcon": "dial.medium",
+    "issue": "Valve Not Responding to Controller Signal",
+    "symptoms": [
+      "Controller output changing but valve position not following",
+      "Positioner feedback shows valve at a fixed position regardless of demand",
+      "Manual mode output changes produce no actuator movement"
+    ],
+    "likelyCauses": [
+      "Instrument air supply lost or too low",
+      "4-20 mA signal not reaching the positioner",
+      "Positioner configuration issue or fault",
+      "Valve mechanically seized — packing over-tightened or stem corrosion",
+      "Solenoid valve on air supply de-energized (valve in shutdown state)"
+    ],
+    "steps": [
+      {
+        "title": "Verify Instrument Air Supply Pressure",
+        "details": "Check the local supply pressure gauge on the positioner or actuator supply regulator. Instrument air supply should typically be 60–100 PSI. Low or no supply pressure means the actuator has no motive force regardless of the signal. Check the air header and filter regulator upstream.",
+        "tool": null
+      },
+      {
+        "title": "Confirm 4-20 mA Signal at Positioner Input",
+        "details": "Connect the mA meter in series at the positioner signal input terminals. Vary the controller output from 0–100% and confirm the mA changes accordingly (4–20 mA). If no signal change is seen, the fault is upstream in the wiring or I/O card, not the valve or positioner.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Check for Shutdown Solenoid",
+        "details": "Many valves have a solenoid valve on the air supply that de-energizes during an ESD trip, locking the valve in its fail-safe position. Confirm the SOV is energized. Measure supply voltage across the SOV coil with the multimeter — 0V indicates the SOV is de-energized or its coil has failed.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Stroke Valve Using Positioner Local Mode",
+        "details": "Most digital positioners have a local pushbutton or manual output mode. Use this to command the positioner directly (bypassing the 4-20 mA input). If the valve moves in local mode, the positioner is functional and the fault is in the 4-20 mA signal path.",
+        "tool": null
+      },
+      {
+        "title": "Connect HART and Run Partial Stroke Test",
+        "details": "Connect the HART communicator to the positioner. Navigate to the diagnostics menu and initiate a partial stroke test or manual position command. The positioner will report internal diagnostics including any friction, travel limits, or actuator faults detected.",
+        "tool": "HART Field Communicator"
+      }
+    ],
+    "relatedTools": ["mA Loop Calibrator", "True RMS Multimeter", "HART Field Communicator"]
+  },
+  {
+    "id": "valve-hunting",
+    "deviceType": "Control Valve",
+    "deviceTypeIcon": "dial.medium",
+    "issue": "Valve Hunting / Oscillating Continuously",
+    "symptoms": [
+      "Valve stem continuously moving back and forth around a set position",
+      "Controller output stable but valve position not stable",
+      "Audible chattering or thumping from the actuator"
+    ],
+    "likelyCauses": [
+      "Positioner proportional band (sensitivity) set too high",
+      "Instrument air supply pressure fluctuating",
+      "Stick-slip from worn or over-tightened packing — valve jumps when it finally moves",
+      "PID controller tuning issue — hunting stops when controller is in manual"
+    ],
+    "steps": [
+      {
+        "title": "Switch Controller to Manual Mode",
+        "details": "Place the PID controller in manual mode and hold the output at a fixed value. If the hunting stops immediately, the source is a control tuning issue — not a mechanical or pneumatic problem. If hunting continues in manual, the problem is in the positioner, actuator, or air supply.",
+        "tool": null
+      },
+      {
+        "title": "Check Air Supply Stability",
+        "details": "Monitor the actuator supply pressure with the gauge or a test connection. Fluctuating supply pressure (caused by a worn regulator, low header pressure, or competing demand) causes the actuator to hunt. A steady supply that fails to hold position suggests positioner sensitivity.",
+        "tool": null
+      },
+      {
+        "title": "Adjust Positioner Dead Band or Proportional Band",
+        "details": "Connect the HART communicator to the positioner. Navigate to positioner tuning parameters and increase the dead band or decrease the sensitivity/gain. A small dead band improvement can completely eliminate hunting caused by over-sensitivity without affecting steady-state positioning accuracy.",
+        "tool": "HART Field Communicator"
+      },
+      {
+        "title": "Check Packing for Stick-Slip",
+        "details": "Observe valve movement closely. If the valve stays still then suddenly jumps — this is stick-slip from packing friction. The actuator builds pressure until it overcomes static friction, then overshoots, then reverses. Reducing packing gland torque slightly (within allowable limits) or applying graphite can reduce stick-slip.",
+        "tool": null
+      }
+    ],
+    "relatedTools": ["HART Field Communicator", "True RMS Multimeter"]
+  },
+  {
+    "id": "vfd-not-starting",
+    "deviceType": "VFD / Motor Drive",
+    "deviceTypeIcon": "bolt.circle",
+    "issue": "VFD Not Starting — Motor Fails to Run",
+    "symptoms": [
+      "Start command sent but motor does not run",
+      "VFD display shows a fault code",
+      "Motor runs briefly then trips"
+    ],
+    "likelyCauses": [
+      "VFD in fault state — requires manual reset before restart",
+      "Missing start permissive from interlock or safety system",
+      "Low input voltage or phase loss on the incoming supply",
+      "Motor overtemperature — thermal protection has tripped",
+      "4-20 mA speed reference signal missing or out of range"
+    ],
+    "steps": [
+      {
+        "title": "Read the Active Fault Code on the VFD Display",
+        "details": "Check the VFD keypad/display for the current fault code. Common faults: OC (overcurrent), OV (overvoltage), UV (undervoltage), OL (overload), OT (overtemperature), GF (ground fault), PH (phase loss). The fault code is the single most useful diagnostic — look it up in the drive manual before doing anything else.",
+        "tool": null
+      },
+      {
+        "title": "Verify Input Supply Voltage and Phase Balance",
+        "details": "Measure all three input phase voltages at the VFD input terminals (L1, L2, L3) with the multimeter set to AC voltage. All three should be within ±10% of the nominal voltage and balanced within 2% of each other. A missing phase or significant imbalance causes the drive to trip and refuse to start.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check the Start Command Signal",
+        "details": "Verify the digital start input to the VFD is energized. Measure voltage at the VFD digital input terminal — typically 24 VDC for a run command. Also check for any permissive interlocks (flow switches, pressure switches, level switches) that must be satisfied before the VFD will accept a start.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Verify the Speed Reference Signal",
+        "details": "If the VFD is driven from a 4-20 mA speed reference from a PLC or controller, connect the mA meter in series on the reference input. Confirm the signal is present and within range (4–20 mA). Some VFDs will not run if the reference is at 0 mA (below the 4 mA minimum) — they interpret this as a signal loss fault.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Reset Fault and Attempt Restart",
+        "details": "After correcting the root cause, clear the fault using the VFD keypad or remote reset input. Issue a start command and monitor the output current during acceleration. Increasing current above the drive's rated output within a few seconds indicates a mechanical overload — check for a seized bearing or blocked impeller before repeated restart attempts.",
+        "tool": "True RMS Multimeter"
+      }
+    ],
+    "relatedTools": ["True RMS Multimeter", "mA Loop Calibrator"]
+  }
+]

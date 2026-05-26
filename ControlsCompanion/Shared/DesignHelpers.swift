@@ -14,6 +14,18 @@ func toolCategoryColor(_ category: String) -> Color {
     }
 }
 
+// SF Symbol + accent color for each troubleshooting device type
+func troubleshootDeviceStyle(_ deviceType: String) -> (icon: String, color: Color) {
+    switch deviceType {
+    case "Pressure Transmitter":        return ("gauge",              .blue)
+    case "Temperature Sensor (RTD / TC)": return ("thermometer.medium", .red)
+    case "4-20 mA Loop":                return ("waveform.path",      .cyan)
+    case "Control Valve":               return ("dial.medium",         .purple)
+    case "VFD / Motor Drive":           return ("bolt.circle",         .orange)
+    default:                            return ("questionmark.circle", .secondary)
+    }
+}
+
 // SF Symbol + accent color for each glossary category
 func glossaryCategoryStyle(_ category: String) -> (icon: String, color: Color) {
     switch category {
