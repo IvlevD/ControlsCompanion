@@ -18,6 +18,13 @@ struct UtilitiesView: View {
                                    title: "Thermocouple Chart",
                                    subtitle: "Wire colors, polarity & temperature ranges")
                     }
+
+                    NavigationLink(destination: OvationCheatSheetView()) {
+                        utilityRow(icon: "cpu",
+                                   color: .blue,
+                                   title: "Ovation Cheat Sheet",
+                                   subtitle: "I/O address format & module status LEDs")
+                    }
                 }
             }
             .listStyle(.insetGrouped)
