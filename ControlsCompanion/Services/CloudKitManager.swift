@@ -8,6 +8,7 @@ final class CloudKitManager {
     static let shared = CloudKitManager()
 
     var team: CCTeam?
+    var teamCode: String = UserDefaults.standard.string(forKey: "CC_TeamCode") ?? ""
     var members: [CCTeamMember] = []
     var activities: [CCActivity] = []
     var isLoading = false
@@ -62,6 +63,7 @@ final class CloudKitManager {
             team = CCTeam(record: saved)
             UserDefaults.standard.set(code, forKey: "CC_TeamCode")
             UserDefaults.standard.set(ownerName, forKey: "CC_DisplayName")
+            teamCode = code
             await addSelfAsMember(teamCode: code, userID: ownerID, displayName: ownerName)
             await loadTeamData(code: code)
         } catch {
@@ -87,6 +89,7 @@ final class CloudKitManager {
             team = CCTeam(record: record)
             UserDefaults.standard.set(code.uppercased(), forKey: "CC_TeamCode")
             UserDefaults.standard.set(displayName, forKey: "CC_DisplayName")
+            teamCode = code.uppercased()
             await addSelfAsMember(teamCode: code.uppercased(), userID: userID, displayName: displayName)
             await loadTeamData(code: code.uppercased())
         } catch {
@@ -190,6 +193,7 @@ final class CloudKitManager {
 
             team = CCTeam(record: saved)
             UserDefaults.standard.set(newCode, forKey: "CC_TeamCode")
+            teamCode = newCode
         } catch {
             self.error = "Failed to regenerate invite code."
         }
@@ -197,6 +201,7 @@ final class CloudKitManager {
 
     func leaveTeam() {
         UserDefaults.standard.removeObject(forKey: "CC_TeamCode")
+        teamCode = ""
         team = nil
         members = []
         activities = []

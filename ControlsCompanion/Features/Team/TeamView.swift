@@ -2,11 +2,10 @@ import SwiftUI
 
 struct TeamView: View {
     @Environment(CloudKitManager.self) private var ck
-    @AppStorage("CC_TeamCode") private var teamCode: String = ""
 
     var body: some View {
         Group {
-            if !teamCode.isEmpty {
+            if !ck.teamCode.isEmpty {
                 TeamDashboardView()
                     .environment(ck)
             } else {
@@ -14,8 +13,8 @@ struct TeamView: View {
             }
         }
         .task {
-            if !teamCode.isEmpty, ck.team == nil {
-                await ck.loadTeamData(code: teamCode)
+            if !ck.teamCode.isEmpty, ck.team == nil {
+                await ck.loadTeamData(code: ck.teamCode)
             }
         }
     }
