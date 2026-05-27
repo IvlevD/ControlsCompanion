@@ -13,7 +13,7 @@ final class CloudKitManager {
     var isLoading = false
     var error: String?
 
-    private let db = CKContainer.default().publicCloudDatabase
+    private var db: CKDatabase { CKContainer.default().publicCloudDatabase }
 
     private static let inviteCodeChars = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
 
