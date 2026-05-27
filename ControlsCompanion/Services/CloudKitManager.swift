@@ -20,12 +20,8 @@ final class CloudKitManager {
     // MARK: - Account
 
     func checkiCloudAccount() async -> Bool {
-        do {
-            let status = try await CKContainer.default().accountStatus()
-            return status == .available
-        } catch {
-            return false
-        }
+        // ubiquityIdentityToken is safe to call even before CloudKit is fully provisioned
+        return FileManager.default.ubiquityIdentityToken != nil
     }
 
     func currentUserID() async -> String? {
