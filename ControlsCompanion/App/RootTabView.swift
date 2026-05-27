@@ -1,31 +1,184 @@
 import SwiftUI
 
-struct RootTabView: View {
-    var body: some View {
-        TabView {
-            ToolsView()
-                .tabItem { Label("Test Equipment", systemImage: "wrench.and.screwdriver") }
+// MARK: - Tab Definition
 
-            DeviceHistoryView()
-                .tabItem { Label("Job Notes", systemImage: "list.bullet.clipboard.fill") }
+enum AppTab: CaseIterable, Hashable {
+    case troubleshoot, testEquipment, utilities, team
+    case favorites, jobNotes, glossary, settings
+
+    /// Label shown in the tab bar (kept short to fit 1/5 screen width)
+    var tabLabel: String {
+        switch self {
+        case .troubleshoot:  return "Troubleshoot"
+        case .testEquipment: return "Equipment"
+        case .utilities:     return "Utilities"
+        case .team:          return "Team"
+        case .favorites:     return "Favorites"
+        case .jobNotes:      return "Job Notes"
+        case .glossary:      return "Glossary"
+        case .settings:      return "Settings"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .troubleshoot:  return "stethoscope"
+        case .testEquipment: return "wrench.and.screwdriver"
+        case .utilities:     return "function"
+        case .team:          return "person.3.fill"
+        case .favorites:     return "star"
+        case .jobNotes:      return "list.bullet.clipboard.fill"
+        case .glossary:      return "book.closed"
+        case .settings:      return "gearshape"
+        }
+    }
+}
+
+// MARK: - Root View
+
+struct RootTabView: View {
+
+    @State private var selectedTab: AppTab = .troubleshoot
+    @State private var showingMore = false
+
+    private let page1: [AppTab] = [.troubleshoot, .testEquipment, .utilities, .team]
+    private let page2: [AppTab] = [.favorites, .jobNotes, .glossary, .settings]
+    private let barHeight: CGFloat = 49
+
+    var body: some View {
+        GeometryReader { geo in
+            let safeBottom  = geo.safeAreaInsets.bottom
+            let totalBottom = barHeight + safeBottom
+
+            ZStack(alignment: .bottom) {
+
+                // ── Content (all views always alive, state preserved) ──
+                contentStack
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.bottom, totalBottom)
+
+                // ── Custom Tab Bar ────────────────────────────────────
+                VStack(spacing: 0) {
+                    Divider()
+
+                    // Sliding two-page strip, clipped to screen width
+                    ZStack(alignment: .leading) {
+                        Color.clear
+                        HStack(spacing: 0) {
+                            tabPage(tabs: page1,
+                                    toggleLabel: "More",
+                                    toggleIcon:  "ellipsis.circle",
+                                    pageWidth:   geo.size.width)
+
+                            tabPage(tabs: page2,
+                                    toggleLabel: "Back",
+                                    toggleIcon:  "chevron.backward.circle",
+                                    pageWidth:   geo.size.width)
+                        }
+                        .offset(x: showingMore ? -geo.size.width : 0)
+                        .animation(.easeInOut(duration: 0.3), value: showingMore)
+                    }
+                    .frame(width: geo.size.width, height: barHeight)
+                    .clipped()
+
+                    // Fill home indicator area with background
+                    Color(UIColor.systemBackground)
+                        .frame(height: safeBottom)
+                }
+                .background(Color(UIColor.systemBackground))
+                .ignoresSafeArea(edges: .bottom)
+            }
+            .ignoresSafeArea(edges: .bottom)
+        }
+    }
+
+    // MARK: - Tab Page Builder
+
+    @ViewBuilder
+    private func tabPage(tabs: [AppTab], toggleLabel: String,
+                         toggleIcon: String, pageWidth: CGFloat) -> some View {
+        let itemWidth = pageWidth / 5
+
+        HStack(spacing: 0) {
+            ForEach(tabs, id: \.self) { tab in
+                Button {
+                    selectedTab = tab
+                } label: {
+                    tabItemView(tab)
+                        .frame(width: itemWidth, height: barHeight)
+                }
+                .buttonStyle(.plain)
+            }
+
+            // More / Back toggle button
+            Button {
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    showingMore.toggle()
+                }
+            } label: {
+                VStack(spacing: 3) {
+                    Image(systemName: toggleIcon)
+                        .font(.system(size: 22))
+                    Text(toggleLabel)
+                        .font(.system(size: 10))
+                }
+                .foregroundStyle(.gray)
+                .frame(width: itemWidth, height: barHeight)
+            }
+            .buttonStyle(.plain)
+        }
+        .frame(width: pageWidth)
+    }
+
+    @ViewBuilder
+    private func tabItemView(_ tab: AppTab) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: tab.icon)
+                .font(.system(size: 22))
+            Text(tab.tabLabel)
+                .font(.system(size: 10))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .foregroundStyle(selectedTab == tab ? Color.cyan : Color.gray)
+    }
+
+    // MARK: - Content Stack
+
+    @ViewBuilder
+    private var contentStack: some View {
+        ZStack {
+            TroubleshootingView()
+                .opacity(selectedTab == .troubleshoot  ? 1 : 0)
+                .allowsHitTesting(selectedTab == .troubleshoot)
+
+            ToolsView()
+                .opacity(selectedTab == .testEquipment ? 1 : 0)
+                .allowsHitTesting(selectedTab == .testEquipment)
 
             UtilitiesView()
-                .tabItem { Label("Utilities", systemImage: "function") }
-
-            TroubleshootingView()
-                .tabItem { Label("Troubleshoot", systemImage: "stethoscope") }
-
-            FavoritesView()
-                .tabItem { Label("Favorites", systemImage: "star") }
-
-            GlossaryView()
-                .tabItem { Label("Glossary", systemImage: "book.closed") }
+                .opacity(selectedTab == .utilities     ? 1 : 0)
+                .allowsHitTesting(selectedTab == .utilities)
 
             TeamView()
-                .tabItem { Label("Team", systemImage: "person.3.fill") }
+                .opacity(selectedTab == .team          ? 1 : 0)
+                .allowsHitTesting(selectedTab == .team)
+
+            FavoritesView()
+                .opacity(selectedTab == .favorites     ? 1 : 0)
+                .allowsHitTesting(selectedTab == .favorites)
+
+            DeviceHistoryView()
+                .opacity(selectedTab == .jobNotes      ? 1 : 0)
+                .allowsHitTesting(selectedTab == .jobNotes)
+
+            GlossaryView()
+                .opacity(selectedTab == .glossary      ? 1 : 0)
+                .allowsHitTesting(selectedTab == .glossary)
 
             SettingsView()
-                .tabItem { Label("Settings", systemImage: "gearshape") }
+                .opacity(selectedTab == .settings      ? 1 : 0)
+                .allowsHitTesting(selectedTab == .settings)
         }
     }
 }
