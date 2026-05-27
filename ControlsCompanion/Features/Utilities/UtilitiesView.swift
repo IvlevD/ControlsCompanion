@@ -6,29 +6,43 @@ struct UtilitiesView: View {
             List {
                 Section {
                     NavigationLink(destination: MAToolView()) {
-                        HStack(spacing: 14) {
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 10)
-                                    .fill(Color.cyan.opacity(0.15))
-                                    .frame(width: 44, height: 44)
-                                Image(systemName: "arrow.left.arrow.right")
-                                    .font(.system(size: 18, weight: .semibold))
-                                    .foregroundStyle(.cyan)
-                            }
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("mA Tool")
-                                    .font(.headline)
-                                Text("Loop converter & signal calculator")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .padding(.vertical, 4)
+                        utilityRow(icon: "arrow.left.arrow.right",
+                                   color: .cyan,
+                                   title: "mA Tool",
+                                   subtitle: "Loop converter & signal calculator")
+                    }
+
+                    NavigationLink(destination: ThermocoupleChartView()) {
+                        utilityRow(icon: "thermometer.medium",
+                                   color: .red,
+                                   title: "Thermocouple Chart",
+                                   subtitle: "Wire colors, polarity & temperature ranges")
                     }
                 }
             }
             .listStyle(.insetGrouped)
             .navigationTitle("Utilities")
         }
+    }
+
+    private func utilityRow(icon: String, color: Color, title: String, subtitle: String) -> some View {
+        HStack(spacing: 14) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(color.opacity(0.15))
+                    .frame(width: 44, height: 44)
+                Image(systemName: icon)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(color)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.headline)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
     }
 }
