@@ -3,6 +3,7 @@ import SwiftUI
 struct SetupTeamView: View {
     @Environment(CloudKitManager.self) private var ck
     @State private var mode: Mode = .choose
+    @State private var showError = false
     @State private var displayName = ""
     @State private var teamName = ""
     @State private var joinCode = ""
@@ -29,18 +30,17 @@ struct SetupTeamView: View {
                         }
                     }
 
-                    if let err = ck.error {
-                        Text(err)
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
-                    }
                 }
                 .padding(24)
             }
             .navigationTitle("Team Setup")
             .navigationBarTitleDisplayMode(.inline)
+            .alert("Error", isPresented: $showError) {
+                Button("OK", role: .cancel) { ck.error = nil }
+            } message: {
+                Text(ck.error ?? "")
+            }
+            .onChange(of: ck.error) { _, new in showError = new != nil }
         }
         .task { await checkiCloud() }
     }

@@ -13,15 +13,20 @@ final class CloudKitManager {
     var isLoading = false
     var error: String?
 
-    private var db: CKDatabase { CKContainer.default().publicCloudDatabase }
+    private let container = CKContainer(identifier: "iCloud.com.danielivlev.ControlsCompanion")
+    private var db: CKDatabase { container.publicCloudDatabase }
 
     private static let inviteCodeChars = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
 
     // MARK: - Account
 
     func checkiCloudAccount() async -> Bool {
-        // ubiquityIdentityToken is safe to call even before CloudKit is fully provisioned
-        return FileManager.default.ubiquityIdentityToken != nil
+        do {
+            let status = try await container.accountStatus()
+            return status == .available
+        } catch {
+            return FileManager.default.ubiquityIdentityToken != nil
+        }
     }
 
     func currentUserID() async -> String? {
