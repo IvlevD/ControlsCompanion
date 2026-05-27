@@ -180,7 +180,7 @@ final class CloudKitManager {
                 _ = try? await db.save(updated)
             }
             // Delete old team record
-            try? await db.deleteRecord(withID: currentTeam.record.recordID)
+            _ = try? await db.deleteRecord(withID: currentTeam.record.recordID)
 
             team = CCTeam(record: saved)
             UserDefaults.standard.set(newCode, forKey: "CC_TeamCode")

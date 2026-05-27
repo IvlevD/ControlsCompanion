@@ -1,4 +1,5 @@
 import SwiftUI
+import CloudKit
 
 struct TeamDashboardView: View {
     private let ck = CloudKitManager.shared
