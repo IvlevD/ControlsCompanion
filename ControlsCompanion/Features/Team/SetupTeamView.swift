@@ -4,6 +4,7 @@ struct SetupTeamView: View {
     @Environment(CloudKitManager.self) private var ck
     @State private var mode: Mode = .choose
     @State private var showError = false
+    @State private var isWorking = false
     @State private var displayName = ""
     @State private var teamName = ""
     @State private var joinCode = ""
@@ -148,11 +149,16 @@ struct SetupTeamView: View {
             }
 
             Button {
-                Task { await ck.createTeam(name: teamName, ownerName: displayName) }
+                isWorking = true
+                Task {
+                    await ck.createTeam(name: teamName, ownerName: displayName)
+                    isWorking = false
+                }
             } label: {
                 Group {
-                    if ck.isLoading {
+                    if isWorking {
                         ProgressView()
+                            .tint(.white)
                     } else {
                         Text("Create Team")
                     }
@@ -163,7 +169,7 @@ struct SetupTeamView: View {
             .tint(.cyan)
             .disabled(displayName.trimmingCharacters(in: .whitespaces).isEmpty ||
                       teamName.trimmingCharacters(in: .whitespaces).isEmpty ||
-                      ck.isLoading)
+                      isWorking)
 
             Button("Back") { mode = .choose }
                 .font(.subheadline)
@@ -194,11 +200,16 @@ struct SetupTeamView: View {
             }
 
             Button {
-                Task { await ck.joinTeam(code: joinCode, displayName: displayName) }
+                isWorking = true
+                Task {
+                    await ck.joinTeam(code: joinCode, displayName: displayName)
+                    isWorking = false
+                }
             } label: {
                 Group {
-                    if ck.isLoading {
+                    if isWorking {
                         ProgressView()
+                            .tint(.white)
                     } else {
                         Text("Join Team")
                     }
@@ -209,7 +220,7 @@ struct SetupTeamView: View {
             .tint(.purple)
             .disabled(displayName.trimmingCharacters(in: .whitespaces).isEmpty ||
                       joinCode.trimmingCharacters(in: .whitespaces).count < 6 ||
-                      ck.isLoading)
+                      isWorking)
 
             Button("Back") { mode = .choose }
                 .font(.subheadline)
