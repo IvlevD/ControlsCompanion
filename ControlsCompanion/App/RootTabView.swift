@@ -61,30 +61,31 @@ struct RootTabView: View {
                 VStack(spacing: 0) {
                     Divider()
 
-                    // Sliding two-page strip, clipped to screen width
-                    ZStack(alignment: .leading) {
-                        Color.clear
-                        HStack(spacing: 0) {
-                            tabPage(tabs: page1,
-                                    toggleLabel: "More",
-                                    toggleIcon:  "ellipsis.circle",
-                                    pageWidth:   geo.size.width)
+                    // Clip window: fixed to screen width, leading-anchored
+                    Color.clear
+                        .frame(width: geo.size.width, height: barHeight)
+                        .overlay(alignment: .leading) {
+                            HStack(spacing: 0) {
+                                tabPage(tabs: page1,
+                                        toggleLabel: "More",
+                                        toggleIcon:  "ellipsis.circle",
+                                        pageWidth:   geo.size.width)
 
-                            tabPage(tabs: page2,
-                                    toggleLabel: "Back",
-                                    toggleIcon:  "chevron.backward.circle",
-                                    pageWidth:   geo.size.width)
+                                tabPage(tabs: page2,
+                                        toggleLabel: "Back",
+                                        toggleIcon:  "chevron.backward.circle",
+                                        pageWidth:   geo.size.width)
+                            }
+                            .offset(x: showingMore ? -geo.size.width : 0)
+                            .animation(.easeInOut(duration: 0.3), value: showingMore)
                         }
-                        .offset(x: showingMore ? -geo.size.width : 0)
-                        .animation(.easeInOut(duration: 0.3), value: showingMore)
-                    }
-                    .frame(width: geo.size.width, height: barHeight)
-                    .clipped()
+                        .clipped()
 
                     // Fill home indicator area with background
                     Color(UIColor.systemBackground)
-                        .frame(height: safeBottom)
+                        .frame(width: geo.size.width, height: safeBottom)
                 }
+                .frame(width: geo.size.width)
                 .background(Color(UIColor.systemBackground))
                 .ignoresSafeArea(edges: .bottom)
             }
