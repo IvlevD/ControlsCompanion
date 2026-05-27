@@ -19,6 +19,7 @@ struct ControlsCompanionApp: App {
             ZStack {
                 RootTabView()
                     .environment(\.managedObjectContext, persistence.container.viewContext)
+                    .environment(CloudKitManager.shared)
                     .preferredColorScheme(isDarkMode ? .dark : .light)
                     .tint(.cyan)
 

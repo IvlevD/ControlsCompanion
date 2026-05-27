@@ -1,14 +1,13 @@
 import SwiftUI
 
 struct SetupTeamView: View {
+    @Environment(CloudKitManager.self) private var ck
     @State private var mode: Mode = .choose
     @State private var displayName = ""
     @State private var teamName = ""
     @State private var joinCode = ""
     @State private var iCloudAvailable = false
     @State private var checkingiCloud = true
-
-    private let ck = CloudKitManager.shared
 
     enum Mode { case choose, create, join }
 

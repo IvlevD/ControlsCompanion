@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct TeamView: View {
-    private let ck = CloudKitManager.shared
+    @Environment(CloudKitManager.self) private var ck
 
     var body: some View {
         Group {

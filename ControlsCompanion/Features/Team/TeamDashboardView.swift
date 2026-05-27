@@ -2,7 +2,7 @@ import SwiftUI
 import CloudKit
 
 struct TeamDashboardView: View {
-    private let ck = CloudKitManager.shared
+    @Environment(CloudKitManager.self) private var ck
     @State private var showQR = false
     @State private var showAdmin = false
     @State private var showLeaveConfirm = false
@@ -48,6 +48,7 @@ struct TeamDashboardView: View {
             }
             .sheet(isPresented: $showAdmin) {
                 TeamAdminView()
+                    .environment(ck)
             }
             .confirmationDialog(
                 "Leave this team? You can rejoin later with the invite code.",

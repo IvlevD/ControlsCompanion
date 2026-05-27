@@ -3,7 +3,7 @@ import CloudKit
 
 struct TeamAdminView: View {
     @Environment(\.dismiss) private var dismiss
-    private let ck = CloudKitManager.shared
+    @Environment(CloudKitManager.self) private var ck
     @State private var showRegenConfirm = false
     @State private var memberToRemove: CCTeamMember?
 

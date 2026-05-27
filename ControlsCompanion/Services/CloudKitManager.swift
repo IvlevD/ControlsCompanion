@@ -25,7 +25,12 @@ final class CloudKitManager {
     }
 
     func currentUserID() async -> String? {
-        try? await CKContainer.default().userRecordID().recordName
+        if let stored = UserDefaults.standard.string(forKey: "CC_UserID") {
+            return stored
+        }
+        let newID = UUID().uuidString
+        UserDefaults.standard.set(newID, forKey: "CC_UserID")
+        return newID
     }
 
     // MARK: - Create Team
