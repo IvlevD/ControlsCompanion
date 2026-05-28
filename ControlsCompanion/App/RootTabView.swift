@@ -24,7 +24,7 @@ enum AppTab: CaseIterable, Hashable {
         switch self {
         case .troubleshoot:  return "stethoscope"
         case .testEquipment: return "wrench.and.screwdriver"
-        case .utilities:     return "function"
+        case .utilities:     return "slider.horizontal.3"
         case .team:          return "person.3.fill"
         case .favorites:     return "star"
         case .jobNotes:      return "list.bullet.clipboard.fill"
