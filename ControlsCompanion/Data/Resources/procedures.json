@@ -448,5 +448,204 @@
       "Do not attempt to stop a leak by additional tightening on an installed high-pressure fitting — release pressure first, then inspect and disassemble",
       "Stainless fittings and stainless nuts gall (seize) easily — apply a small amount of approved anti-seize paste to the nut threads on initial assembly in high-temperature or corrosive environments"
     ]
+  },
+  {
+    "id": "valtek-beta-calibration",
+    "title": "Valtek Beta Positioner Calibration",
+    "instrumentType": "Valtek Beta Positioner",
+    "icon": "dial.medium",
+    "overview": "Zero and span calibration of a Valtek Beta electro-pneumatic positioner. Sets the positioner to accurately position the valve across the full 4-20 mA control range.",
+    "requiredTools": [
+      "mA Loop Calibrator (source mode)",
+      "Digital pressure gauge (0-100 psig)",
+      "Small flat-head screwdriver",
+      "Calibration tag & documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Safe Conditions",
+        "details": "Confirm with the control room that the valve can be stroked. Place the controller in manual mode and advise operations. Verify supply air is at the correct pressure (35-100 psig clean dry air). Check that the valve packing is not seized and the valve stem moves freely before beginning calibration."
+      },
+      {
+        "title": "Connect the mA Source",
+        "details": "Disconnect the control signal wiring from the positioner input terminals and connect the mA loop calibrator in source mode. Set the output to 4.00 mA. Confirm the calibrator is supplying loop power or that external 24 VDC loop supply is connected — the positioner I/P requires loop power to operate."
+      },
+      {
+        "title": "Set Zero (4 mA)",
+        "details": "With 4 mA applied, observe the valve position indicator. For a direct-acting positioner, the valve should be fully closed at 4 mA. Locate the ZERO adjustment screw on the positioner (typically labeled Z or ZERO). Adjust until the valve just reaches the fully closed position — do not force past the mechanical travel stop. Record the supply pressure and output pressure at this point."
+      },
+      {
+        "title": "Set Span (20 mA)",
+        "details": "Increase the mA source to 20.00 mA. The valve should travel to the fully open position. Locate the SPAN adjustment (labeled S or SPAN) and adjust until the valve reaches full travel without exceeding the mechanical stop. Note: span adjustment affects zero slightly — after adjusting span, return to 4 mA and verify zero has not shifted more than 1%."
+      },
+      {
+        "title": "Verify Mid-Stroke Linearity",
+        "details": "Apply 12.00 mA (50% signal). The valve should be at 50% open ± 2%. Apply 8 mA (25%) and 16 mA (75%) and record actual valve positions. Non-linearity greater than 2% at any point may indicate a worn feedback cam profile or a feedback linkage assembly error — recheck the linkage geometry before adjusting further."
+      },
+      {
+        "title": "Reconnect and Stroke Test",
+        "details": "Reconnect the original control signal wiring. Have the control room slowly ramp the output from 0% to 100% and back while observing valve position. Confirm the valve follows the signal smoothly with no hunting. Apply calibration tag with date, technician name, next calibration due date, and instrument tag number."
+      }
+    ],
+    "commonMistakes": [
+      "Adjusting span before verifying zero — span trim shifts the zero point, always set zero first",
+      "Calibrating with the control signal still connected — the controller output will fight the calibrator signal",
+      "Not checking mid-stroke linearity — a correct zero and span can still hide a non-linear cam issue",
+      "Forcing the valve past the mechanical travel stop during span adjustment — damages the actuator diaphragm"
+    ],
+    "warnings": [
+      "Confirm controller is in manual mode and operations are aware before stroking the valve",
+      "Do not exceed the maximum supply air pressure listed on the positioner nameplate",
+      "On fail-closed valves, a loss of signal during calibration will drive the valve closed — coordinate with operations"
+    ]
+  },
+  {
+    "id": "rexa-xpac-calibration",
+    "title": "REXA XPAC Series 3 Position Calibration",
+    "instrumentType": "REXA XPAC Series 3",
+    "icon": "bolt.circle",
+    "overview": "Position calibration of a REXA XPAC Series 3 electro-hydraulic actuator. Sets the fully closed and fully open position limits and verifies travel linearity.",
+    "requiredTools": [
+      "mA Loop Calibrator (source mode)",
+      "True RMS Multimeter",
+      "Small flat-head and Phillips screwdrivers",
+      "Calibration tag & documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Review the Unit Configuration",
+        "details": "Before beginning, identify the actuator's fail position (fail-open or fail-close), the control action (direct or reverse), and the rated travel in degrees or inches. This information is on the XPAC nameplate and in the site instrument data sheet. Confirm AC power is present and the unit is in remote/auto mode before switching to calibration mode."
+      },
+      {
+        "title": "Enter Calibration Mode",
+        "details": "Open the XPAC electronics enclosure. Locate the CAL or SETUP switch on the control board. Move the switch to the CAL position. The FAULT LED will typically flash to indicate calibration mode is active. In calibration mode, the unit responds to the mA source connected to the input terminals rather than the DCS signal."
+      },
+      {
+        "title": "Set the Closed Limit",
+        "details": "Connect the mA calibrator to the XPAC input terminals in source mode. Apply 4.00 mA. The actuator will drive toward the closed position. When the valve reaches the fully closed mechanical stop, locate the CLOSED LIMIT potentiometer (labeled CL or MIN) on the board. Adjust until the CLOSED indicator LED illuminates or the position feedback reads 4 mA out."
+      },
+      {
+        "title": "Set the Open Limit",
+        "details": "Increase the mA source to 20.00 mA. The actuator will drive to the fully open position. Locate the OPEN LIMIT potentiometer (labeled OP or MAX) and adjust until the OPEN indicator LED illuminates or the position feedback reads 20 mA out. Allow the actuator to settle fully before making final adjustments — the hydraulic system requires a moment to stabilize at end of travel."
+      },
+      {
+        "title": "Verify Feedback Linearity",
+        "details": "Apply 12.00 mA and confirm the position feedback output reads 12 mA (50% travel). Apply 8 mA and 16 mA and record feedback readings. The XPAC Series 3 uses a linear potentiometer feedback — linearity errors greater than 1% typically indicate a worn pot or a mechanical linkage problem, not an electronics issue."
+      },
+      {
+        "title": "Exit Calibration Mode and Test",
+        "details": "Return the CAL switch to the RUN position. Reconnect the DCS control signal. Have the control room stroke the actuator from 0% to 100% and verify the position feedback tracks correctly. Confirm the actuator reaches both travel limits and returns smoothly through the full range. Apply calibration tag."
+      }
+    ],
+    "commonMistakes": [
+      "Not allowing the hydraulic system to fully settle at end of travel before setting limits — results in a limit that is set short of full travel",
+      "Leaving the unit in calibration mode — always confirm the CAL switch is returned to RUN before leaving",
+      "Not verifying the fail position after calibration — stroke to 0 mA and confirm the actuator moves to the correct fail position"
+    ],
+    "warnings": [
+      "Confirm the valve can be safely stroked to both limits before beginning — coordinate with operations",
+      "Do not bypass the hydraulic pressure relief valve during calibration",
+      "AC power must remain energized throughout — loss of power during calibration may leave the unit in an unknown state"
+    ]
+  },
+  {
+    "id": "fisher-3582-calibration",
+    "title": "Fisher 3582 Positioner Calibration",
+    "instrumentType": "Fisher 3582 Positioner",
+    "icon": "wind",
+    "overview": "Zero and span calibration of a Fisher 3582 pneumatic positioner. The 3582 is a force-balance type positioner and requires careful attention to the feedback cam and flapper-nozzle relationship during calibration.",
+    "requiredTools": [
+      "mA Loop Calibrator (source mode)",
+      "Digital pressure gauge (0-100 psig)",
+      "Small flat-head screwdriver",
+      "Calibration tag & documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Safe Conditions and Check Supply Air",
+        "details": "Place the controller in manual mode and advise operations. Confirm supply air pressure is within the positioner's rated range (typically 20-100 psig). Check that the supply air filter/regulator bowl is clear of water and oil. The 3582 is highly sensitive to air contamination — dirty supply air is the leading cause of calibration instability and premature relay wear."
+      },
+      {
+        "title": "Connect the mA Source",
+        "details": "Disconnect the control signal from the positioner input terminals and connect the mA loop calibrator in source mode. The 3582 I/P converter requires a complete current loop — confirm the calibrator is supplying loop power or connect an external 24 VDC supply in series with the calibrator."
+      },
+      {
+        "title": "Set Zero at 4 mA",
+        "details": "Apply 4.00 mA. The valve should move to its fail position (closed for fail-close, open for fail-open). Locate the ZERO adjustment on the positioner — it is typically a spring adjustment screw accessible through the cover or on the positioner side. Adjust zero until the valve is exactly at the fully closed travel stop. Do not over-travel past the mechanical stop."
+      },
+      {
+        "title": "Set Span at 20 mA",
+        "details": "Apply 20.00 mA. Adjust the SPAN screw until the valve reaches full open travel. On the 3582, the span adjustment changes the effective length of the feedback spring, which shifts the balance point of the force-balance mechanism. After adjusting span, return to 4 mA and re-verify zero — the 3582 requires several zero/span iterations to converge."
+      },
+      {
+        "title": "Iterate Zero and Span",
+        "details": "The Fisher 3582 calibration is iterative — adjusting span shifts zero and vice versa. Alternate between 4 mA zero checks and 20 mA span checks, making progressively smaller corrections each pass. Typically 2-3 iterations are sufficient. Do not skip this step — a single-pass calibration on a 3582 will appear correct at the endpoints but will have significant mid-stroke error."
+      },
+      {
+        "title": "Verify 50% and Stroke Test",
+        "details": "Apply 12.00 mA and confirm the valve is at 50% travel ± 2%. Reconnect the DCS control signal and have the control room stroke the valve slowly through the full range. The valve should track smoothly with no hunting. A slight bleed from the relay exhaust during stroking is normal — continuous bleed at steady-state is not. Apply calibration tag."
+      }
+    ],
+    "commonMistakes": [
+      "Not iterating zero and span — a single-pass calibration leaves mid-stroke error on the 3582",
+      "Adjusting the flapper gap instead of zero/span screws — the flapper gap is a factory setting, not a field calibration point",
+      "Calibrating with contaminated supply air — the positioner will pass calibration but drift within days as contamination coats the nozzle",
+      "Forcing the valve past the mechanical travel stops — damages the actuator diaphragm and distorts the feedback cam arm"
+    ],
+    "warnings": [
+      "Confirm controller is in manual mode before applying mA source — fighting the controller output produces an unstable calibration",
+      "On split-range applications, confirm which half of the range this positioner covers before setting zero and span",
+      "A 3582 with a cracked relay diaphragm will calibrate and appear correct but will drift — if air consumption is high after calibration, inspect the relay before returning to service"
+    ]
+  },
+  {
+    "id": "beck-11480-calibration",
+    "title": "BECK Drive 11-480 Zero & Span Calibration",
+    "instrumentType": "BECK Drive 11-480 Actuator",
+    "icon": "rotate.right",
+    "overview": "Zero and span calibration of a BECK Drive 11-480 electric rotary actuator. Sets the actuator travel limits and verifies position feedback accuracy across the full 4-20 mA control range.",
+    "requiredTools": [
+      "mA Loop Calibrator (source mode)",
+      "True RMS Multimeter",
+      "Small flat-head screwdriver",
+      "Calibration tag & documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Safe Conditions",
+        "details": "Place the controller in manual mode and advise operations that the actuator will be stroked. Confirm AC power is present and the actuator HAND/OFF/AUTO selector is in the AUTO position. For damper actuators, confirm the ductwork is at a safe condition — stroking a damper to closed on a running fan system requires authorization."
+      },
+      {
+        "title": "Connect the mA Calibrator",
+        "details": "Open the BECK electronics compartment. Locate the 4-20 mA signal input terminals. Disconnect the existing control signal wires and connect the mA loop calibrator in source mode. The BECK 11-480 electronics require loop power — the calibrator must supply 24 VDC loop power, or connect an external 24 VDC power supply in the loop."
+      },
+      {
+        "title": "Drive to Closed Position",
+        "details": "Apply 4.00 mA. The actuator will drive toward the closed position. Allow the actuator to reach the closed mechanical stop — BECK actuators have internal limit switches that halt travel at each end. Do not apply force to stop the actuator manually; allow it to reach the limit switch on its own."
+      },
+      {
+        "title": "Set the Closed (Zero) Limit",
+        "details": "With the actuator at the closed stop and 4 mA applied, locate the ZERO or MIN potentiometer on the control board. Adjust until the position feedback output reads exactly 4.00 mA at the external meter. This calibrates the 4 mA setpoint to the physical closed position of the damper or valve."
+      },
+      {
+        "title": "Drive to Open Position and Set Span",
+        "details": "Apply 20.00 mA. The actuator drives to the open limit switch. Allow it to reach the stop completely, then locate the SPAN or MAX potentiometer and adjust until the position feedback output reads 20.00 mA. Verify that the actuator has reached full travel — an actuator that stalls before the limit switch due to torque limitation will produce an inaccurate span setting."
+      },
+      {
+        "title": "Set Deadband and Verify Linearity",
+        "details": "Apply 12.00 mA and confirm the position feedback reads 12 mA ± 0.2 mA (50% travel). Check 8 mA and 16 mA points as well. After confirming linearity, set the DEADBAND potentiometer to the minimum value that produces stable positioning without hunting — typically 0.5-1% of span for most damper applications. Reconnect the DCS signal, stroke the full range, and apply calibration tag."
+      }
+    ],
+    "commonMistakes": [
+      "Setting the deadband too narrow — results in hunting; always set deadband after setting zero and span, not before",
+      "Not allowing the actuator to reach the limit switch before setting zero/span — produces a calibration that is short of full travel",
+      "Calibrating while the DCS signal is still connected — the controller output will interfere with the mA calibrator",
+      "Forgetting to set deadband after calibration — a freshly calibrated BECK with zero deadband will hunt continuously"
+    ],
+    "warnings": [
+      "On damper actuators: confirm the damper can be safely driven to both extremes before calibrating — stroking a damper closed on a live air handling system requires authorization",
+      "Do not manually force the actuator shaft during calibration — the internal gear train can be damaged",
+      "Confirm the H-O-A selector returns to AUTO after calibration"
+    ]
   }
 ]

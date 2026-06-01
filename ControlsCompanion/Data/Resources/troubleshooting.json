@@ -47,7 +47,12 @@
         "tool": "True RMS Multimeter"
       }
     ],
-    "relatedTools": ["HART Field Communicator", "mA Loop Calibrator", "Pneumatic Hand Pump (Dry Gas / Air)", "True RMS Multimeter"]
+    "relatedTools": [
+      "HART Field Communicator",
+      "mA Loop Calibrator",
+      "Pneumatic Hand Pump (Dry Gas / Air)",
+      "True RMS Multimeter"
+    ]
   },
   {
     "id": "pt-pegged-fault",
@@ -93,7 +98,12 @@
         "tool": "Digital Pressure Calibrator"
       }
     ],
-    "relatedTools": ["mA Loop Calibrator", "True RMS Multimeter", "HART Field Communicator", "Digital Pressure Calibrator"]
+    "relatedTools": [
+      "mA Loop Calibrator",
+      "True RMS Multimeter",
+      "HART Field Communicator",
+      "Digital Pressure Calibrator"
+    ]
   },
   {
     "id": "pt-erratic-noisy",
@@ -134,7 +144,10 @@
         "tool": null
       }
     ],
-    "relatedTools": ["HART Field Communicator", "True RMS Multimeter"]
+    "relatedTools": [
+      "HART Field Communicator",
+      "True RMS Multimeter"
+    ]
   },
   {
     "id": "rtd-reading-ambient",
@@ -179,7 +192,11 @@
         "tool": "True RMS Multimeter"
       }
     ],
-    "relatedTools": ["True RMS Multimeter", "HART Field Communicator", "RTD / Thermocouple Calibrator"]
+    "relatedTools": [
+      "True RMS Multimeter",
+      "HART Field Communicator",
+      "RTD / Thermocouple Calibrator"
+    ]
   },
   {
     "id": "tc-reading-ambient",
@@ -224,7 +241,11 @@
         "tool": null
       }
     ],
-    "relatedTools": ["True RMS Multimeter", "HART Field Communicator", "RTD / Thermocouple Calibrator"]
+    "relatedTools": [
+      "True RMS Multimeter",
+      "HART Field Communicator",
+      "RTD / Thermocouple Calibrator"
+    ]
   },
   {
     "id": "temp-pegged-range",
@@ -264,7 +285,11 @@
         "tool": "RTD / Thermocouple Calibrator"
       }
     ],
-    "relatedTools": ["True RMS Multimeter", "HART Field Communicator", "RTD / Thermocouple Calibrator"]
+    "relatedTools": [
+      "True RMS Multimeter",
+      "HART Field Communicator",
+      "RTD / Thermocouple Calibrator"
+    ]
   },
   {
     "id": "loop-dead-zero",
@@ -309,7 +334,10 @@
         "tool": "mA Loop Calibrator"
       }
     ],
-    "relatedTools": ["True RMS Multimeter", "mA Loop Calibrator"]
+    "relatedTools": [
+      "True RMS Multimeter",
+      "mA Loop Calibrator"
+    ]
   },
   {
     "id": "loop-calibration-drift",
@@ -349,7 +377,11 @@
         "tool": "HART Field Communicator"
       }
     ],
-    "relatedTools": ["mA Loop Calibrator", "HART Field Communicator", "Digital Pressure Calibrator"]
+    "relatedTools": [
+      "mA Loop Calibrator",
+      "HART Field Communicator",
+      "Digital Pressure Calibrator"
+    ]
   },
   {
     "id": "valve-not-responding",
@@ -395,7 +427,11 @@
         "tool": "HART Field Communicator"
       }
     ],
-    "relatedTools": ["mA Loop Calibrator", "True RMS Multimeter", "HART Field Communicator"]
+    "relatedTools": [
+      "mA Loop Calibrator",
+      "True RMS Multimeter",
+      "HART Field Communicator"
+    ]
   },
   {
     "id": "valve-hunting",
@@ -435,7 +471,10 @@
         "tool": null
       }
     ],
-    "relatedTools": ["HART Field Communicator", "True RMS Multimeter"]
+    "relatedTools": [
+      "HART Field Communicator",
+      "True RMS Multimeter"
+    ]
   },
   {
     "id": "vfd-not-starting",
@@ -481,6 +520,211 @@
         "tool": "True RMS Multimeter"
       }
     ],
-    "relatedTools": ["True RMS Multimeter", "mA Loop Calibrator"]
+    "relatedTools": [
+      "True RMS Multimeter",
+      "mA Loop Calibrator"
+    ]
+  },
+  {
+    "id": "valtek-beta-position-offset",
+    "deviceType": "Valtek Beta Positioner",
+    "deviceTypeIcon": "dial.medium",
+    "issue": "Valve Not Following Control Signal / Position Offset",
+    "symptoms": [
+      "Valve position does not match the controller output signal",
+      "Steady-state offset between commanded and actual position",
+      "Valve hunts or oscillates around setpoint",
+      "Position feedback at DCS disagrees with physical valve position indicator"
+    ],
+    "likelyCauses": [
+      "Zero or span calibration out of adjustment",
+      "Feedback linkage loose, worn, or incorrectly assembled",
+      "Supply air pressure below minimum required (typically 35 psig minimum)",
+      "I/P converter contamination or failure",
+      "Positioner spool valve worn or sticking"
+    ],
+    "steps": [
+      {
+        "title": "Check Supply Air Pressure",
+        "details": "Verify supply air pressure at the positioner inlet gauge. Valtek Beta positioners require a minimum of 35 psig supply — low supply pressure causes the actuator to lose authority and the valve to fall short of commanded position. Confirm supply is clean and dry; moisture or oil contamination is the leading cause of I/P and spool valve failures.",
+        "tool": "Digital Pressure Gauge"
+      },
+      {
+        "title": "Verify the Input Signal",
+        "details": "Connect the mA meter in series on the 4-20 mA input signal to the positioner. Confirm the signal from the controller matches what is displayed at the DCS. A wiring connection issue or a faulty I/O card can produce a signal at the controller output that does not reach the positioner.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Check Feedback Linkage",
+        "details": "Physically inspect the feedback linkage between the valve stem and the positioner feedback shaft. Look for loose set screws, worn clevis pins, or a bent feedback arm. Any play in the linkage introduces dead band — the positioner cannot accurately sense valve position and will either over-drive or under-drive the actuator.",
+        "tool": null
+      },
+      {
+        "title": "Perform Zero and Span Calibration",
+        "details": "With the valve isolated or on manual, apply 4 mA to the positioner input. Adjust the zero screw until the valve reaches the fully closed (or open, depending on action) position. Then apply 20 mA and adjust the span until the valve reaches the opposite travel limit. Confirm both endpoints, then stroke the valve through several cycles and verify mid-point accuracy.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Inspect I/P Converter",
+        "details": "If zero and span adjustment does not correct the offset, inspect the I/P converter. Remove the cover and check the nozzle and flapper for debris or corrosion. A partially blocked nozzle produces a higher-than-expected output pressure for a given input signal, causing the valve to over-travel. Clean with dry instrument air; replace if damaged.",
+        "tool": "Pneumatic Hand Pump (Dry Gas / Air)"
+      }
+    ],
+    "relatedTools": [
+      "mA Loop Calibrator",
+      "Digital Pressure Gauge",
+      "Pneumatic Hand Pump (Dry Gas / Air)"
+    ]
+  },
+  {
+    "id": "rexa-xpac-not-moving",
+    "deviceType": "REXA XPAC Series 3",
+    "deviceTypeIcon": "bolt.circle",
+    "issue": "Actuator Not Moving / Fail-to-Position Alarm",
+    "symptoms": [
+      "Actuator does not respond to control signal changes",
+      "Fail-to-position or drive fault alarm at DCS",
+      "XPAC status LED flashing fault code",
+      "Motor runs but valve position does not change"
+    ],
+    "likelyCauses": [
+      "Loss of 120/240 VAC power supply to the XPAC unit",
+      "Control signal (4-20 mA) lost or out of range",
+      "Internal hydraulic fluid level low — unit ran dry",
+      "Motor thermal overload tripped due to excessive cycling or ambient heat",
+      "Position feedback potentiometer failure or wiring fault",
+      "Mechanical obstruction at the valve stem preventing travel"
+    ],
+    "steps": [
+      {
+        "title": "Check Power and Fault LED",
+        "details": "Verify AC power is present at the XPAC terminal strip. The green POWER LED should be solid on. If the FAULT LED is flashing, count the blink pattern — the REXA Series 3 uses a blink code diagnostic system. Refer to the fault code table in the XPAC manual. Common fault codes: 2 blinks = signal loss, 4 blinks = thermal overload, 6 blinks = position feedback fault.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Verify Control Signal",
+        "details": "Connect the mA meter in series on the 4-20 mA control input at the XPAC terminal strip. Confirm the signal is present and within range. REXA units will not move if the input drops below 3.8 mA — this is interpreted as a broken wire or signal loss condition. Also check that the signal polarity is correct at the terminals.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Check Hydraulic Fluid Level",
+        "details": "The XPAC Series 3 is a self-contained electro-hydraulic unit with an internal reservoir. Locate the sight glass or fluid level indicator on the unit body. Low fluid level causes the motor-pump to cavitate and the actuator to lose force. If low, the unit requires refill with REXA-approved hydraulic fluid (Mobil DTE 26 or equivalent) — consult the maintenance manual for the fill procedure.",
+        "tool": null
+      },
+      {
+        "title": "Check for Mechanical Obstruction",
+        "details": "If the motor is running (audible) but the valve is not moving, suspect a mechanical obstruction at the valve stem connection. Check the stem coupling, mounting bracket, and stem for corrosion, buildup, or physical damage. A seized packing gland can also generate enough resistance to stall the actuator without triggering a fault code.",
+        "tool": null
+      },
+      {
+        "title": "Reset Thermal Overload",
+        "details": "If the thermal overload has tripped (4-blink fault code), allow the unit to cool for 15-20 minutes before attempting a reset. The thermal overload resets automatically once the motor temperature drops below the threshold. Investigate the cause before returning to service — frequent thermal trips indicate excessive duty cycle, high ambient temperature, or an undersized actuator for the valve torque requirement.",
+        "tool": null
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter",
+      "mA Loop Calibrator"
+    ]
+  },
+  {
+    "id": "fisher-3582-air-consumption",
+    "deviceType": "Fisher 3582 Positioner",
+    "deviceTypeIcon": "wind",
+    "issue": "Excessive Air Consumption / Continuous Bleed",
+    "symptoms": [
+      "Constant air bleed from positioner exhaust even when valve is at steady-state",
+      "Supply air regulator unable to maintain set pressure",
+      "Valve position slowly drifts when input signal is stable",
+      "Audible hiss from positioner body or relay exhaust"
+    ],
+    "likelyCauses": [
+      "Relay seat or disc worn, allowing continuous pass-through",
+      "Flapper-nozzle gap too large — relay continuously cracking open",
+      "Diaphragm in pneumatic relay cracked or perforated",
+      "Feedback spring stretched or broken — positioner sees continuous error",
+      "Contaminated supply air eroding internal relay seats"
+    ],
+    "steps": [
+      {
+        "title": "Identify the Bleed Source",
+        "details": "With the valve at a steady commanded position, listen carefully to the positioner. Place a gloved hand near each port: the exhaust/bleed port on the relay section, the output port connection, and around the positioner cover. A continuous bleed from the relay exhaust indicates a worn relay seat. Air escaping around the cover gasket suggests internal diaphragm failure.",
+        "tool": null
+      },
+      {
+        "title": "Check Supply Air Quality",
+        "details": "Connect a moisture indicator or inspect the supply air filter bowl. Oil or water contamination causes the soft relay seats in the 3582 to swell and lose sealing ability. If contamination is found, drain the filter, replace the element, and trace the contamination source upstream. Continuing to operate with contaminated air will damage rebuilt parts as quickly as the originals.",
+        "tool": null
+      },
+      {
+        "title": "Verify Flapper-Nozzle Adjustment",
+        "details": "Remove the positioner cover. With the input signal at 50% (12 mA), the valve should be at mid-travel and the positioner in balance. Check the flapper position relative to the nozzle — the gap should be approximately 0.010 inches at null. A gap that is too large causes the relay to see a continuous error signal and partially open, resulting in continuous bleed. Adjust the feedback cam or zero spring as needed.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Inspect and Rebuild the Relay",
+        "details": "If bleed continues after supply air and flapper checks, remove the relay section. Inspect the seat disc for wear grooves or flat spots. The Fisher 3582 relay kit includes a new seat disc, O-rings, and diaphragm. Replace all soft parts in the kit — do not reuse original seals. Lap the metal seat lightly if minor corrosion is present; replace the body if deeply pitted.",
+        "tool": null
+      },
+      {
+        "title": "Stroke Test After Repair",
+        "details": "After reassembly, stroke the valve from 0% to 100% and back several times while monitoring supply air consumption. A properly adjusted 3582 should show near-zero bleed at steady-state — only a small transient bleed during active positioning is normal. Re-verify zero and span calibration after any relay work.",
+        "tool": "mA Loop Calibrator"
+      }
+    ],
+    "relatedTools": [
+      "mA Loop Calibrator",
+      "Digital Pressure Gauge"
+    ]
+  },
+  {
+    "id": "beck-11480-hunting",
+    "deviceType": "BECK Drive 11-480 Actuator",
+    "deviceTypeIcon": "rotate.right",
+    "issue": "Position Hunting / Unstable Output",
+    "symptoms": [
+      "Actuator continuously moves back and forth around setpoint",
+      "Valve or damper oscillates with no change in control signal",
+      "Position feedback at DCS shows rapid fluctuations",
+      "Excessive motor noise or heat due to continuous operation"
+    ],
+    "likelyCauses": [
+      "Proportional band (deadband) set too narrow for the application",
+      "Position feedback potentiometer worn, producing noisy signal",
+      "Mechanical backlash in the gear train or at the shaft coupling",
+      "Control signal noise or ripple on the 4-20 mA input",
+      "Load torque variation causing the actuator to repeatedly overshoot"
+    ],
+    "steps": [
+      {
+        "title": "Widen the Deadband Setting",
+        "details": "The most common cause of hunting in the BECK 11-480 is a deadband that is too tight for the mechanical system. Access the deadband adjustment potentiometer on the electronics board (labeled DB or DEADBAND). Increase the deadband in small increments — typically 0.5-1% of span at a time — until hunting stops. The goal is the narrowest deadband that achieves stable positioning.",
+        "tool": null
+      },
+      {
+        "title": "Check for Input Signal Noise",
+        "details": "Connect the mA meter to the 4-20 mA control input at the BECK terminal strip. A stable control signal should show a steady, non-fluctuating reading. If the meter shows rapid variation, the control signal itself is noisy — check cable shielding, verify the shield is grounded at one end only, and check for ground loops. A noisy input drives the actuator to continuously correct against phantom position errors.",
+        "tool": "mA Loop Calibrator"
+      },
+      {
+        "title": "Inspect the Position Feedback Potentiometer",
+        "details": "Remove the actuator cover and locate the feedback potentiometer connected to the output shaft. With the actuator held stationary, slowly rotate the shaft by hand while measuring the pot wiper output voltage. The voltage should change smoothly and linearly with no jumps or dropouts. A worn pot produces erratic voltage jumps that the electronics interprets as position error, causing continuous motor correction.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check Mechanical Backlash",
+        "details": "With the actuator de-energized, manually rock the output shaft back and forth. Any detectable play between the shaft and the internal gear train indicates backlash. Backlash creates a dead zone where the motor moves without changing the measured feedback position — the electronics then over-corrects in the opposite direction. Inspect coupling set screws for looseness and the gear train for worn teeth.",
+        "tool": null
+      },
+      {
+        "title": "Verify Load Torque",
+        "details": "Confirm the actuator is properly sized for the load. A BECK 11-480 operating near its torque limit will overshoot because the motor continues to drive after the control electronics cuts power, due to mechanical inertia. Review the valve or damper torque requirements against the actuator rating. If marginal, the deadband may need to be set wider than ideal as a compensating measure.",
+        "tool": null
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter",
+      "mA Loop Calibrator"
+    ]
   }
 ]
