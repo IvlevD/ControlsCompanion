@@ -7,66 +7,58 @@ struct ThermocoupleChartView: View {
     // MARK: - Static TC Data (ANSI wire colors)
 
     private struct TCEntry: Identifiable {
-        let id: String           // matches GlossaryTerm.term prefix e.g. "Type K Thermocouple"
-        let type: String         // "K", "J", etc.
-        let materials: String    // conductor materials
+        let id: String
+        let type: String
+        let materials: String
         let posColor: Color
         let posLabel: String
         let negColor: Color
         let negLabel: String
         let range: String
-        let badgeColor: Color
     }
 
     private let entries: [TCEntry] = [
         TCEntry(id: "Type K Thermocouple", type: "K",
                 materials: "Chromel / Alumel",
-                posColor: .yellow,      posLabel: "Yellow",
-                negColor: .red,         negLabel: "Red",
-                range: "−200 to 1260°C",
-                badgeColor: .orange),
+                posColor: .yellow,          posLabel: "Yellow",
+                negColor: .red,             negLabel: "Red",
+                range: "−200 to 1260°C"),
 
         TCEntry(id: "Type J Thermocouple", type: "J",
                 materials: "Iron / Constantan",
-                posColor: .white,       posLabel: "White",
-                negColor: .red,         negLabel: "Red",
-                range: "−40 to 750°C",
-                badgeColor: .brown),
+                posColor: .white,           posLabel: "White",
+                negColor: .red,             negLabel: "Red",
+                range: "−40 to 750°C"),
 
         TCEntry(id: "Type T Thermocouple", type: "T",
                 materials: "Copper / Constantan",
-                posColor: .blue,        posLabel: "Blue",
-                negColor: .red,         negLabel: "Red",
-                range: "−200 to 350°C",
-                badgeColor: .blue),
+                posColor: .blue,            posLabel: "Blue",
+                negColor: .red,             negLabel: "Red",
+                range: "−200 to 350°C"),
 
         TCEntry(id: "Type E Thermocouple", type: "E",
                 materials: "Chromel / Constantan",
-                posColor: .purple,      posLabel: "Purple",
-                negColor: .red,         negLabel: "Red",
-                range: "−200 to 900°C",
-                badgeColor: .purple),
+                posColor: .purple,          posLabel: "Purple",
+                negColor: .red,             negLabel: "Red",
+                range: "−200 to 900°C"),
 
         TCEntry(id: "Type R Thermocouple", type: "R",
                 materials: "Pt-13%Rh / Pt",
                 posColor: Color(.darkGray), posLabel: "Black",
                 negColor: .red,             negLabel: "Red",
-                range: "−50 to 1480°C",
-                badgeColor: .teal),
+                range: "−50 to 1480°C"),
 
         TCEntry(id: "Type S Thermocouple", type: "S",
                 materials: "Pt-10%Rh / Pt",
                 posColor: Color(.darkGray), posLabel: "Black",
                 negColor: .red,             negLabel: "Red",
-                range: "−50 to 1480°C",
-                badgeColor: .teal),
+                range: "−50 to 1480°C"),
 
         TCEntry(id: "Type B Thermocouple", type: "B",
                 materials: "Pt-30%Rh / Pt-6%Rh",
-                posColor: .gray,        posLabel: "Gray",
-                negColor: .red,         negLabel: "Red",
-                range: "+200 to 1820°C",
-                badgeColor: .indigo),
+                posColor: .gray,            posLabel: "Gray",
+                negColor: .red,             negLabel: "Red",
+                range: "+200 to 1820°C"),
     ]
 
     // MARK: - Body
@@ -87,10 +79,9 @@ struct ThermocoupleChartView: View {
             }
 
             Section {
-                // Column header
                 HStack(spacing: 0) {
                     Text("Type")
-                        .frame(width: 48, alignment: .leading)
+                        .frame(width: 52, alignment: .leading)
                     Text("+ Wire")
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Text("– Wire")
@@ -120,14 +111,14 @@ struct ThermocoupleChartView: View {
     @ViewBuilder
     private func tcRow(_ entry: TCEntry) -> some View {
         HStack(spacing: 0) {
-            // Type badge
+            // Type badge — neutral color, not wire-color-coded
             Text(entry.type)
-                .font(.subheadline.bold())
+                .font(.system(.subheadline, design: .monospaced, weight: .bold))
                 .foregroundStyle(.white)
                 .frame(width: 32, height: 32)
-                .background(entry.badgeColor)
+                .background(Color(.systemGray2))
                 .clipShape(Circle())
-                .padding(.trailing, 8)
+                .padding(.trailing, 10)
 
             // + wire color
             wireColorCell(color: entry.posColor, label: entry.posLabel, polarity: "+")
@@ -144,25 +135,19 @@ struct ThermocoupleChartView: View {
                 .multilineTextAlignment(.trailing)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 6)
     }
 
     @ViewBuilder
     private func wireColorCell(color: Color, label: String, polarity: String) -> some View {
-        HStack(spacing: 5) {
-            Text(polarity)
-                .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(.secondary)
-
-            Circle()
+        VStack(alignment: .leading, spacing: 3) {
+            RoundedRectangle(cornerRadius: 4)
                 .fill(color)
-                .frame(width: 11, height: 11)
-                .overlay(
-                    Circle().stroke(Color(.separator), lineWidth: 0.5)
-                )
-
-            Text(label)
-                .font(.caption)
+                .frame(width: 44, height: 18)
+                .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color(.separator), lineWidth: 0.5))
+            Text("\(polarity) \(label)")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
         }
     }
 
