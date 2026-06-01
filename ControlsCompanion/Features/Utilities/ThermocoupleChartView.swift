@@ -66,19 +66,6 @@ struct ThermocoupleChartView: View {
     var body: some View {
         List {
             Section {
-                HStack(spacing: 6) {
-                    Image(systemName: "info.circle")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Text("ANSI wire colors shown. Tap a type for full specs.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-            }
-
-            Section {
                 HStack(spacing: 0) {
                     Text("Type")
                         .frame(width: 52, alignment: .leading)
@@ -100,6 +87,19 @@ struct ThermocoupleChartView: View {
                     }
                 }
             }
+
+            Section {
+                HStack(spacing: 6) {
+                    Image(systemName: "info.circle")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("ANSI wire colors shown. Tap a type for full specs.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+            }
         }
         .listStyle(.insetGrouped)
         .navigationTitle("Thermocouple Chart")
@@ -113,9 +113,9 @@ struct ThermocoupleChartView: View {
         HStack(spacing: 0) {
             // Type badge — neutral color, not wire-color-coded
             Text(entry.type)
-                .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                .font(.system(size: 20, weight: .heavy, design: .monospaced))
                 .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
+                .frame(width: 42, height: 42)
                 .background(Color(.systemGray2))
                 .clipShape(Circle())
                 .padding(.trailing, 10)
