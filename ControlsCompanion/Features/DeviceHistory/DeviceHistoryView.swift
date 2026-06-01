@@ -2,16 +2,18 @@ import SwiftUI
 import CoreData
 
 struct DeviceHistoryView: View {
+    @Binding var triggerAddUnit: Bool
     @FetchRequest(fetchRequest: PlantUnit.fetchAll()) private var units
     @FetchRequest(fetchRequest: HistoryEntry.fetchAll()) private var allEntries
     @FetchRequest(fetchRequest: PlantDevice.fetchAll()) private var allDevices
     @Environment(\.managedObjectContext) private var context
+    @State private var path = NavigationPath()
     @State private var searchText = ""
 
     private var isSearching: Bool { !searchText.isEmpty }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if isSearching {
                     searchResultsList
@@ -39,6 +41,12 @@ struct DeviceHistoryView: View {
                     UnitEditorView()
                 }
             }
+        }
+        .onChange(of: triggerAddUnit) { _, triggered in
+            guard triggered else { return }
+            path = NavigationPath()
+            path.append(DeviceHistoryDestination.addUnit)
+            triggerAddUnit = false
         }
     }
 

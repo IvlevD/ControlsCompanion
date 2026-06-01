@@ -10,6 +10,7 @@ import CoreData
 
 @main
 struct ControlsCompanionApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     let persistence = PersistenceController.shared
     @AppStorage("isDarkMode") private var isDarkMode = true
     @State private var showSplash = true

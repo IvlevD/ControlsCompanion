@@ -1,25 +1,34 @@
 import SwiftUI
 
+enum UtilityRoute: Hashable {
+    case maTool
+    case thermocoupleChart
+    case ovationCheatSheet
+}
+
 struct UtilitiesView: View {
+    @Binding var route: UtilityRoute?
+    @State private var path = NavigationPath()
+
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Section {
-                    NavigationLink(destination: MAToolView()) {
+                    NavigationLink(value: UtilityRoute.maTool) {
                         utilityRow(icon: "arrow.left.arrow.right",
                                    color: .cyan,
                                    title: "mA Tool",
                                    subtitle: "Loop converter & signal calculator")
                     }
 
-                    NavigationLink(destination: ThermocoupleChartView()) {
+                    NavigationLink(value: UtilityRoute.thermocoupleChart) {
                         utilityRow(icon: "thermometer.medium",
                                    color: .red,
                                    title: "Thermocouple Chart",
                                    subtitle: "Wire colors, polarity & temperature ranges")
                     }
 
-                    NavigationLink(destination: OvationCheatSheetView()) {
+                    NavigationLink(value: UtilityRoute.ovationCheatSheet) {
                         utilityRow(icon: "cpu",
                                    color: .blue,
                                    title: "Ovation Cheat Sheet",
@@ -29,6 +38,19 @@ struct UtilitiesView: View {
             }
             .listStyle(.insetGrouped)
             .navigationTitle("Utilities")
+            .navigationDestination(for: UtilityRoute.self) { destination in
+                switch destination {
+                case .maTool:            MAToolView()
+                case .thermocoupleChart: ThermocoupleChartView()
+                case .ovationCheatSheet: OvationCheatSheetView()
+                }
+            }
+        }
+        .onChange(of: route) { _, incoming in
+            guard let incoming else { return }
+            path = NavigationPath()
+            path.append(incoming)
+            route = nil
         }
     }
 

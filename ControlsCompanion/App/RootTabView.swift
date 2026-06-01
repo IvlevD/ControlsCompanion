@@ -40,6 +40,9 @@ struct RootTabView: View {
 
     @State private var selectedTab: AppTab = .troubleshoot
     @State private var showingMore = false
+    @State private var utilityRoute: UtilityRoute? = nil
+    @State private var triggerNewJob = false
+    private let quickActions = QuickActionManager.shared
 
     private let page1: [AppTab] = [.troubleshoot, .testEquipment, .utilities, .team]
     private let page2: [AppTab] = [.favorites, .jobNotes, .glossary, .settings]
@@ -90,6 +93,22 @@ struct RootTabView: View {
                 .ignoresSafeArea(edges: .bottom)
             }
             .ignoresSafeArea(edges: .bottom)
+            .onChange(of: quickActions.pendingAction) { _, action in
+                guard let action else { return }
+                switch action {
+                case .maTool:
+                    selectedTab = .utilities
+                    utilityRoute = .maTool
+                case .thermocoupleChart:
+                    selectedTab = .utilities
+                    utilityRoute = .thermocoupleChart
+                case .newJobNote:
+                    if showingMore { showingMore = false }
+                    selectedTab = .jobNotes
+                    triggerNewJob = true
+                }
+                quickActions.pendingAction = nil
+            }
         }
     }
 
@@ -157,7 +176,7 @@ struct RootTabView: View {
                 .opacity(selectedTab == .testEquipment ? 1 : 0)
                 .allowsHitTesting(selectedTab == .testEquipment)
 
-            UtilitiesView()
+            UtilitiesView(route: $utilityRoute)
                 .opacity(selectedTab == .utilities     ? 1 : 0)
                 .allowsHitTesting(selectedTab == .utilities)
 
@@ -169,7 +188,7 @@ struct RootTabView: View {
                 .opacity(selectedTab == .favorites     ? 1 : 0)
                 .allowsHitTesting(selectedTab == .favorites)
 
-            DeviceHistoryView()
+            DeviceHistoryView(triggerAddUnit: $triggerNewJob)
                 .opacity(selectedTab == .jobNotes      ? 1 : 0)
                 .allowsHitTesting(selectedTab == .jobNotes)
 
