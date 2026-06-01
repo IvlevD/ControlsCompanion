@@ -4,7 +4,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        registerShortcuts(application)
+        AppDelegate.registerShortcuts(application)
         // Handled by SceneDelegate.scene(_:willConnectTo:options:) on iOS 13+
         return true
     }
