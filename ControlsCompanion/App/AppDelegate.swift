@@ -5,24 +5,19 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         registerShortcuts(application)
-        if let item = launchOptions?[.shortcutItem] as? UIApplicationShortcutItem {
-            Task { @MainActor in
-                QuickActionManager.shared.pendingAction = QuickAction(rawValue: item.type)
-            }
-        }
+        // Handled by SceneDelegate.scene(_:willConnectTo:options:) on iOS 13+
         return true
     }
 
     func application(_ application: UIApplication,
-                     performActionFor shortcutItem: UIApplicationShortcutItem,
-                     completionHandler: @escaping (Bool) -> Void) {
-        Task { @MainActor in
-            QuickActionManager.shared.pendingAction = QuickAction(rawValue: shortcutItem.type)
-        }
-        completionHandler(true)
+                     configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
+        config.delegateClass = SceneDelegate.self
+        return config
     }
 
-    private func registerShortcuts(_ application: UIApplication) {
+    static func registerShortcuts(_ application: UIApplication) {
         application.shortcutItems = [
             UIApplicationShortcutItem(
                 type: QuickAction.maTool.rawValue,
