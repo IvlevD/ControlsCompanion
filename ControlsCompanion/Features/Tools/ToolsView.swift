@@ -33,7 +33,7 @@ struct ToolsView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 Picker("", selection: $segment) {
-                    Text("Equipment").tag(0)
+                    Text("Test Equipment").tag(0)
                     Text("Procedures").tag(1)
                 }
                 .pickerStyle(.segmented)

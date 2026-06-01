@@ -10,7 +10,7 @@ enum AppTab: CaseIterable, Hashable {
     var tabLabel: String {
         switch self {
         case .troubleshoot:  return "Troubleshoot"
-        case .testEquipment: return "Equipment"
+        case .testEquipment: return "Tools"
         case .utilities:     return "Utilities"
         case .team:          return "Team"
         case .favorites:     return "Favorites"
