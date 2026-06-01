@@ -146,7 +146,9 @@ struct RootTabView: View {
             } label: {
                 VStack(spacing: 3) {
                     Image(systemName: toggleIcon)
-                        .font(.system(size: 22))
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
                     Text(toggleLabel)
                         .font(.system(size: 10))
                 }
@@ -162,7 +164,9 @@ struct RootTabView: View {
     private func tabItemView(_ tab: AppTab) -> some View {
         VStack(spacing: 3) {
             Image(systemName: tab.icon)
-                .font(.system(size: 22))
+                .resizable()
+                .scaledToFit()
+                .frame(width: 24, height: 24)
             Text(tab.tabLabel)
                 .font(.system(size: 10))
                 .lineLimit(1)
