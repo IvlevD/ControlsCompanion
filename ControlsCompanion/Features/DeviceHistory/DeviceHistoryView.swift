@@ -2,7 +2,6 @@ import SwiftUI
 import CoreData
 
 struct DeviceHistoryView: View {
-    @Binding var triggerAddUnit: Bool
     @FetchRequest(fetchRequest: PlantUnit.fetchAll()) private var units
     @FetchRequest(fetchRequest: HistoryEntry.fetchAll()) private var allEntries
     @FetchRequest(fetchRequest: PlantDevice.fetchAll()) private var allDevices
@@ -41,12 +40,6 @@ struct DeviceHistoryView: View {
                     UnitEditorView()
                 }
             }
-        }
-        .onChange(of: triggerAddUnit) { _, triggered in
-            guard triggered else { return }
-            path = NavigationPath()
-            path.append(DeviceHistoryDestination.addUnit)
-            triggerAddUnit = false
         }
     }
 

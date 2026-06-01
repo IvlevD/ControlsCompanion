@@ -41,7 +41,6 @@ struct RootTabView: View {
     @State private var selectedTab: AppTab = .troubleshoot
     @State private var showingMore = false
     @State private var utilityRoute: UtilityRoute? = nil
-    @State private var triggerNewJob = false
     private let quickActions = QuickActionManager.shared
 
     private let page1: [AppTab] = [.troubleshoot, .testEquipment, .utilities, .team]
@@ -118,7 +117,6 @@ struct RootTabView: View {
         case .newJobNote:
             if showingMore { showingMore = false }
             selectedTab = .jobNotes
-            triggerNewJob = true
         }
     }
 
@@ -198,7 +196,7 @@ struct RootTabView: View {
                 .opacity(selectedTab == .favorites     ? 1 : 0)
                 .allowsHitTesting(selectedTab == .favorites)
 
-            DeviceHistoryView(triggerAddUnit: $triggerNewJob)
+            DeviceHistoryView()
                 .opacity(selectedTab == .jobNotes      ? 1 : 0)
                 .allowsHitTesting(selectedTab == .jobNotes)
 
