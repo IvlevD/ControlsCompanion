@@ -386,7 +386,7 @@
   {
     "id": "valve-not-responding",
     "deviceType": "Control Valve",
-    "deviceTypeIcon": "dial.medium",
+    "deviceTypeIcon": "arrow.up.and.down",
     "issue": "Valve Not Responding to Controller Signal",
     "symptoms": [
       "Controller output changing but valve position not following",
@@ -436,7 +436,7 @@
   {
     "id": "valve-hunting",
     "deviceType": "Control Valve",
-    "deviceTypeIcon": "dial.medium",
+    "deviceTypeIcon": "arrow.up.and.down",
     "issue": "Valve Hunting / Oscillating Continuously",
     "symptoms": [
       "Valve stem continuously moving back and forth around a set position",
@@ -479,7 +479,7 @@
   {
     "id": "vfd-not-starting",
     "deviceType": "VFD / Motor Drive",
-    "deviceTypeIcon": "bolt.circle",
+    "deviceTypeIcon": "bolt",
     "issue": "VFD Not Starting — Motor Fails to Run",
     "symptoms": [
       "Start command sent but motor does not run",
@@ -528,7 +528,7 @@
   {
     "id": "valtek-beta-position-offset",
     "deviceType": "Valtek Beta Positioner",
-    "deviceTypeIcon": "dial.medium",
+    "deviceTypeIcon": "arrow.up.and.down",
     "issue": "Valve Not Following Control Signal / Position Offset",
     "symptoms": [
       "Valve position does not match the controller output signal",
@@ -579,7 +579,7 @@
   {
     "id": "rexa-xpac-not-moving",
     "deviceType": "REXA XPAC Series 3",
-    "deviceTypeIcon": "bolt.circle",
+    "deviceTypeIcon": "bolt",
     "issue": "Actuator Not Moving / Fail-to-Position Alarm",
     "symptoms": [
       "Actuator does not respond to control signal changes",
@@ -630,7 +630,7 @@
   {
     "id": "fisher-3582-air-consumption",
     "deviceType": "Fisher 3582 Positioner",
-    "deviceTypeIcon": "wind",
+    "deviceTypeIcon": "arrow.up.and.down",
     "issue": "Excessive Air Consumption / Continuous Bleed",
     "symptoms": [
       "Constant air bleed from positioner exhaust even when valve is at steady-state",
@@ -680,7 +680,7 @@
   {
     "id": "beck-11480-hunting",
     "deviceType": "BECK Drive 11-480 Actuator",
-    "deviceTypeIcon": "rotate.right",
+    "deviceTypeIcon": "gearshape",
     "issue": "Position Hunting / Unstable Output",
     "symptoms": [
       "Actuator continuously moves back and forth around setpoint",
