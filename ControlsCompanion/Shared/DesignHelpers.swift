@@ -22,6 +22,10 @@ func troubleshootDeviceStyle(_ deviceType: String) -> (icon: String, color: Colo
     case "4-20 mA Loop":                return ("waveform.path",      .cyan)
     case "Control Valve":               return ("dial.medium",         .purple)
     case "VFD / Motor Drive":           return ("bolt.circle",         .orange)
+    case "Valtek Beta Positioner":      return ("arrow.up.and.down",   .purple)
+    case "REXA XPAC Series 3":          return ("bolt",                .orange)
+    case "Fisher 3582 Positioner":      return ("arrow.up.and.down",   .teal)
+    case "BECK Drive 11-480 Actuator":  return ("gearshape",           .green)
     default:                            return ("questionmark.circle", .secondary)
     }
 }
