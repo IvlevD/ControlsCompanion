@@ -32,9 +32,13 @@ struct ControlsCompanionApp: App {
             }
             .onAppear {
                 persistence.seedIfNeeded()
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-                    withAnimation(.easeOut(duration: 0.7)) {
-                        showSplash = false
+                if QuickActionManager.shared.pendingAction != nil {
+                    showSplash = false
+                } else {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                        withAnimation(.easeOut(duration: 0.7)) {
+                            showSplash = false
+                        }
                     }
                 }
             }

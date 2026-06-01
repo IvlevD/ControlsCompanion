@@ -93,22 +93,32 @@ struct RootTabView: View {
                 .ignoresSafeArea(edges: .bottom)
             }
             .ignoresSafeArea(edges: .bottom)
+            .task {
+                if let action = quickActions.pendingAction {
+                    applyQuickAction(action)
+                    quickActions.pendingAction = nil
+                }
+            }
             .onChange(of: quickActions.pendingAction) { _, action in
                 guard let action else { return }
-                switch action {
-                case .maTool:
-                    selectedTab = .utilities
-                    utilityRoute = .maTool
-                case .thermocoupleChart:
-                    selectedTab = .utilities
-                    utilityRoute = .thermocoupleChart
-                case .newJobNote:
-                    if showingMore { showingMore = false }
-                    selectedTab = .jobNotes
-                    triggerNewJob = true
-                }
+                applyQuickAction(action)
                 quickActions.pendingAction = nil
             }
+        }
+    }
+
+    private func applyQuickAction(_ action: QuickAction) {
+        switch action {
+        case .maTool:
+            selectedTab = .utilities
+            utilityRoute = .maTool
+        case .thermocoupleChart:
+            selectedTab = .utilities
+            utilityRoute = .thermocoupleChart
+        case .newJobNote:
+            if showingMore { showingMore = false }
+            selectedTab = .jobNotes
+            triggerNewJob = true
         }
     }
 
