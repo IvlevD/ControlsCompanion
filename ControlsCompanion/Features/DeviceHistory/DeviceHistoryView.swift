@@ -37,6 +37,10 @@ struct DeviceHistoryView: View {
             .navigationDestination(for: CCPlantDevice.self) { device in
                 DeviceDetailView(device: device)
             }
+            .task {
+                guard !ckm.teamCode.isEmpty, ckm.units.isEmpty else { return }
+                await ckm.loadJobsData(teamCode: ckm.teamCode)
+            }
             .refreshable {
                 await ckm.loadTeamData(code: ckm.teamCode)
             }

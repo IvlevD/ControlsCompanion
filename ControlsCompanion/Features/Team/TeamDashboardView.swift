@@ -15,6 +15,9 @@ struct TeamDashboardView: View {
                 membersSection
                 activitySection
             }
+            .navigationDestination(for: CCPlantDevice.self) { device in
+                DeviceDetailView(device: device)
+            }
             .listStyle(.insetGrouped)
             .navigationTitle(ck.team?.name ?? "Team")
             .navigationBarTitleDisplayMode(.inline)
@@ -163,28 +166,44 @@ struct TeamDashboardView: View {
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(ck.activities.prefix(20), id: \.record.recordID) { activity in
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(activity.userName)
-                                .font(.caption.bold())
-                                .foregroundStyle(.cyan)
-                            Spacer()
-                            Text(activity.timestamp.formatted(.relative(presentation: .named)))
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                        Text(activity.entryTitle)
-                            .font(.subheadline)
-                        if !activity.deviceName.isEmpty {
-                            Text(activity.deviceName)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    let device = ck.devices.first(where: { device in
+                        ck.jobNotes.first(where: { $0.id == activity.entryID })?.deviceID == device.id
+                    })
+                    Group {
+                        if let device {
+                            NavigationLink(value: device) {
+                                activityRow(activity)
+                            }
+                        } else {
+                            activityRow(activity)
                         }
                     }
-                    .padding(.vertical, 2)
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private func activityRow(_ activity: CCActivity) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(activity.userName)
+                    .font(.caption.bold())
+                    .foregroundStyle(.cyan)
+                Spacer()
+                Text(activity.timestamp.formatted(.relative(presentation: .named)))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            Text(activity.entryTitle)
+                .font(.subheadline)
+            if !activity.deviceName.isEmpty {
+                Text(activity.deviceName)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 2)
     }
 
     private func checkOwner() async {

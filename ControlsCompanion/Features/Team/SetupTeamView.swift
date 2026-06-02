@@ -10,6 +10,7 @@ struct SetupTeamView: View {
     @State private var joinCode = ""
     @State private var iCloudAvailable = false
     @State private var checkingiCloud = true
+    @State private var showingScanner = false
 
     enum Mode { case choose, create, join }
 
@@ -192,11 +193,37 @@ struct SetupTeamView: View {
                 Label("Invite Code", systemImage: "key")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
-                TextField("6-character code", text: $joinCode)
-                    .textFieldStyle(.roundedBorder)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.characters)
-                    .font(.system(.body, design: .monospaced))
+                HStack(spacing: 10) {
+                    TextField("6-character code", text: $joinCode)
+                        .textFieldStyle(.roundedBorder)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.characters)
+                        .font(.system(.body, design: .monospaced))
+                    Button {
+                        showingScanner = true
+                    } label: {
+                        Image(systemName: "qrcode.viewfinder")
+                            .font(.title2)
+                            .foregroundStyle(.purple)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .sheet(isPresented: $showingScanner) {
+                NavigationStack {
+                    QRScannerView { code in
+                        joinCode = code
+                        showingScanner = false
+                    }
+                    .ignoresSafeArea()
+                    .navigationTitle("Scan QR Code")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Cancel") { showingScanner = false }
+                        }
+                    }
+                }
             }
 
             Button {

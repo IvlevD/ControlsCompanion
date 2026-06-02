@@ -58,6 +58,7 @@ struct DeviceDetailView: View {
 struct HistoryEntryRow: View {
     let note: CCJobNote
     @State private var photos: [UIImage] = []
+    @State private var viewingPhotoItem: PhotoItem?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -87,6 +88,7 @@ struct HistoryEntryRow: View {
                                 .scaledToFill()
                                 .frame(width: 64, height: 64)
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
+                                .onTapGesture { viewingPhotoItem = PhotoItem(image: photos[i]) }
                         }
                     }
                     .padding(.vertical, 2)
@@ -111,11 +113,43 @@ struct HistoryEntryRow: View {
                 return UIImage(data: data)
             }
         }
+        .sheet(item: $viewingPhotoItem) { item in
+            PhotoViewerSheet(image: item.image)
+        }
     }
 
     private func relativeDate(_ date: Date) -> String {
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full
         return formatter.localizedString(for: date, relativeTo: Date())
+    }
+}
+
+// MARK: - Photo Viewer
+
+private struct PhotoItem: Identifiable {
+    let id = UUID()
+    let image: UIImage
+}
+
+private struct PhotoViewerSheet: View {
+    let image: UIImage
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.black)
+                .ignoresSafeArea()
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+        }
     }
 }
