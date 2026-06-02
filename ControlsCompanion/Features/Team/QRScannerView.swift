@@ -1,5 +1,6 @@
 import SwiftUI
 import VisionKit
+import Vision
 
 struct QRScannerView: UIViewControllerRepresentable {
     let onCode: (String) -> Void
