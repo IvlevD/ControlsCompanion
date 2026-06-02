@@ -4,7 +4,7 @@ import UIKit
 
 // MARK: - Jobs Browser CloudKit Models
 
-struct CCPlantUnit: Hashable {
+struct CCPlantUnit: Hashable, Identifiable {
     let record: CKRecord
     var id: String { record.recordID.recordName }
     var teamCode: String { record["teamCode"] as? String ?? "" }
@@ -17,7 +17,7 @@ struct CCPlantUnit: Hashable {
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 
-struct CCPlantDevice: Hashable {
+struct CCPlantDevice: Hashable, Identifiable {
     let record: CKRecord
     var id: String { record.recordID.recordName }
     var teamCode: String { record["teamCode"] as? String ?? "" }
