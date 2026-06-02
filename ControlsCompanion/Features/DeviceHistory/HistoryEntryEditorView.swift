@@ -1,30 +1,36 @@
 import SwiftUI
-import CoreData
 import PhotosUI
+import CloudKit
 
 struct HistoryEntryEditorView: View {
     let deviceID: String
-    var entry: HistoryEntry?
+    let unitID: String
+    var note: CCJobNote?
 
-    @Environment(\.managedObjectContext) private var context
     @Environment(\.dismiss) private var dismiss
+    private let ckm = CloudKitManager.shared
 
     @State private var title = ""
-    @State private var note = ""
+    @State private var noteText = ""
     @State private var date = Date()
     @State private var photos: [UIImage] = []
     @State private var pickerItems: [PhotosPickerItem] = []
+    @State private var isSaving = false
 
-    private var isEditing: Bool { entry != nil }
+    private var isEditing: Bool { note != nil }
 
-    init(deviceID: String, entry: HistoryEntry? = nil) {
+    init(deviceID: String, unitID: String, note: CCJobNote? = nil) {
         self.deviceID = deviceID
-        self.entry = entry
-        if let entry {
-            _title = State(initialValue: entry.title)
-            _note = State(initialValue: entry.note)
-            _date = State(initialValue: entry.date)
-            _photos = State(initialValue: PhotoStorage.load(entryID: entry.id))
+        self.unitID = unitID
+        self.note = note
+        if let note {
+            _title = State(initialValue: note.title)
+            _noteText = State(initialValue: note.note)
+            _date = State(initialValue: note.date)
+            _photos = State(initialValue: note.photoAssets.compactMap { asset in
+                guard let url = asset.fileURL, let data = try? Data(contentsOf: url) else { return nil }
+                return UIImage(data: data)
+            })
         }
     }
 
@@ -34,17 +40,14 @@ struct HistoryEntryEditorView: View {
                 Section("Title") {
                     TextField("e.g. Calibration Completed", text: $title)
                 }
-
                 Section("Date") {
                     DatePicker("Date", selection: $date, displayedComponents: .date)
                         .labelsHidden()
                 }
-
                 Section("Notes") {
-                    TextEditor(text: $note)
+                    TextEditor(text: $noteText)
                         .frame(minHeight: 120)
                 }
-
                 Section {
                     if !photos.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -70,14 +73,13 @@ struct HistoryEntryEditorView: View {
                             .padding(.vertical, 6)
                         }
                     }
-
                     if photos.count < 3 {
                         PhotosPicker(
                             selection: $pickerItems,
                             maxSelectionCount: 3 - photos.count,
                             matching: .images
                         ) {
-                            Label("Add Photo\(photos.count == 2 ? "" : "s")", systemImage: "photo.badge.plus")
+                            Label("Add Photos", systemImage: "photo.badge.plus")
                         }
                         .onChange(of: pickerItems) {
                             guard !pickerItems.isEmpty else { return }
@@ -97,47 +99,39 @@ struct HistoryEntryEditorView: View {
                     Text("Photos (\(photos.count)/3)")
                 }
             }
-            .navigationTitle(isEditing ? "Edit Entry" : "New Entry")
+            .navigationTitle(isEditing ? "Edit Note" : "New Note")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save") { save() }
-                        .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty || isSaving)
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel") { dismiss() }
+                }
+            }
+            .overlay {
+                if isSaving {
+                    ProgressView("Saving…")
+                        .padding(20)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
                 }
             }
         }
     }
 
     private func save() {
-        let isNew = entry == nil
-        let target = entry ?? HistoryEntry(context: context)
-        if isNew {
-            target.id = UUID().uuidString
-            target.deviceID = deviceID
-        }
-        target.title = title.trimmingCharacters(in: .whitespaces)
-        target.note = note.trimmingCharacters(in: .whitespaces)
-        target.date = date
-        try? context.save()
-        PhotoStorage.save(photos, entryID: target.id)
-
-        if isNew, let displayName = UserDefaults.standard.string(forKey: "CC_DisplayName") {
-            AttributionStore.record(entryID: target.id, name: displayName)
-            if CloudKitManager.shared.team != nil {
-                let entryTitle = target.title
-                let entryID = target.id
-                Task {
-                    await CloudKitManager.shared.publishActivity(
-                        entryID: entryID,
-                        entryTitle: entryTitle,
-                        deviceName: ""
-                    )
-                }
+        isSaving = true
+        let t = title.trimmingCharacters(in: .whitespaces)
+        let n = noteText.trimmingCharacters(in: .whitespaces)
+        Task {
+            if let existing = note {
+                await ckm.updateJobNote(existing, title: t, note: n, date: date, photos: photos)
+            } else {
+                await ckm.createJobNote(title: t, note: n, date: date,
+                                        deviceID: deviceID, unitID: unitID, photos: photos)
             }
+            dismiss()
         }
-        dismiss()
     }
 }

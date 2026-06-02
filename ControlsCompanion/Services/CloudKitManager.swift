@@ -1,6 +1,7 @@
 import Foundation
 import CloudKit
 import Observation
+import UIKit
 
 @Observable
 @MainActor
@@ -11,6 +12,9 @@ final class CloudKitManager {
     var teamCode: String = UserDefaults.standard.string(forKey: "CC_TeamCode") ?? ""
     var members: [CCTeamMember] = []
     var activities: [CCActivity] = []
+    var units: [CCPlantUnit] = []
+    var devices: [CCPlantDevice] = []
+    var jobNotes: [CCJobNote] = []
     var isLoading = false
     var error: String?
 
@@ -127,6 +131,133 @@ final class CloudKitManager {
         activityQuery.sortDescriptors = [NSSortDescriptor(key: "timestamp", ascending: false)]
         if let result = try? await db.records(matching: activityQuery, resultsLimit: 50) {
             activities = result.matchResults.compactMap { try? $0.1.get() }.map { CCActivity(record: $0) }
+        }
+
+        await loadJobsData(teamCode: code)
+    }
+
+    // MARK: - Jobs Browser
+
+    func loadJobsData(teamCode: String) async {
+        let unitQuery = CKQuery(recordType: CCPlantUnit.recordType,
+                                predicate: NSPredicate(format: "teamCode == %@", teamCode))
+        unitQuery.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true)]
+        if let result = try? await db.records(matching: unitQuery, resultsLimit: 200) {
+            units = result.matchResults.compactMap { try? $0.1.get() }.map { CCPlantUnit(record: $0) }
+        }
+
+        let deviceQuery = CKQuery(recordType: CCPlantDevice.recordType,
+                                  predicate: NSPredicate(format: "teamCode == %@", teamCode))
+        deviceQuery.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true)]
+        if let result = try? await db.records(matching: deviceQuery, resultsLimit: 500) {
+            devices = result.matchResults.compactMap { try? $0.1.get() }.map { CCPlantDevice(record: $0) }
+        }
+
+        let noteQuery = CKQuery(recordType: CCJobNote.recordType,
+                                predicate: NSPredicate(format: "teamCode == %@", teamCode))
+        noteQuery.sortDescriptors = [NSSortDescriptor(key: "date", ascending: false)]
+        if let result = try? await db.records(matching: noteQuery, resultsLimit: 500) {
+            jobNotes = result.matchResults.compactMap { try? $0.1.get() }.map { CCJobNote(record: $0) }
+        }
+    }
+
+    func createUnit(name: String) async {
+        guard let code = UserDefaults.standard.string(forKey: "CC_TeamCode") else { return }
+        let record = CKRecord(recordType: CCPlantUnit.recordType,
+                              recordID: CKRecord.ID(recordName: UUID().uuidString))
+        record["teamCode"] = code
+        record["name"] = name
+        if let saved = try? await db.save(record) {
+            units.append(CCPlantUnit(record: saved))
+            units.sort { $0.name < $1.name }
+        }
+    }
+
+    func deleteUnit(_ unit: CCPlantUnit) async {
+        let unitDevices = devices.filter { $0.unitID == unit.id }
+        for device in unitDevices { await deleteDevice(device) }
+        _ = try? await db.deleteRecord(withID: unit.record.recordID)
+        units.removeAll { $0.id == unit.id }
+    }
+
+    func createDevice(name: String, unitID: String) async {
+        guard let code = UserDefaults.standard.string(forKey: "CC_TeamCode") else { return }
+        let record = CKRecord(recordType: CCPlantDevice.recordType,
+                              recordID: CKRecord.ID(recordName: UUID().uuidString))
+        record["teamCode"] = code
+        record["unitID"] = unitID
+        record["name"] = name
+        if let saved = try? await db.save(record) {
+            devices.append(CCPlantDevice(record: saved))
+            devices.sort { $0.name < $1.name }
+        }
+    }
+
+    func deleteDevice(_ device: CCPlantDevice) async {
+        let deviceNotes = jobNotes.filter { $0.deviceID == device.id }
+        for note in deviceNotes { await deleteJobNote(note) }
+        _ = try? await db.deleteRecord(withID: device.record.recordID)
+        devices.removeAll { $0.id == device.id }
+    }
+
+    func createJobNote(title: String, note: String, date: Date,
+                       deviceID: String, unitID: String, photos: [UIImage]) async {
+        guard let code = UserDefaults.standard.string(forKey: "CC_TeamCode"),
+              let authorID = await currentUserID() else { return }
+        let authorName = UserDefaults.standard.string(forKey: "CC_DisplayName") ?? "Unknown"
+
+        let record = CKRecord(recordType: CCJobNote.recordType,
+                              recordID: CKRecord.ID(recordName: UUID().uuidString))
+        record["teamCode"] = code
+        record["deviceID"] = deviceID
+        record["unitID"] = unitID
+        record["title"] = title
+        record["note"] = note
+        record["date"] = date
+        record["authorID"] = authorID
+        record["authorName"] = authorName
+        setPhotos(photos, on: record)
+
+        if let saved = try? await db.save(record) {
+            let newNote = CCJobNote(record: saved)
+            jobNotes.insert(newNote, at: 0)
+            let deviceName = devices.first(where: { $0.id == deviceID })?.name ?? ""
+            await publishActivity(entryID: saved.recordID.recordName,
+                                  entryTitle: title, deviceName: deviceName)
+        }
+    }
+
+    func updateJobNote(_ jobNote: CCJobNote, title: String, note: String,
+                       date: Date, photos: [UIImage]) async {
+        let record = jobNote.record
+        record["title"] = title
+        record["note"] = note
+        record["date"] = date
+        setPhotos(photos, on: record)
+        if let saved = try? await db.save(record) {
+            if let idx = jobNotes.firstIndex(where: { $0.id == jobNote.id }) {
+                jobNotes[idx] = CCJobNote(record: saved)
+            }
+        }
+    }
+
+    func deleteJobNote(_ note: CCJobNote) async {
+        _ = try? await db.deleteRecord(withID: note.record.recordID)
+        jobNotes.removeAll { $0.id == note.id }
+    }
+
+    private func setPhotos(_ images: [UIImage], on record: CKRecord) {
+        let assets: [CKAsset] = images.prefix(3).compactMap { image in
+            guard let data = image.jpegData(compressionQuality: 0.85) else { return nil }
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent(UUID().uuidString + ".jpg")
+            try? data.write(to: url)
+            return CKAsset(fileURL: url)
+        }
+        if assets.isEmpty {
+            record["photos"] = nil
+        } else {
+            record["photos"] = assets as NSArray
         }
     }
 

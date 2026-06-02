@@ -1,41 +1,36 @@
 import SwiftUI
-import CoreData
+import CloudKit
 
 struct DeviceDetailView: View {
-    let device: PlantDevice
-    @FetchRequest private var entries: FetchedResults<HistoryEntry>
-    @Environment(\.managedObjectContext) private var context
-    @State private var showingAddEntry = false
-    @State private var entryToEdit: HistoryEntry?
+    let device: CCPlantDevice
+    @State private var showingAddNote = false
+    @State private var noteToEdit: CCJobNote?
+    private let ckm = CloudKitManager.shared
 
-    init(device: PlantDevice) {
-        self.device = device
-        _entries = FetchRequest(fetchRequest: HistoryEntry.fetchAll(deviceID: device.id))
+    private var notes: [CCJobNote] {
+        ckm.jobNotes
+            .filter { $0.deviceID == device.id }
+            .sorted { $0.date > $1.date }
     }
 
     var body: some View {
         Group {
-            if entries.isEmpty {
+            if notes.isEmpty {
                 ContentUnavailableView(
-                    "No History",
+                    "No Notes",
                     systemImage: "clock.badge.plus",
-                    description: Text("Tap + to log the first entry for this device.")
+                    description: Text("Tap + to log the first note for this device.")
                 )
             } else {
                 List {
-                    ForEach(entries) { entry in
-                        HistoryEntryRow(entry: entry)
+                    ForEach(notes) { note in
+                        HistoryEntryRow(note: note)
                             .contentShape(Rectangle())
-                            .onTapGesture { entryToEdit = entry }
+                            .onTapGesture { noteToEdit = note }
                     }
                     .onDelete { offsets in
-                        offsets.forEach {
-                            let id = entries[$0].id
-                            PhotoStorage.delete(entryID: id)
-                            AttributionStore.remove(entryID: id)
-                            context.delete(entries[$0])
-                        }
-                        try? context.save()
+                        let toDelete = offsets.map { notes[$0] }
+                        Task { for note in toDelete { await ckm.deleteJobNote(note) } }
                     }
                 }
             }
@@ -44,16 +39,16 @@ struct DeviceDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { showingAddEntry = true } label: {
+                Button { showingAddNote = true } label: {
                     Image(systemName: "plus")
                 }
             }
         }
-        .sheet(isPresented: $showingAddEntry) {
-            HistoryEntryEditorView(deviceID: device.id)
+        .sheet(isPresented: $showingAddNote) {
+            HistoryEntryEditorView(deviceID: device.id, unitID: device.unitID)
         }
-        .sheet(item: $entryToEdit) { entry in
-            HistoryEntryEditorView(deviceID: device.id, entry: entry)
+        .sheet(item: $noteToEdit) { note in
+            HistoryEntryEditorView(deviceID: device.id, unitID: device.unitID, note: note)
         }
     }
 }
@@ -61,22 +56,22 @@ struct DeviceDetailView: View {
 // MARK: - History Entry Row
 
 struct HistoryEntryRow: View {
-    let entry: HistoryEntry
+    let note: CCJobNote
     @State private var photos: [UIImage] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(entry.title)
+                Text(note.title)
                     .font(.subheadline.bold())
                 Spacer()
-                Text(entry.date.formatted(date: .abbreviated, time: .omitted))
+                Text(note.date.formatted(date: .abbreviated, time: .omitted))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            if !entry.note.isEmpty {
-                Text(entry.note)
+            if !note.note.isEmpty {
+                Text(note.note)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(3)
@@ -99,20 +94,22 @@ struct HistoryEntryRow: View {
             }
 
             HStack(spacing: 8) {
-                Text(relativeDate(entry.date))
+                Text(relativeDate(note.date))
                     .font(.caption2.bold())
                     .foregroundStyle(.cyan)
-
-                if let attr = AttributionStore.attribution(for: entry.id) {
-                    Text("· by \(attr.name)")
+                if !note.authorName.isEmpty {
+                    Text("· by \(note.authorName)")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
             }
         }
         .padding(.vertical, 4)
-        .onAppear {
-            photos = PhotoStorage.load(entryID: entry.id)
+        .task(id: note.id) {
+            photos = note.photoAssets.compactMap { asset in
+                guard let url = asset.fileURL, let data = try? Data(contentsOf: url) else { return nil }
+                return UIImage(data: data)
+            }
         }
     }
 

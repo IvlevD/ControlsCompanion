@@ -1,15 +1,12 @@
 import SwiftUI
-import CoreData
 
 struct UnitDevicesView: View {
-    let unit: PlantUnit
-    @FetchRequest private var devices: FetchedResults<PlantDevice>
-    @Environment(\.managedObjectContext) private var context
+    let unit: CCPlantUnit
     @State private var showingAddDevice = false
+    private let ckm = CloudKitManager.shared
 
-    init(unit: PlantUnit) {
-        self.unit = unit
-        _devices = FetchRequest(fetchRequest: PlantDevice.fetchAll(unitID: unit.id))
+    private var devices: [CCPlantDevice] {
+        ckm.devices.filter { $0.unitID == unit.id }
     }
 
     var body: some View {
@@ -28,8 +25,8 @@ struct UnitDevicesView: View {
                         }
                     }
                     .onDelete { offsets in
-                        offsets.forEach { context.delete(devices[$0]) }
-                        try? context.save()
+                        let toDelete = offsets.map { devices[$0] }
+                        Task { for device in toDelete { await ckm.deleteDevice(device) } }
                     }
                 }
             }
@@ -52,12 +49,11 @@ struct UnitDevicesView: View {
 // MARK: - Device Row
 
 private struct DeviceRow: View {
-    let device: PlantDevice
-    @FetchRequest private var entries: FetchedResults<HistoryEntry>
+    let device: CCPlantDevice
+    private let ckm = CloudKitManager.shared
 
-    init(device: PlantDevice) {
-        self.device = device
-        _entries = FetchRequest(fetchRequest: HistoryEntry.fetchAll(deviceID: device.id))
+    private var noteCount: Int {
+        ckm.jobNotes.filter { $0.deviceID == device.id }.count
     }
 
     var body: some View {
@@ -73,7 +69,7 @@ private struct DeviceRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(device.name)
                     .font(.subheadline.bold())
-                Text("\(entries.count) \(entries.count == 1 ? "entry" : "entries")")
+                Text("\(noteCount) \(noteCount == 1 ? "note" : "notes")")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -86,9 +82,9 @@ private struct DeviceRow: View {
 
 struct DeviceEditorView: View {
     let unitID: String
-    @Environment(\.managedObjectContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
+    private let ckm = CloudKitManager.shared
 
     var body: some View {
         NavigationStack {
@@ -102,12 +98,11 @@ struct DeviceEditorView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save") {
-                        let d = PlantDevice(context: context)
-                        d.id = UUID().uuidString
-                        d.name = name.trimmingCharacters(in: .whitespaces)
-                        d.unitID = unitID
-                        try? context.save()
-                        dismiss()
+                        let trimmed = name.trimmingCharacters(in: .whitespaces)
+                        Task {
+                            await ckm.createDevice(name: trimmed, unitID: unitID)
+                            dismiss()
+                        }
                     }
                     .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }

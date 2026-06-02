@@ -31,7 +31,6 @@ struct ControlsCompanionApp: App {
                 }
             }
             .onAppear {
-                persistence.seedIfNeeded()
                 if QuickActionManager.shared.pendingAction != nil {
                     showSplash = false
                 } else {
