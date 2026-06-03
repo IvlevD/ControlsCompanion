@@ -2,9 +2,7 @@ import SwiftUI
 
 struct ToolsView: View {
     @State private var tools = DataLoader.loadTools()
-    @State private var procedures = DataLoader.loadProcedures()
     @State private var searchText = ""
-    @State private var segment = 0
     @State private var path = NavigationPath()
     private let quickActions = QuickActionManager.shared
 
@@ -33,36 +31,16 @@ struct ToolsView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            VStack(spacing: 0) {
-                Picker("", selection: $segment) {
-                    Text("Test Equipment").tag(0)
-                    Text("Procedures").tag(1)
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-
-                Divider()
-
-                if segment == 0 {
-                    equipmentList
-                } else {
-                    procedureList
-                }
-            }
-            .navigationTitle("Tools & Procedures")
-            .searchable(text: $searchText, prompt: segment == 0 ? "Search tools, equipment…" : "Search procedures…")
+            equipmentList
+            .navigationTitle("Tools")
+            .searchable(text: $searchText, prompt: "Search tools, equipment…")
             .navigationDestination(for: CalibrationTool.self) { tool in
                 ToolDetailView(tool: tool)
-            }
-            .navigationDestination(for: CalibrationProcedure.self) { procedure in
-                ProcedureDetailView(procedure: procedure)
             }
             .onChange(of: quickActions.pendingToolID) { _, id in
                 guard let id else { return }
                 if let tool = tools.first(where: { $0.id == id }) {
                     path = NavigationPath()
-                    segment = 0
                     path.append(tool)
                 }
                 quickActions.pendingToolID = nil
@@ -98,87 +76,6 @@ struct ToolsView: View {
         }
     }
 
-    private var procedureList: some View {
-        let filteredProcedures = searchText.isEmpty ? procedures : procedures.filter {
-            $0.title.lowercased().contains(searchText.lowercased()) ||
-            $0.instrumentType.lowercased().contains(searchText.lowercased())
-        }
-        return ScrollView {
-            VStack(spacing: 10) {
-                ForEach(filteredProcedures) { procedure in
-                    NavigationLink(value: procedure) {
-                        ProcedureCard(procedure: procedure)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-        }
-    }
-}
-
-// MARK: - Procedure Card
-
-private struct ProcedureCard: View {
-    let procedure: CalibrationProcedure
-    @Environment(\.colorScheme) private var colorScheme
-
-    var body: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(Color.cyan.opacity(0.14))
-                    .frame(width: 50, height: 50)
-                Image(systemName: procedure.icon)
-                    .font(.system(size: 21, weight: .semibold))
-                    .foregroundStyle(.cyan)
-            }
-
-            VStack(alignment: .leading, spacing: 5) {
-                Text(procedure.title)
-                    .font(.subheadline.bold())
-                    .foregroundStyle(.primary)
-
-                Text(procedure.instrumentType)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
-                HStack(spacing: 6) {
-                    Label("\(procedure.steps.count) steps", systemImage: "list.number")
-                        .font(.caption2.bold())
-                        .foregroundStyle(.cyan)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Color.cyan.opacity(0.12))
-                        .clipShape(Capsule())
-
-                    if !procedure.warnings.isEmpty {
-                        Label("\(procedure.warnings.count)", systemImage: "xmark.octagon.fill")
-                            .font(.caption2.bold())
-                            .foregroundStyle(.red)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.red.opacity(0.12))
-                            .clipShape(Capsule())
-                    }
-                }
-            }
-
-            Spacer(minLength: 0)
-
-            Image(systemName: "chevron.right")
-                .font(.caption.bold())
-                .foregroundStyle(.tertiary)
-        }
-        .padding(14)
-        .background(Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 14))
-        .shadow(
-            color: .black.opacity(colorScheme == .dark ? 0 : 0.05),
-            radius: 6, x: 0, y: 2
-        )
-    }
 }
 
 // MARK: - Category Section Header

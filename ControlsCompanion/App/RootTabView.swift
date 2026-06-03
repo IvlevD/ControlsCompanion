@@ -3,13 +3,13 @@ import SwiftUI
 // MARK: - Tab Definition
 
 enum AppTab: CaseIterable, Hashable {
-    case troubleshoot, testEquipment, utilities, team
+    case troubleshoot, procedures, testEquipment, utilities, team
     case favorites, jobNotes, glossary, settings
 
-    /// Label shown in the tab bar (kept short to fit 1/5 screen width)
     var tabLabel: String {
         switch self {
         case .troubleshoot:  return "Troubleshoot"
+        case .procedures:    return "Procedures"
         case .testEquipment: return "Tools"
         case .utilities:     return "Utilities"
         case .team:          return "Team"
@@ -23,6 +23,7 @@ enum AppTab: CaseIterable, Hashable {
     var icon: String {
         switch self {
         case .troubleshoot:  return "stethoscope"
+        case .procedures:    return "checklist"
         case .testEquipment: return "wrench.and.screwdriver"
         case .utilities:     return "slider.horizontal.3"
         case .team:          return "person.3.fill"
@@ -43,7 +44,7 @@ struct RootTabView: View {
     @State private var utilityRoute: UtilityRoute? = nil
     private let quickActions = QuickActionManager.shared
 
-    private let page1: [AppTab] = [.troubleshoot, .testEquipment, .utilities, .team]
+    private let page1: [AppTab] = [.troubleshoot, .procedures, .testEquipment, .utilities, .team]
     private let page2: [AppTab] = [.favorites, .jobNotes, .glossary, .settings]
     private let barHeight: CGFloat = 49
 
@@ -71,12 +72,14 @@ struct RootTabView: View {
                                 tabPage(tabs: page1,
                                         toggleLabel: "More",
                                         toggleIcon:  "ellipsis.circle",
-                                        pageWidth:   geo.size.width)
+                                        pageWidth:   geo.size.width,
+                                        itemCount:   6)
 
                                 tabPage(tabs: page2,
                                         toggleLabel: "Back",
                                         toggleIcon:  "chevron.backward.circle",
-                                        pageWidth:   geo.size.width)
+                                        pageWidth:   geo.size.width,
+                                        itemCount:   5)
                             }
                             .offset(x: showingMore ? -geo.size.width : 0)
                             .animation(.easeInOut(duration: 0.3), value: showingMore)
@@ -129,8 +132,9 @@ struct RootTabView: View {
 
     @ViewBuilder
     private func tabPage(tabs: [AppTab], toggleLabel: String,
-                         toggleIcon: String, pageWidth: CGFloat) -> some View {
-        let itemWidth = pageWidth / 5
+                         toggleIcon: String, pageWidth: CGFloat,
+                         itemCount: Int = 5) -> some View {
+        let itemWidth = pageWidth / CGFloat(itemCount)
 
         HStack(spacing: 0) {
             ForEach(tabs, id: \.self) { tab in
@@ -188,6 +192,10 @@ struct RootTabView: View {
             TroubleshootingView()
                 .opacity(selectedTab == .troubleshoot  ? 1 : 0)
                 .allowsHitTesting(selectedTab == .troubleshoot)
+
+            ProceduresView()
+                .opacity(selectedTab == .procedures    ? 1 : 0)
+                .allowsHitTesting(selectedTab == .procedures)
 
             ToolsView()
                 .opacity(selectedTab == .testEquipment ? 1 : 0)

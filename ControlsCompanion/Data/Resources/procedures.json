@@ -1,7 +1,7 @@
 [
   {
     "id": "pressure-tx-cal",
-    "title": "Gauge Pressure Transmitter Calibration",
+    "title": "Pressure Transmitter Calibration",
     "instrumentType": "Pressure Transmitter",
     "icon": "gauge.with.dots.needle.bottom.50percent",
     "overview": "Five-point calibration of a gauge pressure transmitter with 4-20 mA output. Verifies zero, span, and linearity against a certified pressure standard.",
