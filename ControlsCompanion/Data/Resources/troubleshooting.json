@@ -726,5 +726,200 @@
       "True RMS Multimeter",
       "mA Loop Calibrator"
     ]
+  },
+  {
+    "id": "ps-fails-to-actuate",
+    "deviceType": "Pressure Switch",
+    "deviceTypeIcon": "switch.2",
+    "issue": "Switch Fails to Actuate at Setpoint",
+    "symptoms": [
+      "No contact change when process pressure reaches the expected setpoint",
+      "DCS/PLC alarm or interlock fails to trigger",
+      "Switch remains in last state regardless of process pressure",
+      "Continuity across contacts does not change with rising pressure"
+    ],
+    "likelyCauses": [
+      "Setpoint adjusted too high — process pressure never reaches trip point",
+      "Isolation valve closed or impulse line plugged",
+      "Worn or burned contacts no longer make/break cleanly",
+      "Diaphragm or piston sensing element failed",
+      "Internal microswitch has failed mechanically"
+    ],
+    "steps": [
+      {
+        "title": "Verify Process Pressure is Reaching the Switch",
+        "details": "Confirm the isolation valve is fully open and the impulse line is not plugged. Connect a calibrated pressure gauge to the test port if available. Verify the live process pressure is actually reaching the sensing element before touching the setpoint.",
+        "tool": "Digital Pressure Calibrator"
+      },
+      {
+        "title": "Inspect the Setpoint Adjustment",
+        "details": "Remove the switch cover and inspect the setpoint adjustment screw and range scale. On Mercoid switches the setpoint is set via a range spring. Verify the indicated setpoint matches the engineering specification. A setpoint drifted high will delay or prevent actuation.",
+        "tool": null
+      },
+      {
+        "title": "Manually Operate the Switch Mechanism",
+        "details": "With the circuit de-energized, manually depress the actuator lever to confirm the microswitch changes state. Use a multimeter in continuity mode across the switch terminals. If no contact change occurs with manual actuation, the internal microswitch or contacts have failed.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Apply Test Pressure and Observe Trip Point",
+        "details": "Isolate the switch from process and connect a hand pump with a calibrated pressure source. Slowly raise pressure while monitoring the switch contacts with a multimeter. Note the exact pressure at actuation and compare to the specified setpoint. Adjust if within the allowable range.",
+        "tool": "Pneumatic Hand Pump (Dry Gas / Air)"
+      },
+      {
+        "title": "Inspect the Sensing Element",
+        "details": "If the switch does not respond to applied test pressure, the internal diaphragm or piston element may have failed. Depressurize and disassemble per manufacturer instructions. Inspect the diaphragm for tears or the piston for sticking. Replace the element if damaged.",
+        "tool": null
+      }
+    ],
+    "relatedTools": [
+      "Digital Pressure Calibrator",
+      "Pneumatic Hand Pump (Dry Gas / Air)",
+      "True RMS Multimeter"
+    ]
+  },
+  {
+    "id": "ps-chattering",
+    "deviceType": "Pressure Switch",
+    "deviceTypeIcon": "switch.2",
+    "issue": "Switch Chattering or Erratic Actuation",
+    "symptoms": [
+      "Switch rapidly cycles on and off near the setpoint",
+      "PLC/DCS shows rapid repeated state changes",
+      "Audible clicking from within the switch housing",
+      "Nuisance alarms or interlock trips during normal operation"
+    ],
+    "likelyCauses": [
+      "Process pressure oscillating around the setpoint value",
+      "Insufficient deadband (differential) between trip and reset points",
+      "Vibration from nearby rotating equipment transmitting to the switch mechanism",
+      "Worn contact mechanism reducing the mechanical snap-action deadband",
+      "Pump or compressor pulsation amplified through the impulse line"
+    ],
+    "steps": [
+      {
+        "title": "Confirm Process Pressure vs Setpoint",
+        "details": "Connect a calibrated pressure gauge to the switch sensing port. Observe the live process pressure over time. If the pressure is oscillating around the setpoint, chattering is driven by the process — not the switch. Consult the process engineer about adjusting the setpoint or installing a snubber.",
+        "tool": "Digital Pressure Calibrator"
+      },
+      {
+        "title": "Check and Adjust the Differential (Deadband)",
+        "details": "Mercoid pressure switches have a fixed or adjustable differential between the trip point and the reset point. If adjustable, increase the differential so the switch requires a larger pressure change to cycle. This prevents chattering on oscillating processes without moving the trip point significantly.",
+        "tool": null
+      },
+      {
+        "title": "Install a Pulsation Snubber",
+        "details": "If process pressure pulsation from pumps or compressors is the cause, install a sintered metal or needle-valve snubber in the impulse line. A snubber damps rapid spikes while allowing steady-state pressure to reach the switch, eliminating pulsation-induced chattering.",
+        "tool": null
+      },
+      {
+        "title": "Inspect Mounting for Vibration",
+        "details": "Check if the switch housing is vibrating excessively from nearby rotating equipment. Loose mounting brackets amplify vibration into the switch mechanism. Tighten mounting hardware, add vibration-isolation pads, or relocate the switch to a more stable surface.",
+        "tool": null
+      },
+      {
+        "title": "Inspect Internal Contacts for Wear",
+        "details": "With the circuit de-energized, inspect the contacts for pitting, oxidation, or burning. Excessive wear reduces the snap-action deadband. Check contact resistance with a multimeter — high resistance on a closed contact indicates worn contacts and the switch should be replaced.",
+        "tool": "True RMS Multimeter"
+      }
+    ],
+    "relatedTools": [
+      "Digital Pressure Calibrator",
+      "True RMS Multimeter"
+    ]
+  },
+  {
+    "id": "ls-float-fails-to-actuate",
+    "deviceType": "Float Level Switch",
+    "deviceTypeIcon": "water.waves",
+    "issue": "Float Switch Fails to Actuate at Level",
+    "symptoms": [
+      "No contact change when liquid reaches the expected switch setpoint",
+      "DCS/PLC level alarm or interlock does not trigger",
+      "Switch remains in last state regardless of actual liquid level",
+      "Tank overflows or runs dry without a trip signal"
+    ],
+    "likelyCauses": [
+      "Float coated with buildup, grease, or scale — too heavy to rise with liquid",
+      "Float cage or displacer chamber plugged with debris or scale",
+      "Float arm or linkage mechanically stuck or corroded",
+      "Liquid density too low — float sinks instead of floating",
+      "Internal reed switch or microswitch has failed",
+      "Isolation valve to switch chamber closed"
+    ],
+    "steps": [
+      {
+        "title": "Verify the Isolation Valve is Open",
+        "details": "Confirm the isolation valve between the process vessel and the float switch cage is fully open. A closed valve isolates the switch chamber from the actual vessel level — the switch will not respond to any vessel level changes.",
+        "tool": null
+      },
+      {
+        "title": "Manually Stroke the Float Mechanism",
+        "details": "With the switch safely isolated and depressurized per site LOTO procedures, manually lift the float arm or displacer to the actuated position. Monitor the switch terminals with a multimeter. If no contact change occurs, the internal switch has failed. If it changes, the float or linkage is the problem.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Inspect Float for Buildup or Damage",
+        "details": "Drain and isolate the switch chamber. Remove the float and inspect for scale, wax, grease, or corrosion coating. A heavily coated float loses buoyancy and sinks even when the liquid level is high. On Magnetrol units also inspect the displacer cage for plugging. Clean or replace as needed.",
+        "tool": null
+      },
+      {
+        "title": "Verify Liquid Density Suitability",
+        "details": "Check the process fluid specific gravity against the float rated range. A float designed for water service may not operate in light hydrocarbons or low-density fluids. Consult the Magnetrol datasheet for the minimum specific gravity required for reliable actuation.",
+        "tool": null
+      },
+      {
+        "title": "Check Float Arm and Cage for Mechanical Binding",
+        "details": "Inspect the pivot point, float arm, and cage interior for corrosion, debris, or mechanical interference. A corroded pivot or debris-filled cage prevents the float from moving freely. Clean the cage, free the pivot per manufacturer guidance, and confirm the float travels without binding through its full stroke.",
+        "tool": null
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter"
+    ]
+  },
+  {
+    "id": "ls-float-false-trip",
+    "deviceType": "Float Level Switch",
+    "deviceTypeIcon": "water.waves",
+    "issue": "Float Switch False Trip or Actuating at Wrong Level",
+    "symptoms": [
+      "Switch actuates before liquid reaches the expected setpoint level",
+      "Switch trips on agitation or turbulence without reaching setpoint",
+      "Erratic contact state changes during normal operation",
+      "DCS/PLC shows repeated nuisance level alarms"
+    ],
+    "likelyCauses": [
+      "Float chamber exposed to process turbulence or agitation",
+      "Float damaged or partially flooded — riding lower than designed",
+      "Condensate or carry-over liquid accumulating in an otherwise vapour-phase cage",
+      "Incorrect float or displacer installed for the fluid service",
+      "Intermittent wiring or connection fault simulating contact chatter"
+    ],
+    "steps": [
+      {
+        "title": "Check for Process Turbulence at the Switch Location",
+        "details": "Confirm the float cage stillwell is isolated from direct inlet flow, agitator turbulence, or splashing. The cage is designed to provide a quiet zone. Verify the cage equalizing holes or vents are not plugged — a plugged vent prevents the cage from tracking the vessel level accurately.",
+        "tool": null
+      },
+      {
+        "title": "Inspect Float for Liquid Ingress",
+        "details": "Isolate, depressurize, and remove the float. Shake it next to your ear — liquid inside will be audible. A partially flooded float sits lower in the liquid and actuates earlier than designed. Replace a flooded float immediately — do not attempt to repair.",
+        "tool": null
+      },
+      {
+        "title": "Verify Wiring and Contact Continuity",
+        "details": "With the switch removed from service, check continuity at the terminals and trace wiring back to the DCS/PLC input. An intermittent ground fault, corroded terminal, or loose connection can simulate contact chatter. Verify contact resistance is near 0 Ω closed and greater than 1 MΩ open.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Confirm Correct Float Model for the Service",
+        "details": "Compare the installed float part number against the original instrument specification sheet. Magnetrol offers multiple float sizes and materials for different specific gravities, temperatures, and pressure ratings. An undersized float or wrong-density float will trip at the wrong level.",
+        "tool": null
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter"
+    ]
   }
 ]

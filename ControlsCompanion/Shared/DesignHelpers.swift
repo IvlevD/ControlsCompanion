@@ -26,6 +26,8 @@ func troubleshootDeviceStyle(_ deviceType: String) -> (icon: String, color: Colo
     case "REXA XPAC Series 3":          return ("bolt",                .orange)
     case "Fisher 3582 Positioner":      return ("arrow.up.and.down",   .teal)
     case "BECK Drive 11-480 Actuator":  return ("gearshape",           .green)
+    case "Pressure Switch":             return ("switch.2",            .blue)
+    case "Float Level Switch":          return ("water.waves",         .teal)
     default:                            return ("questionmark.circle", .secondary)
     }
 }

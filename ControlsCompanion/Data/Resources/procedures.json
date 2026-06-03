@@ -647,5 +647,65 @@
       "Do not manually force the actuator shaft during calibration — the internal gear train can be damaged",
       "Confirm the H-O-A selector returns to AUTO after calibration"
     ]
+  },
+  {
+    "id": "pressure-switch-cal",
+    "title": "Mercoid Pressure Switch Setpoint Calibration",
+    "instrumentType": "Pressure Switch",
+    "icon": "switch.2",
+    "overview": "Verification and adjustment of the trip point and reset point on a Mercoid pressure switch. Confirms the switch actuates at the specified setpoint and resets within the allowable differential band.",
+    "requiredTools": [
+      "Calibrated digital pressure calibrator or test gauge (range appropriate to switch setpoint)",
+      "Pneumatic hand pump (range suitable for setpoint)",
+      "True RMS multimeter (continuity / resistance mode)",
+      "Calibration tag and documentation form",
+      "Screwdriver set for setpoint adjustment"
+    ],
+    "steps": [
+      {
+        "title": "Review Specification and Isolate",
+        "details": "Obtain the instrument datasheet or specification sheet. Note the required trip setpoint, reset point, and allowable tolerance. Confirm the process is safely isolated per site LOTO procedures before connecting test equipment. Notify the control room that the switch will be out of service and bypass any interlocks per MOC requirements."
+      },
+      {
+        "title": "Connect Test Pressure Source",
+        "details": "Remove the process impulse line or install a tee at the switch sensing port. Connect the calibrated digital pressure calibrator and the hand pump. This allows controlled pressure application and precise measurement of the applied pressure at actuation."
+      },
+      {
+        "title": "Connect Multimeter Across Switch Contacts",
+        "details": "Identify the normally open (NO) and normally closed (NC) terminals on the switch. Connect the multimeter in continuity or resistance mode across the contact terminals to be tested. Confirm the resting state before applying pressure."
+      },
+      {
+        "title": "Slowly Raise Pressure to Find Trip Point",
+        "details": "Using the hand pump, slowly increase pressure from zero toward the expected setpoint. Increase in small increments — especially within 10% of setpoint. Note the exact calibrator reading when the contacts change state. This is the as-found trip point. Record before making any adjustments."
+      },
+      {
+        "title": "Decrease Pressure to Find Reset Point",
+        "details": "After the switch trips, slowly reduce pressure in small increments. Note the exact pressure at which the contacts return to their normal state. This is the reset point. The difference between trip and reset is the deadband (differential). Record both as as-found data."
+      },
+      {
+        "title": "Adjust Setpoint if Required",
+        "details": "If the as-found trip point is outside tolerance, adjust the setpoint screw on the Mercoid switch. Clockwise typically increases the setpoint; counter-clockwise decreases it — verify against the specific model documentation. Make small incremental adjustments and re-test each time by raising pressure to the new trip point."
+      },
+      {
+        "title": "Verify Final Trip and Reset Points",
+        "details": "Perform a final full upscale and downscale test. Record the as-left trip point and reset point. Both must be within the specified tolerance. Verify the differential (deadband) is within the acceptable range for the application — too narrow a deadband causes chattering in service."
+      },
+      {
+        "title": "Restore and Document",
+        "details": "Reconnect the process impulse line and open the isolation valve. Confirm there are no leaks at all fittings. Apply a calibration tag with the trip setpoint, reset point, date, technician name, and next calibration due date. Update the calibration record in the plant documentation system and notify the control room the switch is back in service."
+      }
+    ],
+    "commonMistakes": [
+      "Raising pressure too quickly past the setpoint — always approach slowly from below for an accurate trip reading",
+      "Testing only the trip point and not verifying the reset point and differential",
+      "Forgetting to record as-found data before making any adjustments",
+      "Not notifying the control room before taking a switch out of service on a live interlock or SIS loop"
+    ],
+    "warnings": [
+      "Confirm the process is fully isolated and depressurized before connecting test equipment",
+      "Never exceed the maximum working pressure (MWP) of the switch — check the nameplate",
+      "On high-pressure services use hydraulic test equipment and follow site high-pressure testing procedures",
+      "If the switch is part of a safety instrumented system (SIS), follow SIS bypass and documentation requirements before testing"
+    ]
   }
 ]
