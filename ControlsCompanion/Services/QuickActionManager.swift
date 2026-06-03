@@ -10,5 +10,6 @@ enum QuickAction: String {
 @Observable @MainActor final class QuickActionManager {
     static let shared = QuickActionManager()
     var pendingAction: QuickAction?
+    var pendingToolID: String?
     private init() {}
 }

@@ -103,6 +103,11 @@ struct RootTabView: View {
                 applyQuickAction(action)
                 quickActions.pendingAction = nil
             }
+            .onChange(of: quickActions.pendingToolID) { _, id in
+                guard id != nil else { return }
+                if showingMore { showingMore = false }
+                selectedTab = .testEquipment
+            }
         }
     }
 

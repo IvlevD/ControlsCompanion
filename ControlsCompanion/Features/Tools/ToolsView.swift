@@ -5,6 +5,8 @@ struct ToolsView: View {
     @State private var procedures = DataLoader.loadProcedures()
     @State private var searchText = ""
     @State private var segment = 0
+    @State private var path = NavigationPath()
+    private let quickActions = QuickActionManager.shared
 
     private var categories: [String] {
         var seen = Set<String>()
@@ -30,7 +32,7 @@ struct ToolsView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             VStack(spacing: 0) {
                 Picker("", selection: $segment) {
                     Text("Test Equipment").tag(0)
@@ -55,6 +57,15 @@ struct ToolsView: View {
             }
             .navigationDestination(for: CalibrationProcedure.self) { procedure in
                 ProcedureDetailView(procedure: procedure)
+            }
+            .onChange(of: quickActions.pendingToolID) { _, id in
+                guard let id else { return }
+                if let tool = tools.first(where: { $0.id == id }) {
+                    path = NavigationPath()
+                    segment = 0
+                    path.append(tool)
+                }
+                quickActions.pendingToolID = nil
             }
         }
     }

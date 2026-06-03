@@ -4,6 +4,16 @@ struct IssueDetailView: View {
     let issue: TroubleshootingIssue
 
     private var style: (icon: String, color: Color) { troubleshootDeviceStyle(issue.deviceType) }
+    private let allTools = DataLoader.loadTools()
+
+    private func toolMatch(named name: String) -> CalibrationTool? {
+        allTools.first(where: { $0.name == name })
+    }
+
+    private func tapTool(named name: String) {
+        guard let tool = toolMatch(named: name) else { return }
+        QuickActionManager.shared.pendingToolID = tool.id
+    }
 
     var body: some View {
         ScrollView {
@@ -50,7 +60,14 @@ struct IssueDetailView: View {
                             .font(.headline)
 
                         ForEach(Array(issue.steps.enumerated()), id: \.offset) { index, step in
-                            DiagnosticStepCard(number: index + 1, step: step, accentColor: style.color)
+                            DiagnosticStepCard(
+                                number: index + 1,
+                                step: step,
+                                accentColor: style.color,
+                                onToolTap: step.tool.flatMap { toolMatch(named: $0) } != nil
+                                    ? { [step] in if let name = step.tool { tapTool(named: name) } }
+                                    : nil
+                            )
                         }
                     }
 
@@ -61,15 +78,26 @@ struct IssueDetailView: View {
                                 .font(.headline)
 
                             FlowLayout(spacing: 8) {
-                                ForEach(issue.relatedTools, id: \.self) { tool in
-                                    Text(tool)
-                                        .font(.caption.bold())
+                                ForEach(issue.relatedTools, id: \.self) { toolName in
+                                    let linked = toolMatch(named: toolName) != nil
+                                    Button { tapTool(named: toolName) } label: {
+                                        HStack(spacing: 4) {
+                                            Text(toolName)
+                                                .font(.caption.bold())
+                                            if linked {
+                                                Image(systemName: "arrow.up.right")
+                                                    .font(.caption2.bold())
+                                            }
+                                        }
                                         .foregroundStyle(style.color)
                                         .padding(.horizontal, 10)
                                         .padding(.vertical, 6)
                                         .background(style.color.opacity(0.1))
                                         .clipShape(Capsule())
-                                        .overlay(Capsule().stroke(style.color.opacity(0.3), lineWidth: 1))
+                                        .overlay(Capsule().stroke(style.color.opacity(linked ? 0.5 : 0.3), lineWidth: 1))
+                                    }
+                                    .buttonStyle(.plain)
+                                    .disabled(!linked)
                                 }
                             }
                         }
@@ -130,6 +158,7 @@ private struct DiagnosticStepCard: View {
     let number: Int
     let step: TroubleshootStep
     let accentColor: Color
+    var onToolTap: (() -> Void)? = nil
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -152,17 +181,12 @@ private struct DiagnosticStepCard: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let tool = step.tool {
-                    HStack(spacing: 5) {
-                        Image(systemName: "wrench")
-                            .font(.caption2)
-                        Text(tool)
-                            .font(.caption2.bold())
+                    if let onToolTap {
+                        Button(action: onToolTap) { toolBadge(tool) }
+                            .buttonStyle(.plain)
+                    } else {
+                        toolBadge(tool)
                     }
-                    .foregroundStyle(accentColor)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(accentColor.opacity(0.1))
-                    .clipShape(Capsule())
                 }
             }
         }
@@ -170,6 +194,22 @@ private struct DiagnosticStepCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    @ViewBuilder
+    private func toolBadge(_ name: String) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: "wrench").font(.caption2)
+            Text(name).font(.caption2.bold())
+            if onToolTap != nil {
+                Image(systemName: "arrow.up.right").font(.system(size: 8, weight: .bold))
+            }
+        }
+        .foregroundStyle(accentColor)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(accentColor.opacity(0.1))
+        .clipShape(Capsule())
     }
 }
 
