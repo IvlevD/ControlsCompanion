@@ -18,7 +18,7 @@ struct SettingsView: View {
                 Section("Feedback") {
                     Button {
                         let subject = "Feature%20Request%20-%20ControlsCompanion"
-                        openURL(URL(string: "mailto:daniel.ivlev@gmail.com?subject=\(subject)")!)
+                        openURL(URL(string: "mailto:info@ivlevdev.io?subject=\(subject)")!)
                     } label: {
                         Label("Send Feature Request", systemImage: "lightbulb")
                             .foregroundStyle(.primary)
@@ -26,7 +26,7 @@ struct SettingsView: View {
 
                     Button {
                         let subject = "Bug%20Report%20-%20ControlsCompanion"
-                        openURL(URL(string: "mailto:daniel.ivlev@gmail.com?subject=\(subject)")!)
+                        openURL(URL(string: "mailto:info@ivlevdev.io?subject=\(subject)")!)
                     } label: {
                         Label("Report a Bug", systemImage: "ant")
                             .foregroundStyle(.primary)
