@@ -651,7 +651,7 @@
   {
     "id": "pressure-switch-cal",
     "title": "Mercoid Pressure Switch Setpoint Calibration",
-    "instrumentType": "Pressure Switch",
+    "instrumentType": "Mercoid Pressure Switch",
     "icon": "switch.2",
     "overview": "Verification and adjustment of the trip point and reset point on a Mercoid pressure switch. Confirms the switch actuates at the specified setpoint and resets within the allowable differential band.",
     "requiredTools": [

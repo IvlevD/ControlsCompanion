@@ -729,7 +729,7 @@
   },
   {
     "id": "ps-fails-to-actuate",
-    "deviceType": "Pressure Switch",
+    "deviceType": "Mercoid Pressure Switch",
     "deviceTypeIcon": "switch.2",
     "issue": "Switch Fails to Actuate at Setpoint",
     "symptoms": [
@@ -780,7 +780,7 @@
   },
   {
     "id": "ps-chattering",
-    "deviceType": "Pressure Switch",
+    "deviceType": "Mercoid Pressure Switch",
     "deviceTypeIcon": "switch.2",
     "issue": "Switch Chattering or Erratic Actuation",
     "symptoms": [
@@ -830,7 +830,7 @@
   },
   {
     "id": "ls-float-fails-to-actuate",
-    "deviceType": "Float Level Switch",
+    "deviceType": "Magnetrol Float Level Switch",
     "deviceTypeIcon": "water.waves",
     "issue": "Float Switch Fails to Actuate at Level",
     "symptoms": [
@@ -880,7 +880,7 @@
   },
   {
     "id": "ls-float-false-trip",
-    "deviceType": "Float Level Switch",
+    "deviceType": "Magnetrol Float Level Switch",
     "deviceTypeIcon": "water.waves",
     "issue": "Float Switch False Trip or Actuating at Wrong Level",
     "symptoms": [
