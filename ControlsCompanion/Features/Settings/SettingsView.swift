@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @AppStorage("isDarkMode") private var isDarkMode = true
     @Environment(\.openURL) private var openURL
+    @State private var showDisclaimer = false
 
     var body: some View {
         NavigationStack {
@@ -31,8 +32,22 @@ struct SettingsView: View {
                             .foregroundStyle(.primary)
                     }
                 }
+
+                Section("Safety & Legal") {
+                    Button {
+                        showDisclaimer = true
+                    } label: {
+                        Label("Safety Disclaimer", systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                    }
+                }
             }
             .navigationTitle("Settings")
+            .sheet(isPresented: $showDisclaimer) {
+                DisclaimerView(acceptLabel: "Close") {
+                    showDisclaimer = false
+                }
+            }
         }
     }
 }

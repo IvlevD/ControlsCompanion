@@ -13,7 +13,9 @@ struct ControlsCompanionApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     let persistence = PersistenceController.shared
     @AppStorage("isDarkMode") private var isDarkMode = true
+    @AppStorage("hasAcceptedDisclaimer") private var hasAcceptedDisclaimer = false
     @State private var showSplash = true
+    @State private var showDisclaimer = false
 
     var body: some Scene {
         WindowGroup {
@@ -40,6 +42,18 @@ struct ControlsCompanionApp: App {
                         }
                     }
                 }
+            }
+            .onChange(of: showSplash) { _, isSplash in
+                if !isSplash && !hasAcceptedDisclaimer {
+                    showDisclaimer = true
+                }
+            }
+            .fullScreenCover(isPresented: $showDisclaimer) {
+                DisclaimerView {
+                    hasAcceptedDisclaimer = true
+                    showDisclaimer = false
+                }
+                .interactiveDismissDisabled(true)
             }
         }
     }
