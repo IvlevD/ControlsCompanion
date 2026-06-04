@@ -128,9 +128,11 @@ final class CloudKitManager {
             recordType: CCActivity.recordType,
             predicate: NSPredicate(format: "teamCode == %@", code)
         )
-        activityQuery.sortDescriptors = [NSSortDescriptor(key: "timestamp", ascending: false)]
         if let result = try? await db.records(matching: activityQuery, resultsLimit: 50) {
-            activities = result.matchResults.compactMap { try? $0.1.get() }.map { CCActivity(record: $0) }
+            activities = result.matchResults
+                .compactMap { try? $0.1.get() }
+                .map { CCActivity(record: $0) }
+                .sorted { $0.timestamp > $1.timestamp }
         }
 
         await loadJobsData(teamCode: code)

@@ -13,7 +13,7 @@ struct TeamView: View {
             }
         }
         .task {
-            if !ck.teamCode.isEmpty, ck.team == nil {
+            if !ck.teamCode.isEmpty {
                 await ck.loadTeamData(code: ck.teamCode)
             }
         }
