@@ -123,10 +123,12 @@ final class CloudKitManager {
             members = result.matchResults.compactMap { try? $0.1.get() }.map { CCTeamMember(record: $0) }
         }
 
-        // Load activity feed (last 50)
+        // Load activity feed (last 50) — query by CKRecord.Reference (always indexed,
+        // unlike a plain String field which requires manual CloudKit schema setup)
+        let teamRef = CKRecord.Reference(recordID: teamRecordID, action: .none)
         let activityQuery = CKQuery(
             recordType: CCActivity.recordType,
-            predicate: NSPredicate(format: "teamCode == %@", code)
+            predicate: NSPredicate(format: "teamRef == %@", teamRef)
         )
         if let result = try? await db.records(matching: activityQuery, resultsLimit: 50) {
             activities = result.matchResults
@@ -270,7 +272,10 @@ final class CloudKitManager {
               let userID = await currentUserID() else { return }
         let displayName = UserDefaults.standard.string(forKey: "CC_DisplayName") ?? "Unknown"
 
+        let teamRef = CKRecord.Reference(
+            recordID: CKRecord.ID(recordName: teamCode), action: .none)
         let record = CKRecord(recordType: CCActivity.recordType)
+        record["teamRef"] = teamRef
         record["teamCode"] = teamCode
         record["userID"] = userID
         record["userName"] = displayName
