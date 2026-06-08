@@ -39,6 +39,7 @@ enum AppTab: CaseIterable, Hashable {
 
 struct RootTabView: View {
 
+    @Environment(CloudKitManager.self) private var ck
     @State private var selectedTab: AppTab = .troubleshoot
     @State private var showingMore = false
     @State private var utilityRoute: UtilityRoute? = nil
@@ -111,6 +112,14 @@ struct RootTabView: View {
                 if showingMore { showingMore = false }
                 selectedTab = .testEquipment
             }
+            .onChange(of: selectedTab) { _, tab in
+                if tab == .team {
+                    ck.markTeamViewed()
+                    if !ck.teamCode.isEmpty {
+                        Task { await ck.loadTeamData(code: ck.teamCode) }
+                    }
+                }
+            }
         }
     }
 
@@ -172,11 +181,24 @@ struct RootTabView: View {
     @ViewBuilder
     private func tabItemView(_ tab: AppTab) -> some View {
         let isSelected = selectedTab == tab
+        let badgeCount = tab == .team ? ck.newActivityCount : 0
         let label = VStack(spacing: 3) {
-            Image(systemName: tab.icon)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 24, height: 24)
+            ZStack(alignment: .topTrailing) {
+                Image(systemName: tab.icon)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 24, height: 24)
+                if badgeCount > 0 {
+                    Text(badgeCount > 99 ? "99+" : "\(badgeCount)")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 3)
+                        .padding(.vertical, 2)
+                        .background(.red)
+                        .clipShape(Capsule())
+                        .offset(x: 10, y: -6)
+                }
+            }
             Text(tab.tabLabel)
                 .font(.system(size: 10))
                 .lineLimit(1)

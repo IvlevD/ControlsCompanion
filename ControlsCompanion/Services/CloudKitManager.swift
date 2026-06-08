@@ -2,6 +2,7 @@ import Foundation
 import CloudKit
 import Observation
 import UIKit
+import UserNotifications
 
 @Observable
 @MainActor
@@ -17,11 +18,23 @@ final class CloudKitManager {
     var jobNotes: [CCJobNote] = []
     var isLoading = false
     var error: String?
+    var newActivityCount: Int = 0
 
     private let container = CKContainer(identifier: "iCloud.com.danielivlev.ControlsCompanion")
     private var db: CKDatabase { container.publicCloudDatabase }
 
     private static let inviteCodeChars = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+
+    init() {
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self, !self.teamCode.isEmpty else { return }
+            Task { @MainActor in await self.loadTeamData(code: self.teamCode) }
+        }
+    }
 
     // MARK: - Account
 
@@ -68,6 +81,7 @@ final class CloudKitManager {
             UserDefaults.standard.set(code, forKey: "CC_TeamCode")
             UserDefaults.standard.set(ownerName, forKey: "CC_DisplayName")
             teamCode = code
+            try? await UNUserNotificationCenter.current().requestAuthorization(options: [.badge])
             await addSelfAsMember(teamCode: code, userID: ownerID, displayName: ownerName)
             await loadTeamData(code: code)
         } catch {
@@ -94,6 +108,7 @@ final class CloudKitManager {
             UserDefaults.standard.set(code.uppercased(), forKey: "CC_TeamCode")
             UserDefaults.standard.set(displayName, forKey: "CC_DisplayName")
             teamCode = code.uppercased()
+            try? await UNUserNotificationCenter.current().requestAuthorization(options: [.badge])
             await addSelfAsMember(teamCode: code.uppercased(), userID: userID, displayName: displayName)
             await loadTeamData(code: code.uppercased())
         } catch {
@@ -138,6 +153,25 @@ final class CloudKitManager {
         }
 
         await loadJobsData(teamCode: code)
+        updateNewActivityCount()
+    }
+
+    func markTeamViewed() {
+        UserDefaults.standard.set(Date(), forKey: "CC_LastTeamView")
+        newActivityCount = 0
+        setBadge(0)
+    }
+
+    private func updateNewActivityCount() {
+        let lastViewed = UserDefaults.standard.object(forKey: "CC_LastTeamView") as? Date ?? .distantPast
+        let myID = UserDefaults.standard.string(forKey: "CC_UserID")
+        let count = activities.filter { $0.timestamp > lastViewed && $0.userID != myID }.count
+        newActivityCount = count
+        setBadge(count)
+    }
+
+    private func setBadge(_ count: Int) {
+        Task { try? await UNUserNotificationCenter.current().setBadgeCount(count) }
     }
 
     // MARK: - Jobs Browser
