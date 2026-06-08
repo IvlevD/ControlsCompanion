@@ -172,7 +172,7 @@ struct RootTabView: View {
     @ViewBuilder
     private func tabItemView(_ tab: AppTab) -> some View {
         let isSelected = selectedTab == tab
-        VStack(spacing: 3) {
+        let label = VStack(spacing: 3) {
             Image(systemName: tab.icon)
                 .resizable()
                 .scaledToFit()
@@ -185,14 +185,15 @@ struct RootTabView: View {
         .foregroundStyle(isSelected ? Color.cyan : Color.gray)
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
-        .background {
-            if isSelected {
-                if #available(iOS 26, *) {
-                    Capsule().glassEffect()
-                } else {
-                    Capsule().fill(.ultraThinMaterial)
-                }
+
+        if isSelected {
+            if #available(iOS 26, *) {
+                label.glassEffect(in: Capsule())
+            } else {
+                label.background(Capsule().fill(.ultraThinMaterial))
             }
+        } else {
+            label
         }
     }
 
