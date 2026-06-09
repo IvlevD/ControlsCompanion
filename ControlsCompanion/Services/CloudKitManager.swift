@@ -4,6 +4,14 @@ import Observation
 import UIKit
 import UserNotifications
 
+private extension DateFormatter {
+    static let backupStamp: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "yyyyMMdd_HHmmss"
+        return f
+    }()
+}
+
 @Observable
 @MainActor
 final class CloudKitManager {
@@ -400,5 +408,138 @@ final class CloudKitManager {
 
     private func generateInviteCode() -> String {
         String((0..<6).map { _ in Self.inviteCodeChars.randomElement()! })
+    }
+
+    // MARK: - Backup & Restore
+
+    func exportTeamBackup() async throws -> URL {
+        guard let team else { throw BackupError.noTeam }
+        let backup = TeamBackupFile(
+            version: 1,
+            timestamp: Date(),
+            teamName: team.name,
+            teamCode: team.inviteCode,
+            units:   units.map { .init(id: $0.id, name: $0.name) },
+            devices: devices.map { .init(id: $0.id, unitID: $0.unitID, name: $0.name) },
+            notes:   jobNotes.map {
+                .init(id: $0.id, deviceID: $0.deviceID, unitID: $0.unitID,
+                      title: $0.title, note: $0.note, date: $0.date,
+                      authorID: $0.record["authorID"] as? String ?? "",
+                      authorName: $0.authorName)
+            }
+        )
+        return try writeBackup(backup, filename: "TeamBackup_\(team.name)")
+    }
+
+    func importTeamBackup(from url: URL) async throws -> BackupResult {
+        guard let code = UserDefaults.standard.string(forKey: "CC_TeamCode") else {
+            throw BackupError.noTeam
+        }
+        let backup: TeamBackupFile = try readBackup(from: url)
+        let existingUnitIDs   = Set(units.map(\.id))
+        let existingDeviceIDs = Set(devices.map(\.id))
+        let existingNoteIDs   = Set(jobNotes.map(\.id))
+        var r = (units: 0, devices: 0, notes: 0)
+
+        for u in backup.units where !existingUnitIDs.contains(u.id) {
+            let rec = CKRecord(recordType: CCPlantUnit.recordType, recordID: .init(recordName: u.id))
+            rec["teamCode"] = code; rec["name"] = u.name
+            if let saved = try? await db.save(rec) {
+                units.append(CCPlantUnit(record: saved)); r.units += 1
+            }
+        }
+        units.sort { $0.name < $1.name }
+
+        for d in backup.devices where !existingDeviceIDs.contains(d.id) {
+            let rec = CKRecord(recordType: CCPlantDevice.recordType, recordID: .init(recordName: d.id))
+            rec["teamCode"] = code; rec["unitID"] = d.unitID; rec["name"] = d.name
+            if let saved = try? await db.save(rec) {
+                devices.append(CCPlantDevice(record: saved)); r.devices += 1
+            }
+        }
+        devices.sort { $0.name < $1.name }
+
+        for n in backup.notes where !existingNoteIDs.contains(n.id) {
+            let rec = CKRecord(recordType: CCJobNote.recordType, recordID: .init(recordName: n.id))
+            rec["teamCode"] = code; rec["deviceID"] = n.deviceID; rec["unitID"] = n.unitID
+            rec["title"] = n.title; rec["note"] = n.note; rec["date"] = n.date
+            rec["authorID"] = n.authorID; rec["authorName"] = n.authorName
+            if let saved = try? await db.save(rec) {
+                jobNotes.insert(CCJobNote(record: saved), at: 0); r.notes += 1
+            }
+        }
+
+        return BackupResult(units: r.units, devices: r.devices, notes: r.notes)
+    }
+
+    func exportMemberBackup() async throws -> URL {
+        guard let myID = await currentUserID() else { throw BackupError.noTeam }
+        let myName = UserDefaults.standard.string(forKey: "CC_DisplayName") ?? "Member"
+        let myNotes = jobNotes.filter { $0.record["authorID"] as? String == myID }
+        let backup = MemberBackupFile(
+            version: 1,
+            timestamp: Date(),
+            authorName: myName,
+            notes: myNotes.map { n in
+                let deviceName = devices.first(where: { $0.id == n.deviceID })?.name ?? ""
+                let unitName   = units.first(where:  { $0.id == n.unitID })?.name ?? ""
+                return MemberBackupFile.NoteRecord(
+                    title: n.title, note: n.note, date: n.date,
+                    deviceName: deviceName, unitName: unitName)
+            }
+        )
+        return try writeBackup(backup, filename: "MyNotes_\(myName)")
+    }
+
+    func importMemberBackup(from url: URL) async throws -> BackupResult {
+        guard let code = UserDefaults.standard.string(forKey: "CC_TeamCode"),
+              let myID = await currentUserID() else { throw BackupError.noTeam }
+        let myName = UserDefaults.standard.string(forKey: "CC_DisplayName") ?? "Member"
+        let backup: MemberBackupFile = try readBackup(from: url)
+        var restored = 0
+
+        for n in backup.notes {
+            let unit   = units.first(where: { $0.name == n.unitName })
+            let device = devices.first(where: { $0.name == n.deviceName && ($0.unitID == unit?.id ?? "") })
+                      ?? devices.first(where: { $0.name == n.deviceName })
+            let rec = CKRecord(recordType: CCJobNote.recordType, recordID: .init(recordName: UUID().uuidString))
+            rec["teamCode"]   = code
+            rec["deviceID"]   = device?.id ?? ""
+            rec["unitID"]     = unit?.id ?? device?.unitID ?? ""
+            rec["title"]      = n.title
+            rec["note"]       = n.note
+            rec["date"]       = n.date
+            rec["authorID"]   = myID
+            rec["authorName"] = myName
+            if let saved = try? await db.save(rec) {
+                jobNotes.insert(CCJobNote(record: saved), at: 0)
+                restored += 1
+            }
+        }
+        return BackupResult(units: 0, devices: 0, notes: restored)
+    }
+
+    // MARK: - Backup Helpers
+
+    private func writeBackup<T: Encodable>(_ value: T, filename: String) throws -> URL {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        encoder.outputFormatting = .prettyPrinted
+        let data = try encoder.encode(value)
+        let stamp = DateFormatter.backupStamp.string(from: Date())
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("\(filename)_\(stamp).json")
+        try data.write(to: url)
+        return url
+    }
+
+    private func readBackup<T: Decodable>(from url: URL) throws -> T {
+        let data = try Data(contentsOf: url)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        guard let value = try? decoder.decode(T.self, from: data) else {
+            throw BackupError.invalidFile
+        }
+        return value
     }
 }

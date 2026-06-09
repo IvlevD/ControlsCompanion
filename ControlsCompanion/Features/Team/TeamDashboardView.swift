@@ -1,5 +1,6 @@
 import SwiftUI
 import CloudKit
+import UniformTypeIdentifiers
 
 struct TeamDashboardView: View {
     @Environment(CloudKitManager.self) private var ck
@@ -7,6 +8,12 @@ struct TeamDashboardView: View {
     @State private var showAdmin = false
     @State private var showLeaveConfirm = false
     @State private var isOwner = false
+    @State private var memberExportURL: URL?
+    @State private var showingMemberShare = false
+    @State private var showingMemberImporter = false
+    @State private var memberRestoreResult: String?
+    @State private var memberBackupError: String?
+    @State private var isMemberBusy = false
 
     var body: some View {
         NavigationStack {
@@ -14,6 +21,7 @@ struct TeamDashboardView: View {
                 teamHeaderSection
                 membersSection
                 activitySection
+                myDataSection
             }
             .navigationDestination(for: CCPlantDevice.self) { device in
                 DeviceDetailView(device: device)
@@ -63,6 +71,27 @@ struct TeamDashboardView: View {
             .refreshable {
                 if let code = ck.team?.inviteCode {
                     await ck.loadTeamData(code: code)
+                }
+            }
+            .sheet(isPresented: $showingMemberShare) {
+                if let url = memberExportURL { ShareSheet(url: url) }
+            }
+            .fileImporter(
+                isPresented: $showingMemberImporter,
+                allowedContentTypes: [.json]
+            ) { result in
+                guard let url = try? result.get() else { return }
+                isMemberBusy = true
+                Task {
+                    defer { isMemberBusy = false }
+                    do {
+                        let r = try await ck.importMemberBackup(from: url)
+                        memberRestoreResult = r.summary
+                        memberBackupError = nil
+                    } catch {
+                        memberBackupError = error.localizedDescription
+                        memberRestoreResult = nil
+                    }
                 }
             }
         }
@@ -204,6 +233,44 @@ struct TeamDashboardView: View {
             }
         }
         .padding(.vertical, 2)
+    }
+
+    private var myDataSection: some View {
+        Section("My Data") {
+            Button {
+                isMemberBusy = true
+                Task {
+                    defer { isMemberBusy = false }
+                    do {
+                        memberExportURL = try await ck.exportMemberBackup()
+                        showingMemberShare = true
+                    } catch {
+                        memberBackupError = error.localizedDescription
+                    }
+                }
+            } label: {
+                Label("Export My Notes", systemImage: "square.and.arrow.up")
+            }
+            .disabled(isMemberBusy)
+
+            Button {
+                showingMemberImporter = true
+            } label: {
+                Label("Restore My Notes", systemImage: "square.and.arrow.down")
+            }
+            .disabled(isMemberBusy)
+
+            if let result = memberRestoreResult {
+                Text(result)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if let err = memberBackupError {
+                Text(err)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
+        }
     }
 
     private func checkOwner() async {
