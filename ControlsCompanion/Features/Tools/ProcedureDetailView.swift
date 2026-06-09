@@ -100,7 +100,7 @@ struct ProcedureDetailView: View {
         }
         .overlay(alignment: .bottom) {
             if sentToWatch {
-                Text(WatchSessionManager.shared.isReachable ? "Sent to Watch" : "Queued for Watch")
+                Text("Sent to Watch")
                     .font(.caption.bold())
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
