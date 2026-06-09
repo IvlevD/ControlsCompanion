@@ -7,7 +7,10 @@ struct TeamDashboardView: View {
     @State private var showQR = false
     @State private var showAdmin = false
     @State private var showLeaveConfirm = false
-    @State private var isOwner = false
+
+    private var isOwner: Bool {
+        ck.team?.ownerID == UserDefaults.standard.string(forKey: "CC_UserID")
+    }
     @State private var backupExportURL: URL?
     @State private var showingShare = false
     @State private var showingImporter = false
@@ -97,7 +100,6 @@ struct TeamDashboardView: View {
                 }
             }
         }
-        .task { await checkOwner() }
     }
 
     private var teamHeaderSection: some View {
@@ -276,9 +278,4 @@ struct TeamDashboardView: View {
         }
     }
 
-    private func checkOwner() async {
-        guard let ownerID = ck.team?.ownerID,
-              let userID = await ck.currentUserID() else { return }
-        isOwner = ownerID == userID
-    }
 }
