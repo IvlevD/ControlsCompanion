@@ -100,7 +100,7 @@ struct ProcedureDetailView: View {
         }
         .overlay(alignment: .bottom) {
             if sentToWatch {
-                Text("Sent to Watch")
+                Text("Open Watch App to View")
                     .font(.caption.bold())
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
