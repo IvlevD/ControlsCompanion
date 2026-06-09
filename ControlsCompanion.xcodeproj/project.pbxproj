@@ -27,6 +27,7 @@
 		10B23AAC2FC3E87400E38023 /* ControlsCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ControlsCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		10B23AB92FC3E87500E38023 /* ControlsCompanionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ControlsCompanionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		10B23AC32FC3E87500E38023 /* ControlsCompanionUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ControlsCompanionUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		10B748DD2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ControlsCompanionWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -43,6 +44,11 @@
 		10B23AC62FC3E87500E38023 /* ControlsCompanionUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ControlsCompanionUITests;
+			sourceTree = "<group>";
+		};
+		10B748DE2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ControlsCompanionWatch Watch App";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +75,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		10B748DA2FD7BEC300B26A17 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +91,7 @@
 				10B23AAE2FC3E87400E38023 /* ControlsCompanion */,
 				10B23ABC2FC3E87500E38023 /* ControlsCompanionTests */,
 				10B23AC62FC3E87500E38023 /* ControlsCompanionUITests */,
+				10B748DE2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App */,
 				10B23AAD2FC3E87400E38023 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +102,7 @@
 				10B23AAC2FC3E87400E38023 /* ControlsCompanion.app */,
 				10B23AB92FC3E87500E38023 /* ControlsCompanionTests.xctest */,
 				10B23AC32FC3E87500E38023 /* ControlsCompanionUITests.xctest */,
+				10B748DD2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -163,6 +178,28 @@
 			productReference = 10B23AC32FC3E87500E38023 /* ControlsCompanionUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		10B748DC2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10B748E72FD7BEC300B26A17 /* Build configuration list for PBXNativeTarget "ControlsCompanionWatch Watch App" */;
+			buildPhases = (
+				10B748D92FD7BEC300B26A17 /* Sources */,
+				10B748DA2FD7BEC300B26A17 /* Frameworks */,
+				10B748DB2FD7BEC300B26A17 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				10B748DE2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App */,
+			);
+			name = "ControlsCompanionWatch Watch App";
+			packageProductDependencies = (
+			);
+			productName = "ControlsCompanionWatch Watch App";
+			productReference = 10B748DD2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +221,9 @@
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = 10B23AAB2FC3E87400E38023;
 					};
+					10B748DC2FD7BEC300B26A17 = {
+						CreatedOnToolsVersion = 26.5;
+					};
 				};
 			};
 			buildConfigurationList = 10B23AA72FC3E87400E38023 /* Build configuration list for PBXProject "ControlsCompanion" */;
@@ -203,6 +243,7 @@
 				10B23AAB2FC3E87400E38023 /* ControlsCompanion */,
 				10B23AB82FC3E87500E38023 /* ControlsCompanionTests */,
 				10B23AC22FC3E87500E38023 /* ControlsCompanionUITests */,
+				10B748DC2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App */,
 			);
 		};
 /* End PBXProject section */
@@ -229,6 +270,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		10B748DB2FD7BEC300B26A17 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -247,6 +295,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		10B23ABF2FC3E87500E38023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10B748D92FD7BEC300B26A17 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -540,6 +595,72 @@
 			};
 			name = Release;
 		};
+		10B748E52FD7BEC300B26A17 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 23S5HC32Y5;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ControlsCompanionWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = .watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		10B748E62FD7BEC300B26A17 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 23S5HC32Y5;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ControlsCompanionWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = .watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -575,6 +696,15 @@
 			buildConfigurations = (
 				10B23AD42FC3E87500E38023 /* Debug */,
 				10B23AD52FC3E87500E38023 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10B748E72FD7BEC300B26A17 /* Build configuration list for PBXNativeTarget "ControlsCompanionWatch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10B748E52FD7BEC300B26A17 /* Debug */,
+				10B748E62FD7BEC300B26A17 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
