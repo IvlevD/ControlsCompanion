@@ -11,6 +11,7 @@ import CoreData
 @main
 struct ControlsCompanionApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    private let _watchSession = WatchSessionManager.shared
     let persistence = PersistenceController.shared
     @AppStorage("isDarkMode") private var isDarkMode = true
     @AppStorage("hasAcceptedDisclaimer") private var hasAcceptedDisclaimer = false

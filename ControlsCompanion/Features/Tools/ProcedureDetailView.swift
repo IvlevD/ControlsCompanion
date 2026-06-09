@@ -1,7 +1,9 @@
 import SwiftUI
+import WatchConnectivity
 
 struct ProcedureDetailView: View {
     let procedure: CalibrationProcedure
+    @State private var sentToWatch = false
 
     var body: some View {
         ScrollView {
@@ -84,6 +86,36 @@ struct ProcedureDetailView: View {
         }
         .navigationTitle(procedure.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if WCSession.isSupported() {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        WatchSessionManager.shared.send(procedure: procedure)
+                        withAnimation { sentToWatch = true }
+                    } label: {
+                        Image(systemName: "applewatch")
+                    }
+                }
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if sentToWatch {
+                Text(WatchSessionManager.shared.isReachable ? "Sent to Watch" : "Queued for Watch")
+                    .font(.caption.bold())
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(.ultraThinMaterial)
+                    .clipShape(Capsule())
+                    .padding(.bottom, 16)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                            withAnimation { sentToWatch = false }
+                        }
+                    }
+            }
+        }
+        .animation(.easeInOut, value: sentToWatch)
     }
 
     private var heroHeader: some View {
