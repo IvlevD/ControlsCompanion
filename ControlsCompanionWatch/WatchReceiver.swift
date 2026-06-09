@@ -1,6 +1,6 @@
 import WatchConnectivity
 
-struct WatchStep: Identifiable {
+struct WatchStep: Identifiable, Equatable {
     let id = UUID()
     let title: String
     let details: String
@@ -11,8 +11,18 @@ final class WatchReceiver: NSObject {
     var procedureTitle = ""
     var steps: [WatchStep] = []
 
+    private let defaults = UserDefaults.standard
+
     override init() {
         super.init()
+        procedureTitle = defaults.string(forKey: "lastProcedureTitle") ?? ""
+        if let data = defaults.data(forKey: "lastProcedureSteps"),
+           let saved = try? JSONDecoder().decode([[String: String]].self, from: data) {
+            steps = saved.compactMap { d in
+                guard let t = d["title"], let det = d["details"] else { return nil }
+                return WatchStep(title: t, details: det)
+            }
+        }
         WCSession.default.delegate = self
         WCSession.default.activate()
     }
@@ -39,6 +49,10 @@ extension WatchReceiver: WCSessionDelegate {
         Task { @MainActor in
             self.procedureTitle = title
             self.steps = parsed
+            self.defaults.set(title, forKey: "lastProcedureTitle")
+            if let data = try? JSONEncoder().encode(raw) {
+                self.defaults.set(data, forKey: "lastProcedureSteps")
+            }
         }
     }
 }
