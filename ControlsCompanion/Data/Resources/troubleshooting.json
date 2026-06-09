@@ -879,6 +879,118 @@
     ]
   },
   {
+    "id": "bn-proximitor-fault",
+    "deviceType": "Bentley Nevada Proximitor",
+    "deviceTypeIcon": "waveform.path.ecg",
+    "issue": "NOT OK / Fault Output — Proximitor Outside Linear Range",
+    "symptoms": [
+      "NOT OK LED illuminated on the 3500 rack monitor or proximitor housing",
+      "Proximitor output at or near -24 VDC — probe too far from target",
+      "Proximitor output near 0 VDC — probe shorted or too close to target",
+      "Vibration or position channel pegged at upscale or downscale limit",
+      "OK relay de-energized, triggering alarm or trip at DCS"
+    ],
+    "likelyCauses": [
+      "Probe not gapped correctly — outside the linear measurement range",
+      "Broken, cut, or shorted extension cable between probe and proximitor",
+      "Probe tip physically damaged, contacting the shaft, or coated with debris",
+      "Mismatched system — probe, extension cable, and proximitor must be a matched Bentley Nevada set",
+      "Loss of -24 VDC power supply to the proximitor",
+      "Target material unsuitable for eddy current sensing (non-conductive coating, wrong alloy)"
+    ],
+    "steps": [
+      {
+        "title": "Measure Proximitor Output Voltage",
+        "details": "Connect a multimeter to the Proximitor output terminal (typically labeled OUT or SIG) and the -24V common. A healthy, in-gap proximitor should read between -2 VDC and -22 VDC. An output of -24 VDC indicates the probe is too far from the target or the cable is open-circuited. An output near 0 VDC indicates the probe is too close, shorted, or the tip is contacting the shaft.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check -24 VDC Power Supply",
+        "details": "Measure the DC supply voltage at the Proximitor power input terminals. It should read -24 VDC ± 1V. Low supply voltage causes the output to shift and the OK threshold to be violated. Check the power supply module in the 3500 rack or the standalone -24V supply for the proximitor.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Inspect the Extension Cable and Connectors",
+        "details": "Visually inspect the full length of the extension cable from the probe to the Proximitor for cuts, abrasion, pinching, or connector damage. Disconnect the cable at the Proximitor end and measure continuity from center conductor to center conductor and shield to shield. An open circuit or a short from center to shield confirms cable failure — the cable is the most common failure point in proximity systems.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Verify System Compatibility (Matched Set)",
+        "details": "Confirm the probe, extension cable, and Proximitor are a matched Bentley Nevada system. The probe and cable are rated as a matched pair (e.g., 3300 XL 8mm probe requires the correct 3300 XL Proximitor and a matched extension cable of the correct total length). Mixing components from different systems changes the scale factor and shifts the OK band, causing false NOT OK faults.",
+        "tool": null
+      },
+      {
+        "title": "Inspect the Probe Tip",
+        "details": "If the cable checks out, inspect the probe tip for physical damage — chipping, cracks, or hard deposits from process fluid. A probe tip that has contacted the rotating shaft will show a flat spot or scoring. Any physical damage to the tip requires probe replacement. Clean debris from the tip with a dry cloth only; do not use metallic tools near the probe tip.",
+        "tool": null
+      },
+      {
+        "title": "Verify Target Material",
+        "details": "Confirm the target shaft material is compatible with eddy current sensing. Bentley Nevada probes are calibrated for AISI 4140 steel. Non-magnetic materials (aluminum, stainless 300-series), hard chrome plating over steel, or non-conductive coatings significantly alter the scale factor and can shift the output outside the OK band even with a correct mechanical gap.",
+        "tool": null
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter"
+    ]
+  },
+  {
+    "id": "bn-probe-erratic",
+    "deviceType": "Bentley Nevada Proximity Probe",
+    "deviceTypeIcon": "waveform.path.ecg",
+    "issue": "High or Erratic Vibration Reading / Excessive Runout",
+    "symptoms": [
+      "Vibration reading unexpectedly high with no change in process or machine condition",
+      "Signal shows noise, spikes, or intermittent dropouts on the trend",
+      "1X vibration amplitude much higher than expected from the machine speed",
+      "Gap (DC) voltage fluctuating at a stopped machine — should be steady",
+      "High synchronous 1X or 2X components not matching known machine imbalance"
+    ],
+    "likelyCauses": [
+      "Loose probe — mechanical vibration modulating the gap directly",
+      "Excessive electrical runout from non-uniform target surface (hardness variation, keyways, repair welds)",
+      "Damaged probe tip — scratch or chip altering the eddy current field",
+      "Intermittent connector contact at the probe-to-extension cable junction",
+      "Target surface contamination — oil film, rust, or plating affecting conductivity uniformly or non-uniformly",
+      "Structural resonance of the probe mounting bracket amplifying signal"
+    ],
+    "steps": [
+      {
+        "title": "Observe DC Gap Voltage at Zero Speed",
+        "details": "With the machine fully stopped, monitor the Proximitor DC output voltage. It should be rock steady — no variation. Any fluctuation with the machine stopped rules out process vibration and points to a probe, cable, or connector issue. Note the exact gap voltage and compare to the commissioned value.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Check Probe Mounting and Lock Nut",
+        "details": "At the probe mounting location, verify the probe is fully tightened in the holder and the lock nut is secured. A probe that has vibrated loose will show increasing vibration amplitude over time. The probe should have no perceptible play when you attempt to rotate it by hand. Tighten and re-check the gap voltage after tightening.",
+        "tool": null
+      },
+      {
+        "title": "Measure Electrical Runout",
+        "details": "Slowly rotate the shaft by hand (machine fully isolated per LOTO) while monitoring the Proximitor output voltage on the multimeter. Any variation in the DC output as the shaft rotates — with a constant mechanical gap — is electrical runout caused by non-uniform conductivity or permeability of the shaft surface. Electrical runout adds directly to the measured vibration amplitude and cannot be adjusted out with gapping.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Inspect Probe-to-Extension Cable Connector",
+        "details": "Disconnect and re-seat the probe-to-extension cable connector. Inspect the connector threads, center pin, and contact surfaces for corrosion, debris, or mechanical damage. A loose or corroded connector produces intermittent signal dropouts that appear as high-amplitude spikes on the vibration trend. Apply a small amount of electrical contact cleaner and re-torque the connector to hand-tight.",
+        "tool": null
+      },
+      {
+        "title": "Inspect the Target Area on the Shaft",
+        "details": "With the machine isolated, visually inspect the shaft surface in the probe target zone. Look for scratches, keyways, oil holes, weld repairs, or surface rust. Each of these creates a periodic signal component at shaft speed or multiples thereof. In Bently Nevada systems, target zone runout specifications are typically less than 0.25 mils (6 microns) for accurate vibration measurement.",
+        "tool": null
+      },
+      {
+        "title": "Swap Probe as a Test",
+        "details": "If all of the above checks pass and erratic readings persist, swap the probe with a known-good matched probe (same model and cable length). If the reading returns to normal with the replacement probe, the original probe tip is damaged internally — this is not always visible externally. Replace the probe.",
+        "tool": null
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter"
+    ]
+  },
+  {
     "id": "ls-float-false-trip",
     "deviceType": "Magnetrol Float Level Switch",
     "deviceTypeIcon": "water.waves",

@@ -649,6 +649,70 @@
     ]
   },
   {
+    "id": "bn-probe-gapping",
+    "title": "Bentley Nevada Proximity Probe Gapping",
+    "instrumentType": "Bentley Nevada Proximity System",
+    "icon": "waveform.path.ecg",
+    "overview": "Procedure for setting the mechanical air gap on a Bentley Nevada eddy current proximity probe. The gap is set by adjusting the probe-to-target distance until the Proximitor output voltage reaches the target value specified by the probe datasheet. Correct gapping places the probe mid-range in its linear measurement zone, giving equal headroom for shaft vibration in both directions.",
+    "requiredTools": [
+      "True RMS Multimeter (DC volts)",
+      "Bentley Nevada probe datasheet (confirms target gap voltage and sensitivity)",
+      "Probe spanner wrench or open-end wrench matching probe body hex",
+      "Feeler gauge set (non-magnetic, non-conductive — plastic or stainless preferred)",
+      "Calibration tag and documentation form"
+    ],
+    "steps": [
+      {
+        "title": "Confirm the Matched System and Target Gap",
+        "details": "Verify the probe, extension cable, and Proximitor are a matched Bentley Nevada set. Locate the probe datasheet or system specification sheet and note the recommended gap and the corresponding Proximitor output voltage. For the standard 3300 XL 8mm probe with -24 VDC supply and 200 mV/mil sensitivity, the target gap is 50 mils (1.27 mm), which produces approximately -10.0 VDC at the Proximitor output. Different probe models have different target values — always confirm from the datasheet before gapping."
+      },
+      {
+        "title": "Confirm Machine is Isolated (LOTO)",
+        "details": "Gapping requires positioning the probe close to the rotating element. Confirm the machine is fully isolated, de-energized, and locked out per site LOTO procedures before accessing the probe mounting location. The shaft must be stationary and unable to rotate during the gapping procedure."
+      },
+      {
+        "title": "Power Up the Proximitor",
+        "details": "With the machine locked out, energize the -24 VDC supply to the Proximitor. The Proximitor must be powered during gapping — the output voltage is the reference for setting the gap. If the Proximitor is in a 3500 rack, confirm the rack is powered and the channel is active."
+      },
+      {
+        "title": "Connect Multimeter to Proximitor Output",
+        "details": "Connect the multimeter negative lead to the Proximitor output terminal (labeled OUT, SIG, or channel output) and the positive lead to the DC common or -24V return. Set the multimeter to DC volts. The reading will be a negative voltage. With the probe removed or far from the target, expect a reading close to -24 VDC (NOT OK — probe too far)."
+      },
+      {
+        "title": "Install Probe and Begin Advancing",
+        "details": "Thread the probe into the mounting bracket by hand until it is snug against the threads with the tip pointed at the target shaft surface. Do not tighten the lock nut yet. Begin turning the probe clockwise to advance it toward the shaft, watching the multimeter. The output voltage will become less negative as the probe approaches — for example, moving from -22 VDC toward -10 VDC."
+      },
+      {
+        "title": "Set the Target Gap Voltage",
+        "details": "Advance the probe slowly — approximately 1/4 turn at a time — until the Proximitor output reaches the target voltage specified in the datasheet (typically -10.0 VDC for 50 mil gap on an 8mm probe). Stop immediately when the target is reached. Do not overshoot — if you go past the target voltage (toward 0V), back the probe out and approach again from a gap that is too large. Always approach from the large-gap side to avoid backlash error."
+      },
+      {
+        "title": "Use a Feeler Gauge to Verify Mechanical Gap",
+        "details": "With the probe at the target voltage, insert a non-magnetic feeler gauge into the gap between the probe tip and the shaft surface to verify the mechanical gap dimension matches the datasheet value (e.g., 50 mils / 1.27 mm). The feeler gauge should slide in with light drag — not loose, not forcing. This cross-check confirms the probe sensitivity is correct for the target material. A significant mismatch between the measured gap and the voltage-derived gap indicates the shaft material or surface condition differs from the probe calibration basis."
+      },
+      {
+        "title": "Tighten Lock Nut and Verify Final Voltage",
+        "details": "Hold the probe body still with the spanner or open-end wrench while tightening the lock nut. Tightening can shift the probe position slightly — monitor the multimeter during lock nut tightening. After the lock nut is fully torqued, confirm the output voltage has not shifted outside the ±0.5 VDC tolerance of the target value. If it has shifted, loosen the lock nut, readjust, and re-tighten."
+      },
+      {
+        "title": "Confirm OK Status and Document",
+        "details": "With the final gap set and locked, verify the NOT OK indication is cleared at the 3500 rack or monitor — the OK LED should be illuminated and the output voltage should be within the OK band. Record the as-left gap voltage, the mechanical gap measurement, the probe tag number, system serial numbers, date, and technician name. Apply a calibration tag to the Proximitor or rack channel."
+      }
+    ],
+    "commonMistakes": [
+      "Advancing past the target voltage and then backing out — always approach from the large-gap side to eliminate backlash",
+      "Not monitoring the multimeter while tightening the lock nut — lock nut torque routinely shifts the gap by 2–5 mils",
+      "Gapping to the wrong voltage because the probe is not a matched system or the shaft material differs from the calibration basis",
+      "Not confirming LOTO before accessing the probe — proximity to a rotating shaft during gapping is a serious hazard"
+    ],
+    "warnings": [
+      "Machine must be fully isolated per LOTO before gapping — the probe is positioned within millimeters of the shaft",
+      "Never gap by touch or feel — the probe tip must never contact the shaft; use the multimeter voltage as the sole reference",
+      "A -24V Proximitor supply is required during gapping — do not attempt to gap with power removed",
+      "On machines with hard chrome or spray-metal shaft repairs, the scale factor differs from standard AISI 4140 steel — consult Bentley Nevada for a non-standard calibration curve before gapping"
+    ]
+  },
+  {
     "id": "pressure-switch-cal",
     "title": "Mercoid Pressure Switch Setpoint Calibration",
     "instrumentType": "Mercoid Pressure Switch",
