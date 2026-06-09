@@ -29,6 +29,7 @@ struct TeamBackupFile: Codable {
         let date: Date
         let authorID: String
         let authorName: String
+        let photos: [String]   // base64-encoded JPEG data
     }
 }
 
@@ -46,6 +47,7 @@ struct MemberBackupFile: Codable {
         let date: Date
         let deviceName: String
         let unitName: String
+        let photos: [String]   // base64-encoded JPEG data
     }
 }
 

@@ -1,18 +1,11 @@
 import SwiftUI
 import CloudKit
-import UniformTypeIdentifiers
 
 struct TeamAdminView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(CloudKitManager.self) private var ck
     @State private var showRegenConfirm = false
     @State private var memberToRemove: CCTeamMember?
-    @State private var exportURL: URL?
-    @State private var showingShare = false
-    @State private var showingImporter = false
-    @State private var restoreResult: String?
-    @State private var backupError: String?
-    @State private var isBusy = false
 
     var body: some View {
         NavigationStack {
@@ -80,42 +73,6 @@ struct TeamAdminView: View {
                     }
                 }
 
-                Section("Data Management") {
-                    Button {
-                        isBusy = true
-                        Task {
-                            defer { isBusy = false }
-                            do {
-                                exportURL = try await ck.exportTeamBackup()
-                                showingShare = true
-                            } catch {
-                                backupError = error.localizedDescription
-                            }
-                        }
-                    } label: {
-                        Label("Export Team Backup", systemImage: "square.and.arrow.up")
-                    }
-                    .disabled(isBusy)
-
-                    Button {
-                        showingImporter = true
-                    } label: {
-                        Label("Restore Team Data", systemImage: "square.and.arrow.down")
-                    }
-                    .disabled(isBusy)
-
-                    if let result = restoreResult {
-                        Text(result)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    if let err = backupError {
-                        Text(err)
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                    }
-                }
-
                 if let err = ck.error {
                     Section {
                         Text(err)
@@ -129,27 +86,6 @@ struct TeamAdminView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
-                }
-            }
-            .sheet(isPresented: $showingShare) {
-                if let url = exportURL { ShareSheet(url: url) }
-            }
-            .fileImporter(
-                isPresented: $showingImporter,
-                allowedContentTypes: [.json]
-            ) { result in
-                guard let url = try? result.get() else { return }
-                isBusy = true
-                Task {
-                    defer { isBusy = false }
-                    do {
-                        let r = try await ck.importTeamBackup(from: url)
-                        restoreResult = r.summary
-                        backupError = nil
-                    } catch {
-                        backupError = error.localizedDescription
-                        restoreResult = nil
-                    }
                 }
             }
             .confirmationDialog(

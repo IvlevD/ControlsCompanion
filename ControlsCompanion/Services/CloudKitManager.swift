@@ -421,11 +421,15 @@ final class CloudKitManager {
             teamCode: team.inviteCode,
             units:   units.map { .init(id: $0.id, name: $0.name) },
             devices: devices.map { .init(id: $0.id, unitID: $0.unitID, name: $0.name) },
-            notes:   jobNotes.map {
-                .init(id: $0.id, deviceID: $0.deviceID, unitID: $0.unitID,
-                      title: $0.title, note: $0.note, date: $0.date,
-                      authorID: $0.record["authorID"] as? String ?? "",
-                      authorName: $0.authorName)
+            notes:   jobNotes.map { n in
+                let photos = n.photoAssets.compactMap { a -> String? in
+                    guard let url = a.fileURL, let data = try? Data(contentsOf: url) else { return nil }
+                    return data.base64EncodedString()
+                }
+                return .init(id: n.id, deviceID: n.deviceID, unitID: n.unitID,
+                             title: n.title, note: n.note, date: n.date,
+                             authorID: n.record["authorID"] as? String ?? "",
+                             authorName: n.authorName, photos: photos)
             }
         )
         return try writeBackup(backup, filename: "TeamBackup_\(team.name)")
@@ -464,6 +468,14 @@ final class CloudKitManager {
             rec["teamCode"] = code; rec["deviceID"] = n.deviceID; rec["unitID"] = n.unitID
             rec["title"] = n.title; rec["note"] = n.note; rec["date"] = n.date
             rec["authorID"] = n.authorID; rec["authorName"] = n.authorName
+            let assets: [CKAsset] = n.photos.compactMap { b64 in
+                guard let data = Data(base64Encoded: b64) else { return nil }
+                let tmpURL = FileManager.default.temporaryDirectory
+                    .appendingPathComponent(UUID().uuidString + ".jpg")
+                try? data.write(to: tmpURL)
+                return CKAsset(fileURL: tmpURL)
+            }
+            if !assets.isEmpty { rec["photos"] = assets as NSArray }
             if let saved = try? await db.save(rec) {
                 jobNotes.insert(CCJobNote(record: saved), at: 0); r.notes += 1
             }
@@ -483,9 +495,13 @@ final class CloudKitManager {
             notes: myNotes.map { n in
                 let deviceName = devices.first(where: { $0.id == n.deviceID })?.name ?? ""
                 let unitName   = units.first(where:  { $0.id == n.unitID })?.name ?? ""
+                let photos = n.photoAssets.compactMap { a -> String? in
+                    guard let url = a.fileURL, let data = try? Data(contentsOf: url) else { return nil }
+                    return data.base64EncodedString()
+                }
                 return MemberBackupFile.NoteRecord(
                     title: n.title, note: n.note, date: n.date,
-                    deviceName: deviceName, unitName: unitName)
+                    deviceName: deviceName, unitName: unitName, photos: photos)
             }
         )
         return try writeBackup(backup, filename: "MyNotes_\(myName)")
@@ -511,6 +527,14 @@ final class CloudKitManager {
             rec["date"]       = n.date
             rec["authorID"]   = myID
             rec["authorName"] = myName
+            let assets: [CKAsset] = n.photos.compactMap { b64 in
+                guard let data = Data(base64Encoded: b64) else { return nil }
+                let tmpURL = FileManager.default.temporaryDirectory
+                    .appendingPathComponent(UUID().uuidString + ".jpg")
+                try? data.write(to: tmpURL)
+                return CKAsset(fileURL: tmpURL)
+            }
+            if !assets.isEmpty { rec["photos"] = assets as NSArray }
             if let saved = try? await db.save(rec) {
                 jobNotes.insert(CCJobNote(record: saved), at: 0)
                 restored += 1

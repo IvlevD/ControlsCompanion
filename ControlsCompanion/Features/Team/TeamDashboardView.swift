@@ -8,12 +8,12 @@ struct TeamDashboardView: View {
     @State private var showAdmin = false
     @State private var showLeaveConfirm = false
     @State private var isOwner = false
-    @State private var memberExportURL: URL?
-    @State private var showingMemberShare = false
-    @State private var showingMemberImporter = false
-    @State private var memberRestoreResult: String?
-    @State private var memberBackupError: String?
-    @State private var isMemberBusy = false
+    @State private var backupExportURL: URL?
+    @State private var showingShare = false
+    @State private var showingImporter = false
+    @State private var restoreResult: String?
+    @State private var backupError: String?
+    @State private var isBusy = false
 
     var body: some View {
         NavigationStack {
@@ -73,24 +73,26 @@ struct TeamDashboardView: View {
                     await ck.loadTeamData(code: code)
                 }
             }
-            .sheet(isPresented: $showingMemberShare) {
-                if let url = memberExportURL { ShareSheet(url: url) }
+            .sheet(isPresented: $showingShare) {
+                if let url = backupExportURL { ShareSheet(url: url) }
             }
             .fileImporter(
-                isPresented: $showingMemberImporter,
+                isPresented: $showingImporter,
                 allowedContentTypes: [.json]
             ) { result in
                 guard let url = try? result.get() else { return }
-                isMemberBusy = true
+                isBusy = true
                 Task {
-                    defer { isMemberBusy = false }
+                    defer { isBusy = false }
                     do {
-                        let r = try await ck.importMemberBackup(from: url)
-                        memberRestoreResult = r.summary
-                        memberBackupError = nil
+                        let r = isOwner
+                            ? try await ck.importTeamBackup(from: url)
+                            : try await ck.importMemberBackup(from: url)
+                        restoreResult = r.summary
+                        backupError = nil
                     } catch {
-                        memberBackupError = error.localizedDescription
-                        memberRestoreResult = nil
+                        backupError = error.localizedDescription
+                        restoreResult = nil
                     }
                 }
             }
@@ -236,39 +238,40 @@ struct TeamDashboardView: View {
     }
 
     private var myDataSection: some View {
-        Section("My Data") {
+        let exportLabel  = isOwner ? "Export Team Backup"  : "Export My Notes"
+        let restoreLabel = isOwner ? "Restore Team Data"   : "Restore My Notes"
+        let sectionTitle = isOwner ? "Team Data"           : "My Data"
+        return Section(sectionTitle) {
             Button {
-                isMemberBusy = true
+                isBusy = true
                 Task {
-                    defer { isMemberBusy = false }
+                    defer { isBusy = false }
                     do {
-                        memberExportURL = try await ck.exportMemberBackup()
-                        showingMemberShare = true
+                        backupExportURL = isOwner
+                            ? try await ck.exportTeamBackup()
+                            : try await ck.exportMemberBackup()
+                        showingShare = true
                     } catch {
-                        memberBackupError = error.localizedDescription
+                        backupError = error.localizedDescription
                     }
                 }
             } label: {
-                Label("Export My Notes", systemImage: "square.and.arrow.up")
+                Label(exportLabel, systemImage: "square.and.arrow.up")
             }
-            .disabled(isMemberBusy)
+            .disabled(isBusy)
 
             Button {
-                showingMemberImporter = true
+                showingImporter = true
             } label: {
-                Label("Restore My Notes", systemImage: "square.and.arrow.down")
+                Label(restoreLabel, systemImage: "square.and.arrow.down")
             }
-            .disabled(isMemberBusy)
+            .disabled(isBusy)
 
-            if let result = memberRestoreResult {
-                Text(result)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            if let result = restoreResult {
+                Text(result).font(.caption).foregroundStyle(.secondary)
             }
-            if let err = memberBackupError {
-                Text(err)
-                    .font(.caption)
-                    .foregroundStyle(.red)
+            if let err = backupError {
+                Text(err).font(.caption).foregroundStyle(.red)
             }
         }
     }
