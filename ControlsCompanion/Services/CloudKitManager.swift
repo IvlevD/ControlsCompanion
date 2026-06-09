@@ -534,6 +534,8 @@ final class CloudKitManager {
     }
 
     private func readBackup<T: Decodable>(from url: URL) throws -> T {
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         let data = try Data(contentsOf: url)
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
