@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		10B748F22FD7C07800B26A17 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 10B748F12FD7C07800B26A17 /* WatchConnectivity.framework */; };
 		10B748F42FD7C08900B26A17 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 10B748F32FD7C08900B26A17 /* WatchConnectivity.framework */; };
+		10B748F72FDA514F00B26A17 /* ControlsCompanionWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 10B748DD2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,7 +27,28 @@
 			remoteGlobalIDString = 10B23AAB2FC3E87400E38023;
 			remoteInfo = ControlsCompanion;
 		};
+		10B748F82FDA517B00B26A17 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 10B23AA42FC3E87400E38023 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 10B748DC2FD7BEC300B26A17;
+			remoteInfo = "ControlsCompanionWatch Watch App";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		10B748F52FDA506000B26A17 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				10B748F72FDA514F00B26A17 /* ControlsCompanionWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		10B23AAC2FC3E87400E38023 /* ControlsCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ControlsCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -136,10 +158,12 @@
 				10B23AA82FC3E87400E38023 /* Sources */,
 				10B23AA92FC3E87400E38023 /* Frameworks */,
 				10B23AAA2FC3E87400E38023 /* Resources */,
+				10B748F52FDA506000B26A17 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				10B748F92FDA517B00B26A17 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				10B23AAE2FC3E87400E38023 /* ControlsCompanion */,
@@ -340,6 +364,11 @@
 			target = 10B23AAB2FC3E87400E38023 /* ControlsCompanion */;
 			targetProxy = 10B23AC42FC3E87500E38023 /* PBXContainerItemProxy */;
 		};
+		10B748F92FDA517B00B26A17 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 10B748DC2FD7BEC300B26A17 /* ControlsCompanionWatch Watch App */;
+			targetProxy = 10B748F82FDA517B00B26A17 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -469,7 +498,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ControlsCompanion/ControlsCompanion.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 23S5HC32Y5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -509,7 +538,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ControlsCompanion/ControlsCompanion.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 23S5HC32Y5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -631,6 +660,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 23S5HC32Y5;
@@ -646,6 +676,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danielivlev.ControlsCompanion.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -664,6 +695,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 23S5HC32Y5;
@@ -679,6 +711,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.danielivlev.ControlsCompanion.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
