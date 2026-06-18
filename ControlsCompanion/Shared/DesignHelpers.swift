@@ -28,6 +28,7 @@ func troubleshootDeviceStyle(_ deviceType: String) -> (icon: String, color: Colo
     case "BECK Drive 11-480 Actuator":  return ("gearshape",           .green)
     case "Mercoid Pressure Switch":       return ("switch.2",              .blue)
     case "Magnetrol Float Level Switch":  return ("water.waves",           .teal)
+    case "Ground Fault Monitor":          return ("exclamationmark.shield", .yellow)
     case "Bentley Nevada Proximitor":     return ("waveform.path.ecg",     .cyan)
     case "Bentley Nevada Proximity Probe": return ("waveform.path.ecg",   .cyan)
     default:                              return ("questionmark.circle",   .secondary)

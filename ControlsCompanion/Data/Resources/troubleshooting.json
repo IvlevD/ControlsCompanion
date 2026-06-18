@@ -991,6 +991,184 @@
     ]
   },
   {
+    "id": "gf-dc-125v",
+    "deviceType": "Ground Fault Monitor",
+    "deviceTypeIcon": "exclamationmark.shield",
+    "issue": "Ground Fault Alarm — 125 VDC Ungrounded System",
+    "symptoms": [
+      "Ground fault alarm active on the panel-mounted GFD monitor or relay",
+      "Voltage imbalance on the panel gauge: + and – bus to ground no longer reading approximately 62.5 V each",
+      "Polarity indicator showing positive-side fault: + bus to ground voltage lower than 62.5 V; – bus to ground elevated",
+      "Polarity indicator showing negative-side fault: – bus to ground voltage lower than 62.5 V; + bus to ground elevated",
+      "Numeric severity display showing reduced resistance to ground — lower reading indicates more severe fault"
+    ],
+    "likelyCauses": [
+      "Cable insulation damaged by abrasion, heat, chemical exposure, or mechanical impact against a cable tray edge or conduit fitting",
+      "Moisture or water ingress at a conduit seal, junction box, or equipment enclosure",
+      "Load equipment with an internal failure creating a path from a DC conductor to the grounded chassis",
+      "Cable in prolonged contact with metallic structure due to missing or failed conduit bushing",
+      "Aging wiring with insulation degraded throughout a large section of the DC distribution system"
+    ],
+    "steps": [
+      {
+        "title": "Read the Ground Fault Monitor Fully",
+        "details": "Before touching any wiring, record all GFD monitor readings: alarm status, polarity indication (+ or – fault), and the resistance or voltage imbalance severity. Many panel monitors display a numeric resistance to ground — readings in the low kilohm range indicate a severe fault; high kilohms indicate a milder resistive fault. These initial values are your diagnostic baseline.",
+        "tool": null
+      },
+      {
+        "title": "Measure Bus to Ground Voltages",
+        "details": "Using a high-impedance multimeter, measure DC voltage from the + bus to the system ground reference and from the – bus to ground at the GFD sense terminals or main bus. On a healthy 125 VDC floating system, both sides read approximately 62.5 V to ground. A positive-side fault: + to ground drops below 62.5 V, – to ground rises above 62.5 V. A negative-side fault reverses this. Near-zero on one side with near-125 V on the other confirms a hard, low-resistance fault.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Notify Supervision and Assess Risk",
+        "details": "A single ground fault on a floating 125 VDC system presents limited immediate hazard — the system can continue to operate. However, a second simultaneous fault on the opposite polarity creates a direct short across the full 125 VDC bus, causing a fault current capable of damaging equipment and creating a fire or arc flash hazard. Notify the shift supervisor before proceeding with circuit isolation. Do not contact both the positive and negative conductors simultaneously while the fault is present.",
+        "tool": null
+      },
+      {
+        "title": "Systematically Isolate DC Circuits",
+        "details": "Following site LOTO and authorization procedures, de-energize individual 125 VDC branch circuits one at a time, starting with the least critical loads — indicator lights, non-essential controls, and unused spares first. After each isolation, re-check the GFD monitor for improvement in balance or fault resistance reading. When removing a single circuit causes the fault indication to clear or substantially improve, the fault is on that circuit.",
+        "tool": null
+      },
+      {
+        "title": "Test Insulation Resistance on the Suspect Circuit",
+        "details": "Once the faulted circuit is identified, isolate both ends from the bus and from all connected equipment. Using a 500 VDC insulation tester, measure each conductor to the system ground. Healthy instrument cable exceeds 100 MΩ — new cable often reads above 1 GΩ. A faulted conductor may read anywhere from a few megohms (resistive fault, possibly moisture) down to near zero on a hard fault. Never megger a cable connected to the bus or to any electronic device.",
+        "tool": "Insulation Tester (Megger / Megohmmeter)"
+      },
+      {
+        "title": "Locate and Repair the Fault",
+        "details": "Walk the faulted circuit from the bus to the load, inspecting cable trays, conduit runs, junction boxes, and equipment terminations. Focus on areas where cables pass through metal structures, contact cable tray edges, enter conduit without adequate bushings, or are exposed to heat or chemicals. Signs of damage include chafed jacket, heat discoloration, moisture staining, or visible insulation breaches. Repair by splicing, rerouting, or replacing the damaged cable section per site standards.",
+        "tool": null
+      },
+      {
+        "title": "Re-test and Restore to Service",
+        "details": "After repair, re-megger the circuit at 500 VDC to confirm insulation resistance is restored above 100 MΩ. Reconnect to the 125 VDC bus, re-energize, and verify the GFD monitor returns to balanced bus-to-ground voltages (~62.5 V each side) with no fault alarm. Document the circuit ID, as-found insulation resistance, fault location, root cause, corrective action, and as-left insulation resistance.",
+        "tool": "Insulation Tester (Megger / Megohmmeter)"
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter",
+      "Insulation Tester (Megger / Megohmmeter)"
+    ]
+  },
+  {
+    "id": "gf-dc-48v",
+    "deviceType": "Ground Fault Monitor",
+    "deviceTypeIcon": "exclamationmark.shield",
+    "issue": "Ground Fault Alarm — 48 VDC Ungrounded System",
+    "symptoms": [
+      "Ground fault alarm active on the GFD monitor or panel relay",
+      "Voltage imbalance on the panel gauge: + and – bus to ground no longer reading approximately 24 V each",
+      "Polarity indicator showing positive-side fault: + bus to ground reads below 24 V; – bus to ground elevated",
+      "Polarity indicator showing negative-side fault: – bus to ground reads below 24 V; + bus to ground elevated",
+      "Numeric severity display showing reduced resistance to ground"
+    ],
+    "likelyCauses": [
+      "Cable insulation damaged by abrasion, heat, chemical attack, or physical impact",
+      "Moisture ingress at junction boxes, battery room cable entries, or equipment enclosures",
+      "Battery charger or DC load equipment with an internal fault to the grounded chassis",
+      "Aging wiring in telecom or DC power distribution panels with insulation degraded over time",
+      "Cable in contact with metallic cable tray, conduit fitting, or structural steelwork"
+    ],
+    "steps": [
+      {
+        "title": "Read the Ground Fault Monitor",
+        "details": "Record all GFD monitor values before proceeding: fault alarm state, polarity (+ or – fault), and severity reading. On 48 VDC systems, the resistance display is particularly useful — a very low reading (a few kilohms or less) indicates a hard fault requiring immediate attention, while high resistance may indicate early-stage insulation degradation that can initially be monitored while a repair is planned.",
+        "tool": null
+      },
+      {
+        "title": "Measure Bus to Ground Voltages",
+        "details": "Using a high-impedance multimeter, measure DC voltage from the + bus to ground and from the – bus to ground at the GFD monitor sense terminals or at the main distribution bus. On a healthy 48 VDC floating system, both sides should read approximately 24 V to ground. A positive fault: + to ground drops below 24 V while – to ground rises. A negative fault reverses this. Near-zero on one side with near-48 V on the other indicates a hard, low-resistance fault.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Systematically Isolate 48 VDC Circuits",
+        "details": "Following site authorization procedures, de-energize individual branch circuits one at a time starting with non-critical loads. After each isolation, observe the GFD monitor for improvement in balance or fault resistance. When removing a circuit causes the indication to clear or substantially improve, the fault is on that circuit. On 48 VDC systems serving telecom or communications equipment, coordinate load interruptions with operations as some circuits may support active communications or alarm systems.",
+        "tool": null
+      },
+      {
+        "title": "Test Insulation Resistance on the Suspect Circuit",
+        "details": "Isolate both ends of the suspect circuit from the bus and from all connected equipment. Use the 250 VDC test voltage setting on the insulation tester — not the 500 V or 1000 V setting used for higher-voltage systems. Applying excessive test voltage to 48 VDC-rated cable insulation can stress or damage healthy sections. Measure each conductor to ground. Healthy cable exceeds 100 MΩ; a faulted conductor reads significantly lower. Fully discharge the cable to ground after testing before reconnecting.",
+        "tool": "Insulation Tester (Megger / Megohmmeter)"
+      },
+      {
+        "title": "Locate and Repair the Fault",
+        "details": "Walk the faulted circuit from the panel to the load, inspecting cable tray runs, conduit entries, junction boxes, and device terminations. 48 VDC systems in industrial environments are often in areas with high humidity, chemical exposure, or physical activity near the floor — focus on lower cable tray levels and any areas with a history of water intrusion. Look for chafed jacket, moisture staining, or visible insulation damage. Repair or replace the damaged section per site standards.",
+        "tool": null
+      },
+      {
+        "title": "Re-test and Restore to Service",
+        "details": "After repair, re-megger the circuit at 250 VDC to confirm insulation resistance is restored above 100 MΩ. Reconnect to the 48 VDC bus, re-energize, and verify the GFD monitor shows balanced bus-to-ground voltages (~24 V each side) with no active fault alarm. Document the circuit, as-found insulation resistance, fault location, root cause, repair method, and as-left insulation resistance.",
+        "tool": "Insulation Tester (Megger / Megohmmeter)"
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter",
+      "Insulation Tester (Megger / Megohmmeter)"
+    ]
+  },
+  {
+    "id": "gf-ac-120v",
+    "deviceType": "Ground Fault Monitor",
+    "deviceTypeIcon": "exclamationmark.shield",
+    "issue": "Ground Fault Alarm — 120 VAC Ungrounded Control System",
+    "symptoms": [
+      "Ground fault alarm active on the GFD monitor or relay",
+      "Voltage imbalance on the panel gauge: L1 and L2 to ground no longer reading approximately 60 VAC each",
+      "Polarity indicator showing L1 fault: L1 to ground voltage below 60 VAC; L2 to ground elevated toward 120 VAC",
+      "Polarity indicator showing L2 fault: L2 to ground voltage below 60 VAC; L1 to ground elevated toward 120 VAC",
+      "Numeric severity display showing reduced resistance to ground"
+    ],
+    "likelyCauses": [
+      "Control wiring insulation damaged by abrasion, pinching in conduit, or heat from proximity to a heat source",
+      "Moisture ingress into a junction box, pull box, or device enclosure on the control circuit",
+      "Failed solenoid valve coil with insulation breakdown to the metallic coil former or conduit body",
+      "Control power transformer secondary insulation failure referencing one output terminal to ground",
+      "Cable in contact with metallic structure or equipment chassis at a conduit entry without a proper bushing"
+    ],
+    "steps": [
+      {
+        "title": "Read the Ground Fault Monitor Fully",
+        "details": "Record all GFD monitor readings: fault alarm state, polarity indicator (L1 or L2 fault), and the resistance or severity display. On ungrounded 120 VAC systems, the GFD senses the imbalance created when one line develops a low-impedance path to ground through the control circuit wiring or a connected device. Note the severity reading — a very low resistance value indicates a hard fault requiring prompt isolation.",
+        "tool": null
+      },
+      {
+        "title": "Measure L1 and L2 to Ground Voltages",
+        "details": "Set the multimeter to AC voltage and measure from L1 to the system ground reference, then L2 to ground, at the GFD sense terminals. On a balanced floating 120 VAC system, both should read approximately 60 VAC. An L1 fault causes L1-to-ground to drop toward 0 VAC while L2-to-ground rises toward 120 VAC. An L2 fault reverses this. A near-zero and near-120 VAC pair confirms a hard, low-resistance fault.",
+        "tool": "True RMS Multimeter"
+      },
+      {
+        "title": "Assess Personnel Safety Before Proceeding",
+        "details": "Unlike a DC floating system, an AC ground fault creates an immediate personnel hazard. With one line of the ungrounded 120 VAC system now faulted to ground, the opposite line is at full 120 VAC above any grounded surface. Anyone contacting the unfaulted line while standing on or touching grounded equipment will receive a full 120 VAC shock. Treat all conductors in the affected 120 VAC system as energized at full voltage until the fault is isolated and repaired. Use insulated tools and voltage-rated PPE.",
+        "tool": null
+      },
+      {
+        "title": "Systematically Isolate 120 VAC Circuits",
+        "details": "Following site authorization and LOTO procedures, de-energize individual 120 VAC branch circuits one at a time, starting with non-critical loads. After each isolation, check the GFD monitor for improvement in balance or fault resistance. When removing a circuit causes the fault indication to clear or substantially improve, the fault is on that circuit. Confirm with operations before isolating any circuit powering active safety interlocks, ESD solenoids, or critical alarms.",
+        "tool": null
+      },
+      {
+        "title": "Test Insulation Resistance on the Suspect Circuit",
+        "details": "After isolating both ends of the faulted circuit from the control power source and from all connected devices — including solenoid coils, relay coils, and control switches — use a 500 VDC insulation tester to measure each conductor to ground. Disconnect all loads before testing: solenoid coils and relay coils are destroyed by the 500 V test voltage. Healthy 120 VAC control cable reads greater than 100 MΩ to ground. Low readings confirm the fault path.",
+        "tool": "Insulation Tester (Megger / Megohmmeter)"
+      },
+      {
+        "title": "Locate and Repair the Fault",
+        "details": "Trace the faulted circuit from the control panel to the final devices, inspecting all conduit runs, junction boxes, pull boxes, and device connection points. Disconnect and megger each load device individually — solenoid coil failures to the conduit body are one of the most common sources of 120 VAC ground faults in industrial control panels. Also inspect cable runs in areas of high moisture, chemical exposure, or where cables pass through metallic conduit with sharp edges. Repair or replace the faulted component.",
+        "tool": null
+      },
+      {
+        "title": "Re-test and Restore to Service",
+        "details": "After repair, re-megger the circuit at 500 VDC to confirm insulation resistance is restored above 100 MΩ. Reconnect to the 120 VAC control power source, re-energize, and verify the GFD monitor shows balanced L1 and L2 to ground voltages (~60 VAC each) with no active fault alarm. Confirm all loads in the repaired circuit are functioning normally. Document the circuit, as-found insulation resistance, fault location, root cause, repair completed, and as-left insulation resistance.",
+        "tool": "Insulation Tester (Megger / Megohmmeter)"
+      }
+    ],
+    "relatedTools": [
+      "True RMS Multimeter",
+      "Insulation Tester (Megger / Megohmmeter)"
+    ]
+  },
+  {
     "id": "ls-float-false-trip",
     "deviceType": "Magnetrol Float Level Switch",
     "deviceTypeIcon": "water.waves",
