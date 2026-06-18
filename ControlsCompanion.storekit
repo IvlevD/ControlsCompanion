@@ -1,0 +1,52 @@
+{
+  "identifier" : "ControlsCompanion",
+  "nonConsumableProducts" : [
+    {
+      "displayPrice" : "0.99",
+      "familySharable" : false,
+      "internalID" : "CCProLifetime001",
+      "localizations" : [
+        {
+          "description" : "One-time purchase. Lifetime access to all Pro features: Utilities, Watch App, Team, Favorites, Job Notes, and Quick Launch shortcuts.",
+          "displayName" : "Pro Lifetime Access",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.danielivlev.ControlsCompanion.lifetime_pro",
+      "referenceName" : "Pro Lifetime Access",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "",
+    "_developerTeamID" : "",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      }
+    ],
+    "_timeRate" : "Monthly",
+    "_useFamilySharingLocalPurchases" : false,
+    "askToBuyEnabled" : false,
+    "deletedProductIdentifiers" : [],
+    "locale" : "en_US",
+    "storefront" : "USA",
+    "storefrontCountryCode" : "USA"
+  },
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

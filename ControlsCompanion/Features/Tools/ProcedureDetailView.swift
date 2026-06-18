@@ -3,7 +3,9 @@ import WatchConnectivity
 
 struct ProcedureDetailView: View {
     let procedure: CalibrationProcedure
+    @Environment(EntitlementManager.self) private var entitlements
     @State private var sentToWatch = false
+    @State private var showingPaywall = false
 
     var body: some View {
         ScrollView {
@@ -90,13 +92,30 @@ struct ProcedureDetailView: View {
             if WCSession.isSupported() {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        WatchSessionManager.shared.send(procedure: procedure)
-                        withAnimation { sentToWatch = true }
+                        if entitlements.hasAccess {
+                            WatchSessionManager.shared.send(procedure: procedure)
+                            withAnimation { sentToWatch = true }
+                        } else {
+                            showingPaywall = true
+                        }
                     } label: {
-                        Image(systemName: "applewatch")
+                        ZStack(alignment: .topTrailing) {
+                            Image(systemName: "applewatch")
+                            if !entitlements.hasAccess {
+                                Image(systemName: "lock.fill")
+                                    .font(.system(size: 7, weight: .bold))
+                                    .padding(2)
+                                    .background(Color.gray)
+                                    .clipShape(Circle())
+                                    .offset(x: 6, y: -6)
+                            }
+                        }
                     }
                 }
             }
+        }
+        .sheet(isPresented: $showingPaywall) {
+            PaywallView().environment(entitlements)
         }
         .overlay(alignment: .bottom) {
             if sentToWatch {

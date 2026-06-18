@@ -40,14 +40,17 @@ enum AppTab: CaseIterable, Hashable {
 struct RootTabView: View {
 
     @Environment(CloudKitManager.self) private var ck
+    @Environment(EntitlementManager.self) private var entitlements
     @State private var selectedTab: AppTab = .troubleshoot
     @State private var showingMore = false
+    @State private var showingPaywall = false
     @State private var utilityRoute: UtilityRoute? = nil
     private let quickActions = QuickActionManager.shared
 
     private let page1: [AppTab] = [.troubleshoot, .procedures, .testEquipment, .utilities, .team]
     private let page2: [AppTab] = [.favorites, .jobNotes, .glossary, .settings]
     private let barHeight: CGFloat = 49
+    private let proTabs: Set<AppTab> = [.utilities, .team, .favorites, .jobNotes]
 
     var body: some View {
         GeometryReader { geo in
@@ -96,6 +99,9 @@ struct RootTabView: View {
                 .ignoresSafeArea(edges: .bottom)
             }
             .ignoresSafeArea(edges: .bottom)
+            .sheet(isPresented: $showingPaywall) {
+                PaywallView().environment(entitlements)
+            }
             .task {
                 if let action = quickActions.pendingAction {
                     applyQuickAction(action)
@@ -124,6 +130,10 @@ struct RootTabView: View {
     }
 
     private func applyQuickAction(_ action: QuickAction) {
+        guard entitlements.hasAccess else {
+            showingPaywall = true
+            return
+        }
         switch action {
         case .maTool:
             selectedTab = .utilities
@@ -148,7 +158,11 @@ struct RootTabView: View {
         HStack(spacing: 0) {
             ForEach(tabs, id: \.self) { tab in
                 Button {
-                    selectedTab = tab
+                    if proTabs.contains(tab) && !entitlements.hasAccess {
+                        showingPaywall = true
+                    } else {
+                        selectedTab = tab
+                    }
                 } label: {
                     tabItemView(tab)
                         .frame(width: itemWidth, height: barHeight)
@@ -182,13 +196,23 @@ struct RootTabView: View {
     private func tabItemView(_ tab: AppTab) -> some View {
         let isSelected = selectedTab == tab
         let badgeCount = tab == .team ? ck.newActivityCount : 0
+        let isLocked = proTabs.contains(tab) && !entitlements.hasAccess
         let label = VStack(spacing: 3) {
             ZStack(alignment: .topTrailing) {
                 Image(systemName: tab.icon)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
-                if badgeCount > 0 {
+                    .opacity(isLocked ? 0.5 : 1)
+                if isLocked {
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(.white)
+                        .padding(3)
+                        .background(Color.gray)
+                        .clipShape(Circle())
+                        .offset(x: 10, y: -6)
+                } else if badgeCount > 0 {
                     Text(badgeCount > 99 ? "99+" : "\(badgeCount)")
                         .font(.system(size: 8, weight: .bold))
                         .foregroundStyle(.white)

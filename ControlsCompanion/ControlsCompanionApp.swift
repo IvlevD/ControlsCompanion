@@ -24,6 +24,7 @@ struct ControlsCompanionApp: App {
                 RootTabView()
                     .environment(\.managedObjectContext, persistence.container.viewContext)
                     .environment(CloudKitManager.shared)
+                    .environment(EntitlementManager.shared)
                     .preferredColorScheme(isDarkMode ? .dark : .light)
                     .tint(.cyan)
 
