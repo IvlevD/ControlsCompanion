@@ -72,6 +72,10 @@ final class EntitlementManager {
         }
     }
 
+    #if DEBUG
+    func debugUnlock() { isProUser = true }
+    #endif
+
     func restore() async {
         isLoadingPurchase = true
         purchaseError = nil

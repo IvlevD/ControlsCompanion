@@ -110,6 +110,14 @@ struct PaywallView: View {
 
     private var actionButtons: some View {
         VStack(spacing: 12) {
+            #if DEBUG
+            Button("DEBUG: Unlock Pro (Test Only)") {
+                entitlements.debugUnlock()
+            }
+            .font(.caption)
+            .foregroundStyle(.orange)
+            #endif
+
             Button {
                 Task { await entitlements.purchase() }
             } label: {
