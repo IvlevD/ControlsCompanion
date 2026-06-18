@@ -1,10 +1,10 @@
 {
-  "identifier" : "ControlsCompanion",
+  "identifier" : "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
   "nonConsumableProducts" : [
     {
       "displayPrice" : "0.99",
       "familySharable" : false,
-      "internalID" : "CCProLifetime001",
+      "internalID" : "B2C3D4E5-F6A1-7890-BCDE-F12345678901",
       "localizations" : [
         {
           "description" : "One-time purchase. Lifetime access to all Pro features: Utilities, Watch App, Team, Favorites, Job Notes, and Quick Launch shortcuts.",

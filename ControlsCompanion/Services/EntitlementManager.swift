@@ -50,7 +50,7 @@ final class EntitlementManager {
         do {
             let products = try await Product.products(for: [Self.proProductID])
             guard let product = products.first else {
-                purchaseError = "Product not available. Please try again later."
+                purchaseError = "Product not found (\(products.count) loaded). Check StoreKit config is selected in scheme."
                 return
             }
             let result = try await product.purchase()
