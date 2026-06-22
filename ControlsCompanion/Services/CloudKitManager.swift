@@ -39,8 +39,10 @@ final class CloudKitManager {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            guard let self, !self.teamCode.isEmpty else { return }
-            Task { @MainActor in await self.loadTeamData(code: self.teamCode) }
+            Task { @MainActor in
+                guard let self, !self.teamCode.isEmpty else { return }
+                await self.loadTeamData(code: self.teamCode)
+            }
         }
     }
 
@@ -89,7 +91,7 @@ final class CloudKitManager {
             UserDefaults.standard.set(code, forKey: "CC_TeamCode")
             UserDefaults.standard.set(ownerName, forKey: "CC_DisplayName")
             teamCode = code
-            try? await UNUserNotificationCenter.current().requestAuthorization(options: [.badge])
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.badge])
             await addSelfAsMember(teamCode: code, userID: ownerID, displayName: ownerName)
             await loadTeamData(code: code)
         } catch {
@@ -116,7 +118,7 @@ final class CloudKitManager {
             UserDefaults.standard.set(code.uppercased(), forKey: "CC_TeamCode")
             UserDefaults.standard.set(displayName, forKey: "CC_DisplayName")
             teamCode = code.uppercased()
-            try? await UNUserNotificationCenter.current().requestAuthorization(options: [.badge])
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.badge])
             await addSelfAsMember(teamCode: code.uppercased(), userID: userID, displayName: displayName)
             await loadTeamData(code: code.uppercased())
         } catch {
