@@ -1,3 +1,4 @@
+import Foundation
 import CoreGraphics
 
 /// Normalized (0...1) rect in top-left-origin image space.
