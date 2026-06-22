@@ -40,7 +40,20 @@ final class PersistenceController {
             attr("updatedAt", .dateAttributeType),
         ]
 
-        model.entities = [favoriteEntity, noteEntity]
+        let savedPrintEntity = NSEntityDescription()
+        savedPrintEntity.name = "SavedPrint"
+        savedPrintEntity.managedObjectClassName = "SavedPrint"
+        savedPrintEntity.properties = [
+            attr("id", .stringAttributeType),
+            attr("title", .stringAttributeType),
+            attr("createdAt", .dateAttributeType),
+            attr("updatedAt", .dateAttributeType),
+            attr("ocrResultsData", .binaryDataAttributeType),
+            attr("strokesData", .binaryDataAttributeType),
+            attr("thumbnailData", .binaryDataAttributeType),
+        ]
+
+        model.entities = [favoriteEntity, noteEntity, savedPrintEntity]
         return model
     }()
 

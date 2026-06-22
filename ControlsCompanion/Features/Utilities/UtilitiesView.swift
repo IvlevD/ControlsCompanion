@@ -4,6 +4,7 @@ enum UtilityRoute: Hashable {
     case maTool
     case thermocoupleChart
     case ovationCheatSheet
+    case printsSearch
 }
 
 struct UtilitiesView: View {
@@ -34,6 +35,13 @@ struct UtilitiesView: View {
                                    title: "Ovation Cheat Sheet",
                                    subtitle: "I/O address format & module status LEDs")
                     }
+
+                    NavigationLink(value: UtilityRoute.printsSearch) {
+                        utilityRow(icon: "doc.text.magnifyingglass",
+                                   color: .indigo,
+                                   title: "Prints Search",
+                                   subtitle: "Photograph, OCR-search & mark up schematics")
+                    }
                 }
             }
             .listStyle(.insetGrouped)
@@ -43,6 +51,7 @@ struct UtilitiesView: View {
                 case .maTool:            MAToolView()
                 case .thermocoupleChart: ThermocoupleChartView()
                 case .ovationCheatSheet: OvationCheatSheetView()
+                case .printsSearch:      PrintsSearchListView()
                 }
             }
         }
