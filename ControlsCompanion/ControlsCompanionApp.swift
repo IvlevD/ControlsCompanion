@@ -29,20 +29,18 @@ struct ControlsCompanionApp: App {
                     .tint(.cyan)
 
                 if showSplash {
-                    SplashView()
-                        .transition(.opacity)
-                        .zIndex(1)
+                    SplashView {
+                        withAnimation(.easeOut(duration: 0.25)) {
+                            showSplash = false
+                        }
+                    }
+                    .transition(.opacity)
+                    .zIndex(1)
                 }
             }
             .onAppear {
                 if QuickActionManager.shared.pendingAction != nil {
                     showSplash = false
-                } else {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-                        withAnimation(.easeOut(duration: 0.7)) {
-                            showSplash = false
-                        }
-                    }
                 }
             }
             .onChange(of: showSplash) { _, isSplash in
