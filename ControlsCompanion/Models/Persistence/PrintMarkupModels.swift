@@ -34,12 +34,21 @@ enum MarkupTool: String, Codable {
     case mask
 }
 
+enum HighlightColor: String, Codable, CaseIterable {
+    case yellow, pink, blue, green
+}
+
 struct MarkupStroke: Codable, Identifiable, Equatable {
     var id = UUID()
     let tool: MarkupTool
     /// Points in normalized image space (0...1, top-left origin) so strokes stay
     /// correct regardless of zoom level or the rendered image's point size.
     var points: [CGPoint]
+    /// Only meaningful when tool == .highlight; nil (e.g. strokes saved before
+    /// this field existed) defaults to yellow.
+    var highlightColor: HighlightColor?
+
+    var resolvedHighlightColor: HighlightColor { highlightColor ?? .yellow }
 
     func pointPath(in size: CGSize) -> [CGPoint] {
         points.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }

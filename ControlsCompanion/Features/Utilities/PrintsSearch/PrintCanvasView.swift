@@ -7,10 +7,22 @@ enum CanvasMode: Equatable {
     case erase
 }
 
+extension HighlightColor {
+    var uiColor: UIColor {
+        switch self {
+        case .yellow: return .systemYellow
+        case .pink:   return .systemPink
+        case .blue:   return .systemBlue
+        case .green:  return .systemGreen
+        }
+    }
+}
+
 struct PrintCanvasView: UIViewRepresentable {
     let image: UIImage
     @Binding var strokes: [MarkupStroke]
     @Binding var mode: CanvasMode
+    let highlightColor: HighlightColor
     @Binding var zoomRequest: NormalizedRect?
     var onStrokesChanged: () -> Void
 
@@ -47,6 +59,7 @@ struct PrintCanvasView: UIViewRepresentable {
         let coordinator = context.coordinator
         coordinator.parent = self
         coordinator.currentMode = mode
+        coordinator.activeHighlightColor = highlightColor
 
         if !coordinator.hasSetInitialZoom, scrollView.bounds.width > 0, scrollView.bounds.height > 0 {
             let widthScale = scrollView.bounds.width / image.size.width
@@ -85,6 +98,7 @@ struct PrintCanvasView: UIViewRepresentable {
         weak var contentView: UIView?
         weak var overlayView: MarkupOverlayView?
         var currentMode: CanvasMode = .navigate
+        var activeHighlightColor: HighlightColor = .yellow
         var hasSetInitialZoom = false
 
         init(parent: PrintCanvasView) {
@@ -139,7 +153,8 @@ final class MarkupOverlayView: UIView {
             case .ended, .cancelled:
                 defer { activePoints = [] }
                 guard activePoints.count > 1 else { return }
-                strokes.append(MarkupStroke(tool: tool, points: activePoints))
+                let color: HighlightColor? = tool == .highlight ? coordinator.activeHighlightColor : nil
+                strokes.append(MarkupStroke(tool: tool, points: activePoints, highlightColor: color))
                 setNeedsDisplay()
                 coordinator.commit(strokes: strokes)
             default:
@@ -171,7 +186,8 @@ final class MarkupOverlayView: UIView {
             draw(stroke)
         }
         if case .markup(let tool) = coordinator?.currentMode, activePoints.count > 1 {
-            draw(MarkupStroke(tool: tool, points: activePoints))
+            let color: HighlightColor? = tool == .highlight ? coordinator?.activeHighlightColor : nil
+            draw(MarkupStroke(tool: tool, points: activePoints, highlightColor: color))
         }
     }
 
@@ -188,7 +204,7 @@ final class MarkupOverlayView: UIView {
         switch stroke.tool {
         case .highlight:
             path.lineWidth = max(bounds.width, bounds.height) * 0.012
-            UIColor.systemYellow.withAlphaComponent(0.35).setStroke()
+            stroke.resolvedHighlightColor.uiColor.withAlphaComponent(0.35).setStroke()
         case .mask:
             path.lineWidth = max(bounds.width, bounds.height) * 0.018
             UIColor(white: 0.88, alpha: 1.0).setStroke()

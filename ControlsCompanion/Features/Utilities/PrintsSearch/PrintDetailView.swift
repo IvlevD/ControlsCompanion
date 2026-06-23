@@ -9,6 +9,8 @@ struct PrintDetailView: View {
     @State private var strokes: [MarkupStroke] = []
     @State private var ocrResults: [OCRTextResult] = []
     @State private var mode: CanvasMode = .navigate
+    @State private var highlightColor: HighlightColor = .yellow
+    @State private var showingColorPicker = false
     @State private var zoomRequest: NormalizedRect?
     @State private var searchText = ""
     @State private var isEditingTitle = false
@@ -26,6 +28,7 @@ struct PrintDetailView: View {
                     image: image,
                     strokes: $strokes,
                     mode: $mode,
+                    highlightColor: highlightColor,
                     zoomRequest: $zoomRequest,
                     onStrokesChanged: saveStrokes
                 )
@@ -134,9 +137,7 @@ struct PrintDetailView: View {
             modeButton(icon: "hand.draw", label: "Navigate", isActive: mode == .navigate) {
                 mode = .navigate
             }
-            modeButton(icon: "highlighter", label: "Highlight", isActive: mode == .markup(.highlight)) {
-                mode = .markup(.highlight)
-            }
+            highlightModeButton
             modeButton(icon: "rectangle.dashed", label: "Mask", isActive: mode == .markup(.mask)) {
                 mode = .markup(.mask)
             }
@@ -159,6 +160,54 @@ struct PrintDetailView: View {
             .frame(maxWidth: .infinity)
             .foregroundStyle(isActive ? Color.indigo : Color.gray)
         }
+    }
+
+    /// Tap activates Highlight mode with the current color; hold reveals the
+    /// pink/blue/green/yellow swatch picker.
+    private var highlightModeButton: some View {
+        let isActive = mode == .markup(.highlight)
+        return Button {
+            mode = .markup(.highlight)
+        } label: {
+            VStack(spacing: 3) {
+                Image(systemName: "highlighter")
+                    .font(.system(size: 18, weight: .semibold))
+                Text("Highlight")
+                    .font(.system(size: 10))
+            }
+            .frame(maxWidth: .infinity)
+            .foregroundStyle(isActive ? Color(highlightColor.uiColor) : Color.gray)
+        }
+        .simultaneousGesture(
+            LongPressGesture(minimumDuration: 0.4).onEnded { _ in
+                showingColorPicker = true
+            }
+        )
+        .popover(isPresented: $showingColorPicker, arrowEdge: .bottom) {
+            colorPickerContent
+        }
+    }
+
+    private var colorPickerContent: some View {
+        HStack(spacing: 18) {
+            ForEach(HighlightColor.allCases, id: \.self) { color in
+                Button {
+                    highlightColor = color
+                    mode = .markup(.highlight)
+                    showingColorPicker = false
+                } label: {
+                    Circle()
+                        .fill(Color(color.uiColor))
+                        .frame(width: 30, height: 30)
+                        .overlay(
+                            Circle().strokeBorder(Color.primary, lineWidth: highlightColor == color ? 2 : 0)
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(18)
+        .presentationCompactAdaptation(.popover)
     }
 
     // MARK: - Persistence
