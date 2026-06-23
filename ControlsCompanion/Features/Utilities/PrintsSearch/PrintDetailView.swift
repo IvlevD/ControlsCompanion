@@ -46,13 +46,6 @@ struct PrintDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    share()
-                } label: {
-                    Image(systemName: "square.and.arrow.up")
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
                 Button("Rename") {
                     editedTitle = print.title
                     isEditingTitle = true
@@ -157,6 +150,9 @@ struct PrintDetailView: View {
             }
             modeButton(icon: "eraser", label: "Erase", isActive: mode == .erase) {
                 mode = .erase
+            }
+            modeButton(icon: "square.and.arrow.up", label: "Share", isActive: false) {
+                share()
             }
         }
         .padding(.vertical, 8)
