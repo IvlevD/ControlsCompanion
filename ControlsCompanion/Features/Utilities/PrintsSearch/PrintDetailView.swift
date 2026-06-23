@@ -15,6 +15,8 @@ struct PrintDetailView: View {
     @State private var searchText = ""
     @State private var isEditingTitle = false
     @State private var editedTitle = ""
+    @State private var shareImage: UIImage?
+    @State private var showingShareSheet = false
 
     private var searchMatches: [OCRTextResult] {
         guard !searchText.isEmpty else { return [] }
@@ -44,10 +46,22 @@ struct PrintDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    share()
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 Button("Rename") {
                     editedTitle = print.title
                     isEditingTitle = true
                 }
+            }
+        }
+        .sheet(isPresented: $showingShareSheet) {
+            if let shareImage {
+                ShareSheet(items: [shareImage])
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -222,5 +236,11 @@ struct PrintDetailView: View {
         print.strokesData = try? JSONEncoder().encode(strokes)
         print.updatedAt = Date()
         try? context.save()
+    }
+
+    private func share() {
+        guard let image else { return }
+        shareImage = PrintExportRenderer.flatten(image: image, strokes: strokes)
+        showingShareSheet = true
     }
 }

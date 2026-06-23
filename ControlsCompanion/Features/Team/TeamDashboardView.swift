@@ -77,7 +77,7 @@ struct TeamDashboardView: View {
                 }
             }
             .sheet(isPresented: $showingShare) {
-                if let url = backupExportURL { ShareSheet(url: url) }
+                if let url = backupExportURL { ShareSheet(items: [url]) }
             }
             .fileImporter(
                 isPresented: $showingImporter,

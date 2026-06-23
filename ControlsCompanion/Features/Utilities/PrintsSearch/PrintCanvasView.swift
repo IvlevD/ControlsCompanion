@@ -18,6 +18,19 @@ extension HighlightColor {
     }
 }
 
+/// Plain UIScrollView only reports a meaningful bounds once UIKit actually lays
+/// it out, which can happen after SwiftUI's first updateUIView call — racing
+/// that timing left zoom stuck at the unfitted default. layoutSubviews() is the
+/// reliable signal that real bounds are available.
+final class PrintScrollView: UIScrollView {
+    var onLayoutSubviews: (() -> Void)?
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        onLayoutSubviews?()
+    }
+}
+
 struct PrintCanvasView: UIViewRepresentable {
     let image: UIImage
     @Binding var strokes: [MarkupStroke]
@@ -27,14 +40,14 @@ struct PrintCanvasView: UIViewRepresentable {
     var onStrokesChanged: () -> Void
 
     func makeUIView(context: Context) -> UIScrollView {
-        let scrollView = UIScrollView()
+        let scrollView = PrintScrollView()
         scrollView.delegate = context.coordinator
         scrollView.bouncesZoom = true
         scrollView.showsHorizontalScrollIndicator = false
         scrollView.showsVerticalScrollIndicator = false
-        // UIScrollView defaults both to 1.0 (zoom disabled) until layout-dependent
-        // bounds are known below; set a permissive range up front so pinch-zoom
-        // never starts out locked if that bounds check races against layout.
+        // UIScrollView defaults both to 1.0 (zoom disabled) until the fit-to-screen
+        // scale is computed below; set a permissive placeholder range up front so
+        // pinch-zoom is never locked in the meantime.
         scrollView.minimumZoomScale = 0.1
         scrollView.maximumZoomScale = 8
 
@@ -57,6 +70,20 @@ struct PrintCanvasView: UIViewRepresentable {
         context.coordinator.contentView = contentView
         context.coordinator.overlayView = overlay
 
+        let imageSize = image.size
+        let coordinator = context.coordinator
+        scrollView.onLayoutSubviews = { [weak scrollView] in
+            guard let scrollView, !coordinator.hasSetInitialZoom,
+                  scrollView.bounds.width > 0, scrollView.bounds.height > 0 else { return }
+            let widthScale = scrollView.bounds.width / imageSize.width
+            let heightScale = scrollView.bounds.height / imageSize.height
+            let fitScale = min(widthScale, heightScale, 1)
+            scrollView.minimumZoomScale = fitScale
+            scrollView.maximumZoomScale = max(fitScale * 8, 8)
+            scrollView.zoomScale = fitScale
+            coordinator.hasSetInitialZoom = true
+        }
+
         return scrollView
     }
 
@@ -65,16 +92,6 @@ struct PrintCanvasView: UIViewRepresentable {
         coordinator.parent = self
         coordinator.currentMode = mode
         coordinator.activeHighlightColor = highlightColor
-
-        if !coordinator.hasSetInitialZoom, scrollView.bounds.width > 0, scrollView.bounds.height > 0 {
-            let widthScale = scrollView.bounds.width / image.size.width
-            let heightScale = scrollView.bounds.height / image.size.height
-            let fitScale = min(widthScale, heightScale, 1)
-            scrollView.minimumZoomScale = fitScale
-            scrollView.maximumZoomScale = max(fitScale * 8, 8)
-            scrollView.zoomScale = fitScale
-            coordinator.hasSetInitialZoom = true
-        }
 
         if coordinator.overlayView?.strokes != strokes {
             coordinator.overlayView?.strokes = strokes
@@ -197,7 +214,18 @@ final class MarkupOverlayView: UIView {
     }
 
     private func draw(_ stroke: MarkupStroke) {
-        let points = stroke.pointPath(in: bounds.size)
+        stroke.strokeIntoCurrentContext(size: bounds.size)
+    }
+}
+
+// MARK: - Stroke Rendering (shared by the live overlay and exported snapshots)
+
+extension MarkupStroke {
+    /// Strokes this markup into whatever graphics context is currently active —
+    /// works both inside a UIView's draw(_:) and inside a UIGraphicsImageRenderer
+    /// closure, so the live overlay and exported/shared images render identically.
+    func strokeIntoCurrentContext(size: CGSize) {
+        let points = pointPath(in: size)
         guard points.count > 1 else { return }
 
         let path = UIBezierPath()
@@ -206,15 +234,31 @@ final class MarkupOverlayView: UIView {
         path.lineCapStyle = .round
         path.lineJoinStyle = .round
 
-        switch stroke.tool {
+        switch tool {
         case .highlight:
-            path.lineWidth = max(bounds.width, bounds.height) * 0.012
-            stroke.resolvedHighlightColor.uiColor.withAlphaComponent(0.35).setStroke()
+            path.lineWidth = max(size.width, size.height) * 0.012
+            resolvedHighlightColor.uiColor.withAlphaComponent(0.35).setStroke()
         case .mask:
-            path.lineWidth = max(bounds.width, bounds.height) * 0.018
+            path.lineWidth = max(size.width, size.height) * 0.018
             UIColor(white: 0.88, alpha: 1.0).setStroke()
         }
 
         path.stroke()
+    }
+}
+
+// MARK: - Export
+
+enum PrintExportRenderer {
+    /// Flattens the base photo and the user's current strokes into a single
+    /// image suitable for sharing/saving — visually identical to what's on screen.
+    static func flatten(image: UIImage, strokes: [MarkupStroke]) -> UIImage {
+        let renderer = UIGraphicsImageRenderer(size: image.size)
+        return renderer.image { _ in
+            image.draw(in: CGRect(origin: .zero, size: image.size))
+            for stroke in strokes {
+                stroke.strokeIntoCurrentContext(size: image.size)
+            }
+        }
     }
 }
