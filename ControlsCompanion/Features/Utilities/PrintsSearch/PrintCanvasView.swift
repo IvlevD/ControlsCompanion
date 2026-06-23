@@ -32,6 +32,11 @@ struct PrintCanvasView: UIViewRepresentable {
         scrollView.bouncesZoom = true
         scrollView.showsHorizontalScrollIndicator = false
         scrollView.showsVerticalScrollIndicator = false
+        // UIScrollView defaults both to 1.0 (zoom disabled) until layout-dependent
+        // bounds are known below; set a permissive range up front so pinch-zoom
+        // never starts out locked if that bounds check races against layout.
+        scrollView.minimumZoomScale = 0.1
+        scrollView.maximumZoomScale = 8
 
         let contentView = UIView(frame: CGRect(origin: .zero, size: image.size))
 
