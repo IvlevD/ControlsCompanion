@@ -81,7 +81,7 @@ struct SplashView: View {
                     Text(String(visible[i]))
                         .foregroundStyle(.white)
                         .opacity(shimmerOn ? 1 : 0)
-                        .animation(.easeInOut(duration: 0.18).delay(Double(i) * 0.02), value: shimmerOn)
+                        .animation(.easeInOut(duration: 0.3).delay(Double(i) * 0.045), value: shimmerOn)
                 }
             }
         }
@@ -99,7 +99,7 @@ struct SplashView: View {
 
     private func runSequence() async {
         // Hold the static splash image briefly.
-        try? await Task.sleep(nanoseconds: 1_100_000_000)
+        try? await Task.sleep(nanoseconds: 2_100_000_000)
 
         // Shrink the image down to a bright point at center.
         withAnimation(.easeIn(duration: 0.3)) {
@@ -135,9 +135,9 @@ struct SplashView: View {
         // Shimmer the typed text white, sweeping across and back.
         phase = .shimmer
         shimmerOn = true
-        try? await Task.sleep(nanoseconds: 380_000_000)
+        try? await Task.sleep(nanoseconds: 880_000_000)
         shimmerOn = false
-        try? await Task.sleep(nanoseconds: 380_000_000)
+        try? await Task.sleep(nanoseconds: 880_000_000)
 
         // Collapse everything back to a single bright point, then finish.
         phase = .collapse
