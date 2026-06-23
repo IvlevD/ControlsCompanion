@@ -15,8 +15,7 @@ struct PrintDetailView: View {
     @State private var searchText = ""
     @State private var isEditingTitle = false
     @State private var editedTitle = ""
-    @State private var shareImage: UIImage?
-    @State private var showingShareSheet = false
+    @State private var shareItem: ShareImageItem?
 
     private var searchMatches: [OCRTextResult] {
         guard !searchText.isEmpty else { return [] }
@@ -52,10 +51,8 @@ struct PrintDetailView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingShareSheet) {
-            if let shareImage {
-                ShareSheet(items: [shareImage])
-            }
+        .sheet(item: $shareItem) { item in
+            ShareSheet(items: [item.image])
         }
         .safeAreaInset(edge: .bottom) {
             modeToolbar
@@ -236,7 +233,11 @@ struct PrintDetailView: View {
 
     private func share() {
         guard let image else { return }
-        shareImage = PrintExportRenderer.flatten(image: image, strokes: strokes)
-        showingShareSheet = true
+        shareItem = ShareImageItem(image: PrintExportRenderer.flatten(image: image, strokes: strokes))
     }
+}
+
+private struct ShareImageItem: Identifiable {
+    let id = UUID()
+    let image: UIImage
 }
