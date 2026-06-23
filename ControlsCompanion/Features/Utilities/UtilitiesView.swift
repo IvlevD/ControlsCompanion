@@ -22,6 +22,13 @@ struct UtilitiesView: View {
                                    subtitle: "Loop converter & signal calculator")
                     }
 
+                    NavigationLink(value: UtilityRoute.printsSearch) {
+                        utilityRow(icon: "doc.text.magnifyingglass",
+                                   color: .indigo,
+                                   title: "Prints Search",
+                                   subtitle: "Photograph, OCR-search & mark up schematics")
+                    }
+
                     NavigationLink(value: UtilityRoute.thermocoupleChart) {
                         utilityRow(icon: "thermometer.medium",
                                    color: .red,
@@ -34,13 +41,6 @@ struct UtilitiesView: View {
                                    color: .blue,
                                    title: "Ovation Cheat Sheet",
                                    subtitle: "I/O address format & module status LEDs")
-                    }
-
-                    NavigationLink(value: UtilityRoute.printsSearch) {
-                        utilityRow(icon: "doc.text.magnifyingglass",
-                                   color: .indigo,
-                                   title: "Prints Search",
-                                   subtitle: "Photograph, OCR-search & mark up schematics")
                     }
                 }
             }
