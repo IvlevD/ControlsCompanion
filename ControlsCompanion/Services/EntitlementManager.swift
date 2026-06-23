@@ -8,7 +8,7 @@ final class EntitlementManager {
 
     private let defaults = UserDefaults.standard
     private let firstLaunchKey = "CC_FirstLaunchDate"
-    private let trialDays = 7
+    private let trialDays = 30
 
     var isProUser = false
     var isLoadingPurchase = false
