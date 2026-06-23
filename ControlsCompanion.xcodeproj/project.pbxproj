@@ -505,6 +505,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Controls Companion";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used to scan team invite QR codes and photograph electrical schematics for Prints Search";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Used to save marked-up schematic prints to your Photos library";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -545,6 +546,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Controls Companion";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used to scan team invite QR codes and photograph electrical schematics for Prints Search";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Used to save marked-up schematic prints to your Photos library";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
