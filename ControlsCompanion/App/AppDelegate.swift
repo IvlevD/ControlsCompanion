@@ -37,6 +37,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
                 localizedSubtitle: "Add to Jobs Browser",
                 icon: UIApplicationShortcutIcon(systemImageName: "plus.circle")
             ),
+            UIApplicationShortcutItem(
+                type: QuickAction.printsSearch.rawValue,
+                localizedTitle: "Prints Search",
+                localizedSubtitle: "Photograph & search schematics",
+                icon: UIApplicationShortcutIcon(systemImageName: "doc.text.magnifyingglass")
+            ),
         ]
     }
 }

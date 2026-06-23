@@ -141,6 +141,9 @@ struct RootTabView: View {
         case .thermocoupleChart:
             selectedTab = .utilities
             utilityRoute = .thermocoupleChart
+        case .printsSearch:
+            selectedTab = .utilities
+            utilityRoute = .printsSearch
         case .newJobNote:
             if showingMore { showingMore = false }
             selectedTab = .jobNotes
