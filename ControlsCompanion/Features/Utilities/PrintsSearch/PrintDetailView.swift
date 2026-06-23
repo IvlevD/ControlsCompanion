@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreData
 
 struct PrintDetailView: View {
     let print: SavedPrint

@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import CoreData
 
 struct PrintCaptureView: View {
     @Environment(\.dismiss) private var dismiss
