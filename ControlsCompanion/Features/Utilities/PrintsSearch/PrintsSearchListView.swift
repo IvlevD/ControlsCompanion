@@ -50,7 +50,7 @@ struct PrintsSearchListView: View {
 }
 
 private struct PrintRow: View {
-    let print: SavedPrint
+    @ObservedObject var print: SavedPrint
 
     private var thumbnail: UIImage? {
         print.thumbnailData.flatMap(UIImage.init)
